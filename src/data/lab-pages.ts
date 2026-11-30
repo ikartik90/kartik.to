@@ -10,4 +10,8 @@ export const LAB_PAGES = {
     path: "/lab/ai-application-review-criteria",
     title: "AI application review criteria",
   },
+  shelfFirstPutaway: {
+    path: "/lab/shelf-first-putaway",
+    title: "Shelf-first putaway · gStore prototype",
+  },
 } satisfies Record<string, LabPage>;
