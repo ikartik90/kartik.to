@@ -1,6 +1,6 @@
 import { act, cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { Presence } from "../ui";
+import { Presence, useClosing } from "../presence";
 
 afterEach(() => {
   cleanup();
@@ -51,5 +51,41 @@ describe("an overlay leaving", () => {
   it("shows nothing when nothing was ever open", () => {
     const { container } = render(overlay(false));
     expect(container.innerHTML).toBe("");
+  });
+});
+
+const step = (name: string) => (
+  <Presence>
+    <div key={name} role="status" aria-label={name} />
+  </Presence>
+);
+
+describe("a child swapped for one with a new key", () => {
+  it("keeps the old one, marked closing, beside the new one until its exit has run", async () => {
+    const finish = mockExit();
+    const { rerender } = render(step("First"));
+    rerender(step("Second"));
+    expect(screen.getByRole("status", { name: "First" }).closest("[data-closing]")).not.toBeNull();
+    expect(screen.getByRole("status", { name: "Second" }).closest("[data-closing]")).toBeNull();
+    await finish();
+    expect(screen.queryByRole("status", { name: "First" })).toBeNull();
+    expect(screen.getByRole("status", { name: "Second" })).toBeTruthy();
+    delete (HTMLElement.prototype as { getAnimations?: unknown }).getAnimations;
+  });
+});
+
+function Leaving({ label }: { label: string }) {
+  return <div role="note" aria-label={label} data-leaving={useClosing() || undefined} />;
+}
+
+describe("what a Presence holds", () => {
+  it("knows when it's on its way out", () => {
+    mockExit();
+    const held = (open: boolean) => <Presence>{open && <Leaving label="Held" />}</Presence>;
+    const { rerender } = render(held(true));
+    expect(screen.getByRole("note").dataset.leaving).toBeUndefined();
+    rerender(held(false));
+    expect(screen.getByRole("note").dataset.leaving).toBe("true");
+    delete (HTMLElement.prototype as { getAnimations?: unknown }).getAnimations;
   });
 });

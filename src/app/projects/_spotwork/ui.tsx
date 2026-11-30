@@ -25,6 +25,7 @@ import {
 import { createPortal } from "react-dom";
 import { css, cx } from "../../../../styled-system/css";
 import type { SystemStyleObject } from "../../../../styled-system/types";
+import { Presence } from "@/components/presence";
 import { Skeleton, Wireframe, useWireframe } from "@/components/ui/wireframe";
 import { useControllable } from "./controllable";
 import type { Status, Tier } from "./data";
@@ -2849,36 +2850,7 @@ export const panelStyle = css(enterRaw, {
 });
 
 
-/**
- * Keeps an overlay that `children` drops (`{open && <Overlay />}`) on screen, marked `data-closing`, until the exit
- * animations inside it have run; an overlay without one goes at once.
- */
-export function Presence({ children }: { children: ReactNode }) {
-  const [held, setHeld] = useState<ReactNode>(children);
-  if (children && children !== held) setHeld(children);
-  const closing = !children && !!held;
-  const root = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const node = root.current;
-    if (!closing || !node) return;
-    let live = true;
-    const exits = (node.getAnimations?.({ subtree: true }) ?? []).filter(
-      (animation) => animation.effect?.getComputedTiming().endTime !== Infinity,
-    );
-    Promise.allSettled(exits.map((animation) => animation.finished)).then(() => live && setHeld(null));
-    return () => {
-      live = false;
-    };
-  }, [closing]);
-
-  if (!children && !held) return null;
-  return (
-    <div ref={root} className={contentsStyle} data-closing={closing ? "" : undefined}>
-      {children || held}
-    </div>
-  );
-}
+export { Presence };
 
 // SW Curie's overlays (Manual Check-in 23516:164298, Messages 23658:29237, View Location 23522:164593).
 export const overlayRaw = css.raw({
