@@ -4,7 +4,11 @@ import type { ReactElement } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { shaderPresetContentFor } from "@/domain/shader-preset";
 import type { ShaderId } from "@/data/shader-specs";
-import type { ReelPreset } from "../shader-preset-reel-player";
+import {
+  REEL_LENGTH,
+  toReelPresets,
+  type ReelPreset,
+} from "../shader-preset-reel-presets";
 
 // jsdom has no webgl2; the marker carries which shader a layer is and the speed it was handed.
 vi.mock("@/components/shaders/shader-stage", () => ({
@@ -33,8 +37,6 @@ const {
   REEL_START,
   DWELL_MS,
   FADE_MS,
-  REEL_LENGTH,
-  toReelPresets,
 } = await import("../shader-preset-reel-player");
 const { ShaderPresetReel } = await import("../shader-preset-reel");
 
@@ -349,6 +351,34 @@ describe("<ShaderPresetReel>", () => {
     await handedOver();
 
     expect(getPublishedShaderPresets).toHaveBeenCalledTimes(1);
+  });
+
+  it("calls nothing the player's client module exports", async () => {
+    // How the server sees a "use client" module: every export renders but throws when called.
+    vi.resetModules();
+    vi.doMock("../shader-preset-reel-player", async (importOriginal) =>
+      Object.fromEntries(
+        Object.keys(await importOriginal<object>()).map((name) => [
+          name,
+          () => {
+            throw new Error(
+              `Attempted to call ${name}() from the server but ${name} is on the client.`,
+            );
+          },
+        ]),
+      ),
+    );
+    getPublishedShaderPresets.mockResolvedValue([row("a"), row("b")]);
+
+    const { ShaderPresetReel: OnTheServer } = await import(
+      "../shader-preset-reel"
+    );
+    const el = (await OnTheServer({})) as ReactElement<{
+      presets: ReelPreset[];
+    }> | null;
+
+    expect(el?.props.presets.map((p) => p.id)).toEqual(["a", "b"]);
+    vi.doUnmock("../shader-preset-reel-player");
   });
 });
 

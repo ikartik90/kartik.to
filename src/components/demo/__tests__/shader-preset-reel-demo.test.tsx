@@ -2,18 +2,15 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { shaderPresetContentFor } from "@/domain/shader-preset";
-import type { ReelPreset } from "@/components/shader-preset-reel-player";
+import type { ReelPreset } from "@/components/shader-preset-reel-presets";
 
 const getPublishedShaderPresets = vi.fn();
 vi.mock("@/app/actions/shader-preset", () => ({
   getPublishedShaderPresets: () => getPublishedShaderPresets(),
 }));
 
-// jsdom has no webgl2. `toReelPresets` stays real: the narrowing is under test.
-vi.mock("@/components/shader-preset-reel-player", async (importOriginal) => ({
-  ...(await importOriginal<
-    typeof import("@/components/shader-preset-reel-player")
-  >()),
+// jsdom has no webgl2.
+vi.mock("@/components/shader-preset-reel-player", () => ({
   ShaderPresetReelPlayer: ({
     presets,
     aspect,
