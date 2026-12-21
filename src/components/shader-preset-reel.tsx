@@ -1,8 +1,6 @@
 import { getPublishedShaderPresets } from "@/app/actions/shader-preset";
-import {
-  ShaderPresetReelPlayer,
-  toReelPresets,
-} from "./shader-preset-reel-player";
+import { ShaderPresetReelPlayer } from "./shader-preset-reel-player";
+import { toReelPresets } from "./shader-preset-reel-presets";
 import type { DemoFrameAspectRatio } from "@/utils/demo-frame-sizing";
 
 export interface ShaderPresetReelProps {

@@ -7,10 +7,10 @@ import {
   DEFAULT_SHADER_PRESET_ASPECT,
   paletteFor,
   shaderParamsFor,
-  type ShaderPresetSettings,
 } from "@/domain/shader-preset";
 import { ShaderStage } from "@/components/shaders/shader-stage";
 import { useReducedMotion } from "@/components/shaders/use-shader-policy";
+import type { ReelPreset } from "@/components/shader-preset-reel-presets";
 import { useFirstFoldSettled } from "@/hooks/use-first-fold-settled";
 import { useNearView } from "@/hooks/use-near-view";
 import { useThemeToggle } from "@/hooks/use-theme-toggle";
@@ -18,22 +18,6 @@ import type { DemoFrameAspectRatio } from "@/utils/demo-frame-sizing";
 
 // One layer per distinct shader, mounted for the reel's life: re-keying one mount would spend a
 // fresh WebGL context per handover, since dispose() never calls loseContext.
-
-export interface ReelPreset {
-  id: string;
-  shaderId: ShaderId;
-  settings: ShaderPresetSettings;
-}
-
-/** A ceiling, not a quota. */
-export const REEL_LENGTH = 3;
-
-/** The newest few, narrowed to what a layer reads; relies on `getShaderPresets`'s newest-first order. */
-export function toReelPresets(presets: readonly ReelPreset[]): ReelPreset[] {
-  return presets
-    .slice(0, REEL_LENGTH)
-    .map(({ id, shaderId, settings }) => ({ id, shaderId, settings }));
-}
 
 /** The settled hold per preset; a full turn adds both fade halves. */
 export const DWELL_MS = 5_000;
