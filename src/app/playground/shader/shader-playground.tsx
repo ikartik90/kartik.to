@@ -14,7 +14,6 @@ import { usePropertiesPanelInset } from "@/hooks/use-properties-panel-inset";
 import { useSheetDrag } from "@/hooks/use-sheet-drag";
 import { isBottomSheetLayout } from "@/data/media-queries";
 import { useShaderPresetDraftStore } from "@/store/shader-preset-draft";
-import { AspectRail } from "@/components/aspect-rail";
 import { deleteShaderPreset, publishShaderPreset, unpublishShaderPreset } from "@/app/actions/shader-preset";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { DemoPreloader } from "@/components/demo-component";
@@ -54,6 +53,7 @@ import {
   type ShaderId,
 } from "@/data/shader-specs";
 import {
+  DEFAULT_SHADER_PRESET_ASPECT,
   framingFor,
   paletteFor,
   SHADER_PRESET_PREVIEW_PX,
@@ -63,6 +63,9 @@ import {
   type ThemedColor,
 } from "@/domain/shader-preset";
 import { ASPECT_RATIOS } from "@/utils/demo-frame-sizing";
+
+const PREVIEW_ASPECT = DEFAULT_SHADER_PRESET_ASPECT;
+const PREVIEW_RATIO = ASPECT_RATIOS[PREVIEW_ASPECT];
 
 // `padding: none` overrides the site's padding on `main`. The panel's width is not reserved
 // here: `usePropertiesPanelInset` already insets the body.
@@ -130,21 +133,19 @@ const canvasChromeStyle = css({
   _bottomSheet: { paddingBlockStart: "md" },
 });
 
-// Not clipped: the unsaved-framing dots hang outside the rail.
-const aspectRailStyle = css({
+const panelReopenStyle = css({
   borderWidth: "token(spacing.3xs)",
   borderStyle: "solid",
   borderColor: "border.divider",
-  overflow: "visible",
 
-  // One ink for the whole strip; the panel button would otherwise inherit the page's.
+  // The panel button would otherwise inherit the page's ink.
   color: "field.text.default",
 
   position: "absolute",
   insetBlockStart: "calc((var(--chrome-band) - token(spacing.4xl)) / 2)",
   insetInline: 0,
   marginInline: "auto",
-  // Both insets are 0, so without this the rail would fill the canvas.
+  // Both insets are 0, so without this the strip would fill the canvas.
   width: "max-content",
 
   "--entrance-from":
@@ -173,7 +174,7 @@ const shaderPresetStyle = css({
 
   animation: "playgroundChromeIn 150ms ease-out",
 
-  // Over the rail, which follows it in the column and slides out from under it.
+  // Over the panel's reopen strip, which follows it in the column and slides out from under it.
   _bottomSheet: { zIndex: 1 },
   aspectRatio: "var(--preset-w) / var(--preset-h)",
   width:
@@ -189,14 +190,6 @@ const chromeEndStyle = css({
   alignItems: "center",
   gap: "md",
   justifySelf: "end",
-});
-
-// Not `OptionList.Divider`, which needs the list's context this sits outside.
-const toolbarSeparatorStyle = css({
-  flexShrink: 0,
-  width: "token(spacing.xxs)",
-  height: "token(sizes.toolbarButton)",
-  backgroundColor: "border.divider",
 });
 
 const sheetOnlyIconStyle = css({
@@ -269,7 +262,6 @@ export function ShaderPlayground({ preset }: { preset?: OpenedShaderPreset }) {
     (draft) => draft.setExtraColor,
   );
   const setFramingInStore = useShaderPresetDraftStore((draft) => draft.setFraming);
-  const setAspectInStore = useShaderPresetDraftStore((draft) => draft.setAspect);
   const resetParamsInStore = useShaderPresetDraftStore((draft) => draft.resetParams);
   const setPublishedAtInStore = useShaderPresetDraftStore(
     (draft) => draft.setPublishedAt,
@@ -277,7 +269,6 @@ export function ShaderPlayground({ preset }: { preset?: OpenedShaderPreset }) {
   const savedShaderPresetId = useShaderPresetDraftStore((draft) => draft.shaderPresetId);
   const publishedAt = useShaderPresetDraftStore((draft) => draft.publishedAt);
   const isDirty = useShaderPresetDraftStore((draft) => draft.isDirty);
-  const editedAspects = useShaderPresetDraftStore((draft) => draft.editedAspects);
 
   // `null` follows the site: `useThemeToggle` reports light until hydrated, so seeding from it would latch that.
   const { isDark } = useThemeToggle();
@@ -339,10 +330,6 @@ export function ShaderPlayground({ preset }: { preset?: OpenedShaderPreset }) {
       setPublishing(false);
     }
   }
-
-  // Looked up, not parsed from the key, so only a known ratio reaches the CSS.
-  const aspect = useShaderPresetDraftStore((draft) => draft.aspect);
-  const [ratioWidth, ratioHeight] = ASPECT_RATIOS[aspect];
 
   const [dismissed, setDismissed] = useState(false);
 
@@ -410,7 +397,7 @@ export function ShaderPlayground({ preset }: { preset?: OpenedShaderPreset }) {
 
   // Framing is stored per shape; everything else per preset.
   const isFramingControl = (key: string) => FRAMING_CONTROL_KEYS.includes(key);
-  const framing = framingFor(state, aspect);
+  const framing = framingFor(state, PREVIEW_ASPECT);
   const valueOf = (key: string) =>
     isFramingControl(key) ? framing[key] : state.params[key];
 
@@ -520,14 +507,14 @@ export function ShaderPlayground({ preset }: { preset?: OpenedShaderPreset }) {
             style={
               {
                 "--preset-max": `${SHADER_PRESET_PREVIEW_PX}px`,
-                "--preset-w": ratioWidth,
-                "--preset-h": ratioHeight,
+                "--preset-w": PREVIEW_RATIO[0],
+                "--preset-h": PREVIEW_RATIO[1],
               } as CSSProperties
             }
           >
             <ShaderStage
               spec={spec}
-              params={shaderParamsFor(state, aspect)}
+              params={shaderParamsFor(state, PREVIEW_ASPECT)}
               colors={palette.colors}
               colorBack={palette.colorBack}
               extraColors={palette.extraColors}
@@ -547,31 +534,21 @@ export function ShaderPlayground({ preset }: { preset?: OpenedShaderPreset }) {
           </div>
         </div>
 
-        <div className={cx(toolbar({ size: "md" }), aspectRailStyle)}>
-          <AspectRail
-            ariaLabel="Preview aspect ratio"
-            aspect={aspect}
-            onPick={setAspectInStore}
-            markedAspects={isAdmin ? editedAspects : undefined}
-          />
-
-          {dismissed && (
-            <>
-              <span aria-hidden className={toolbarSeparatorStyle} />
-              <Button
-                variant="icon"
-                aria-label="Preset properties"
-                onClick={() => setDismissed(false)}
-              >
-                <RightSidebarIcon className={railOnlyIconStyle} />
-                <BottomSheetIcon className={sheetOnlyIconStyle} />
-                <Button.Tooltip>
-                  <Tooltip.Text>Preset properties</Tooltip.Text>
-                </Button.Tooltip>
-              </Button>
-            </>
-          )}
-        </div>
+        {dismissed && (
+          <div className={cx(toolbar({ size: "md" }), panelReopenStyle)}>
+            <Button
+              variant="icon"
+              aria-label="Preset properties"
+              onClick={() => setDismissed(false)}
+            >
+              <RightSidebarIcon className={railOnlyIconStyle} />
+              <BottomSheetIcon className={sheetOnlyIconStyle} />
+              <Button.Tooltip>
+                <Tooltip.Text>Preset properties</Tooltip.Text>
+              </Button.Tooltip>
+            </Button>
+          </div>
+        )}
 
         <PresetsPane onSettled={() => setSettled(true)} />
       </div>
@@ -765,7 +742,7 @@ export function ShaderPlayground({ preset }: { preset?: OpenedShaderPreset }) {
             <Group title="Dither">{ditherControls.map(renderControl)}</Group>
           )}
 
-          <Group title={`Framing ${aspect.replace("/", ":")}`}>
+          <Group title={`Framing ${PREVIEW_ASPECT.replace("/", ":")}`}>
             {framingControls.map(renderControl)}
           </Group>
 

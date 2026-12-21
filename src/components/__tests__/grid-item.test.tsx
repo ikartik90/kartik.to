@@ -70,7 +70,6 @@ const props: Omit<GridItemProps, "children"> = {
   canRemoveColumn: false,
   onAddColumn: () => {},
   onRemoveColumn: () => {},
-  onAspectChange: () => {},
   propertiesOpen: false,
   onToggleProperties: () => {},
   onInsertBefore: () => {},

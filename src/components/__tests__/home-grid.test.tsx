@@ -394,46 +394,6 @@ describe("HomeGrid", () => {
     expect(useGridDraftStore.getState().spans).toEqual({ "component:c1": 2 });
   });
 
-  it("reshapes the card the picker was opened from", async () => {
-    const user = userEvent.setup();
-    const { container } = render(
-      <HomeGrid cards={[post("a"), post("b"), post("c")]} editable />,
-    );
-
-    await user.click(
-      screen.getAllByRole("button", { name: /^aspect ratio$/i })[1],
-    );
-    await user.click(screen.getByRole("button", { name: "4:3" }));
-
-    expect(useGridDraftStore.getState().aspects).toEqual({ "post:b": "4/3" });
-    const cell = container.querySelectorAll(
-      "[data-grid-cell]",
-    )[1] as HTMLElement;
-    expect(cell.style.getPropertyValue("--aspect-w")).toBe("4");
-    expect(cell.style.getPropertyValue("--aspect-h")).toBe("3");
-  });
-
-  it("opens the picker on one card at a time", async () => {
-    const user = userEvent.setup();
-    render(<HomeGrid cards={[post("a"), post("b")]} editable />);
-
-    await user.click(
-      screen.getAllByRole("button", { name: /^aspect ratio$/i })[0],
-    );
-    expect(screen.getAllByRole("button", { name: "16:9" })).toHaveLength(1);
-    expect(screen.getAllByRole("button", { name: /^pin$/i })).toHaveLength(1);
-  });
-
-  it("writes no shape to the server while editing", async () => {
-    const user = userEvent.setup();
-    render(<HomeGrid cards={[post("a"), post("b")]} editable />);
-
-    await user.click(
-      screen.getAllByRole("button", { name: /^aspect ratio$/i })[0],
-    );
-    await user.click(screen.getByRole("button", { name: "1:1" }));
-    expect(actions.saveGridLayout).not.toHaveBeenCalled();
-  });
 });
 
 describe("HomeGrid — card properties", () => {

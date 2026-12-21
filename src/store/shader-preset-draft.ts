@@ -15,9 +15,11 @@ import {
   type ThemedColor,
   type Framing,
 } from "@/domain/shader-preset";
-import type { DemoFrameAspectRatio } from "@/utils/demo-frame-sizing";
 
 const INITIAL_SHADER: ShaderId = SHADER_IDS[0];
+
+/** The one shape the playground frames: the homepage shows every preset on a square card. */
+const ASPECT = DEFAULT_SHADER_PRESET_ASPECT;
 
 /** Buffer key for the never-saved draft; preset ids are cuids, so it cannot collide. */
 export const NEW_SHADER_PRESET_KEY = "new";
@@ -27,8 +29,6 @@ interface DraftBuffer {
   publishedAt: Date | null;
   shaderId: ShaderId;
   settings: ShaderPresetSettings;
-  aspect: DemoFrameAspectRatio;
-  editedAspects: DemoFrameAspectRatio[];
   savedParams: {
     shaderId: ShaderId;
     params: ShaderPresetSettings["params"];
@@ -40,7 +40,6 @@ interface DraftBuffer {
 export interface ShaderPresetHistoryStep {
   shaderId: ShaderId;
   settings: ShaderPresetSettings;
-  editedAspects: DemoFrameAspectRatio[];
 }
 
 const MAX_HISTORY = 100;
@@ -52,8 +51,6 @@ interface ShaderPresetDraftStore {
   publishedAt: Date | null;
   shaderId: ShaderId;
   settings: ShaderPresetSettings;
-  /** The playground's view shape, never saved with the preset. */
-  aspect: DemoFrameAspectRatio;
   isDirty: boolean;
   /** Reset's baseline: the params as last loaded or saved, with the shader they belong to. */
   savedParams: {
@@ -61,11 +58,6 @@ interface ShaderPresetDraftStore {
     params: ShaderPresetSettings["params"];
     framing: ShaderPresetSettings["framing"];
   } | null;
-  /**
-   * Shapes whose framing was edited, not merely viewed, since opening.
-   * An array, not a Set: a fresh Set from a selector re-renders the rail on every change.
-   */
-  editedAspects: DemoFrameAspectRatio[];
   /** Set-aside drafts of other presets, keyed by id or `NEW_SHADER_PRESET_KEY`; never the active one. */
   buffers: Record<string, DraftBuffer>;
   /** Undo stack for the draft on screen; restarts on every load so undo never crosses presets. */
@@ -77,13 +69,12 @@ interface ShaderPresetDraftStore {
   setColors: (colors: ThemedColor[]) => void;
   setColorBack: (colorBack: ThemedColor) => void;
   setExtraColor: (key: string, value: ThemedColor) => void;
-  /** Sets one placement control on the shape on screen only. */
+  /** Sets one placement control on the square only. */
   setFraming: (key: string, value: number) => void;
-  setAspect: (aspect: DemoFrameAspectRatio) => void;
   setTitle: (title: string | null) => void;
   /** Does not dirty the draft: publishing leaves the picture untouched. */
   setPublishedAt: (publishedAt: Date | null) => void;
-  /** Params and the on-screen shape's framing back to the last save (or defaults); colours untouched. */
+  /** Params and the square's framing back to the last save (or defaults); colours untouched. */
   resetParams: () => void;
   load: (preset: {
     id: string;
@@ -127,16 +118,16 @@ const savedParamsFor = (
     : null;
 
 const savedFramingFor = (
-  state: Pick<ShaderPresetDraftStore, "savedParams" | "aspect">,
-): Framing | null => state.savedParams?.framing[state.aspect] ?? null;
+  state: Pick<ShaderPresetDraftStore, "savedParams">,
+): Framing | null => state.savedParams?.framing[ASPECT] ?? null;
 
 const framingWithout = (
-  state: Pick<ShaderPresetDraftStore, "settings" | "aspect">,
+  state: Pick<ShaderPresetDraftStore, "settings">,
   savedFraming: Framing | null,
 ): ShaderPresetSettings["framing"] => {
   const framing = { ...state.settings.framing };
-  if (savedFraming) framing[state.aspect] = { ...savedFraming };
-  else delete framing[state.aspect];
+  if (savedFraming) framing[ASPECT] = { ...savedFraming };
+  else delete framing[ASPECT];
   return framing;
 };
 
@@ -145,17 +136,14 @@ const snapshot = (state: ShaderPresetDraftStore): DraftBuffer => ({
   publishedAt: state.publishedAt,
   shaderId: state.shaderId,
   settings: state.settings,
-  aspect: state.aspect,
-  editedAspects: state.editedAspects,
   savedParams: state.savedParams,
 });
 
 const step = (
-  state: Pick<ShaderPresetDraftStore, "shaderId" | "settings" | "editedAspects">,
+  state: Pick<ShaderPresetDraftStore, "shaderId" | "settings">,
 ): ShaderPresetHistoryStep => ({
   shaderId: state.shaderId,
   settings: state.settings,
-  editedAspects: state.editedAspects,
 });
 
 // By value: every action rebuilds `settings`, so references never match.
@@ -163,7 +151,7 @@ const sameStep = (a: ShaderPresetHistoryStep, b: ShaderPresetHistoryStep) =>
   JSON.stringify(a) === JSON.stringify(b);
 
 const historyFrom = (
-  state: Pick<ShaderPresetDraftStore, "shaderId" | "settings" | "editedAspects">,
+  state: Pick<ShaderPresetDraftStore, "shaderId" | "settings">,
 ) => ({ history: [step(state)], historyIndex: 0 });
 
 const keyOf = (shaderPresetId: string | null) => shaderPresetId ?? NEW_SHADER_PRESET_KEY;
@@ -184,17 +172,14 @@ export const useShaderPresetDraftStore = create<ShaderPresetDraftStore>((set, ge
   title: null,
   publishedAt: null,
   savedParams: null,
-  aspect: DEFAULT_SHADER_PRESET_ASPECT,
-  editedAspects: [],
   buffers: {},
   ...blank(INITIAL_SHADER),
-  ...historyFrom({ ...blank(INITIAL_SHADER), editedAspects: [] }),
+  ...historyFrom(blank(INITIAL_SHADER)),
 
   // Re-seeds params: another shader's keys would be stripped on save. Framings carry over.
   selectShader: (shaderId) =>
     set((state) => ({
       ...blank(shaderId, state.settings.framing),
-      aspect: DEFAULT_SHADER_PRESET_ASPECT,
       isDirty: true,
     })),
 
@@ -234,21 +219,14 @@ export const useShaderPresetDraftStore = create<ShaderPresetDraftStore>((set, ge
         ...state.settings,
         framing: {
           ...state.settings.framing,
-          [state.aspect]: {
-            ...framingFor(state.settings, state.aspect),
+          [ASPECT]: {
+            ...framingFor(state.settings, ASPECT),
             [key]: value,
           },
         },
       },
-      // Same array when already marked, so a drag doesn't re-render the rail every frame.
-      editedAspects: state.editedAspects.includes(state.aspect)
-        ? state.editedAspects
-        : [...state.editedAspects, state.aspect],
       isDirty: true,
     })),
-
-  // Not an edit: the preset is framed for every shape, so a shape change doesn't dirty it.
-  setAspect: (aspect) => set({ aspect }),
 
   setTitle: (title) => set({ title, isDirty: true }),
 
@@ -267,9 +245,6 @@ export const useShaderPresetDraftStore = create<ShaderPresetDraftStore>((set, ge
           // With no save, the shape goes back to unframed rather than framed at defaults.
           framing: framingWithout(state, savedFraming),
         },
-        editedAspects: state.editedAspects.filter(
-          (aspect) => aspect !== state.aspect,
-        ),
         isDirty: true,
       };
     }),
@@ -305,11 +280,9 @@ export const useShaderPresetDraftStore = create<ShaderPresetDraftStore>((set, ge
         publishedAt,
         shaderId,
         settings,
-        aspect: DEFAULT_SHADER_PRESET_ASPECT,
         isDirty: false,
         savedParams: { shaderId, params: settings.params, framing: settings.framing },
-        editedAspects: [],
-        ...historyFrom({ shaderId, settings, editedAspects: [] }),
+        ...historyFrom({ shaderId, settings }),
       };
     }),
 
@@ -327,7 +300,6 @@ export const useShaderPresetDraftStore = create<ShaderPresetDraftStore>((set, ge
         settings,
         isDirty: false,
         savedParams: { shaderId, params: settings.params, framing: settings.framing },
-        editedAspects: [],
       };
     }),
 
@@ -354,10 +326,8 @@ export const useShaderPresetDraftStore = create<ShaderPresetDraftStore>((set, ge
         title: null,
         publishedAt: null,
         savedParams: null,
-        aspect: DEFAULT_SHADER_PRESET_ASPECT,
-        editedAspects: [],
         ...blank(INITIAL_SHADER),
-        ...historyFrom({ ...blank(INITIAL_SHADER), editedAspects: [] }),
+        ...historyFrom(blank(INITIAL_SHADER)),
       };
     }),
 
@@ -391,11 +361,9 @@ export const useShaderPresetDraftStore = create<ShaderPresetDraftStore>((set, ge
       title: null,
       publishedAt: null,
       savedParams: null,
-      aspect: DEFAULT_SHADER_PRESET_ASPECT,
-      editedAspects: [],
       buffers: {},
       ...blank(INITIAL_SHADER),
-      ...historyFrom({ ...blank(INITIAL_SHADER), editedAspects: [] }),
+      ...historyFrom(blank(INITIAL_SHADER)),
     }),
 
   toContent: () => {

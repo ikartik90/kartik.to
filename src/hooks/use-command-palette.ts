@@ -585,7 +585,7 @@ export function useCommandPalette(
   const persistGrid = async (): Promise<boolean> => {
     const { draftId, title, document, category, description } =
       useEditorStore.getState();
-    const { pins, spans, aspects, loggers, props, cards, inserts, removals } =
+    const { pins, spans, loggers, props, cards, inserts, removals } =
       useGridDraftStore.getState();
     try {
       if (draftId) {
@@ -599,7 +599,6 @@ export function useCommandPalette(
       await saveGridLayout({
         pins,
         spans,
-        aspects,
         loggers,
         props,
         cards,

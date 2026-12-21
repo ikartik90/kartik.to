@@ -60,7 +60,6 @@ import { commandHeader, commandList, commandGroup } from "./command";
 import { dialogPanel, dialogHeader, dialogTitle, dialogFooter } from "./dialog";
 import { field } from "./field";
 import { hotkey } from "./hotkey";
-import { inlineEditRow } from "./inline-edit-row";
 import { mediaBlock } from "./media-block";
 import {
   libraryBody,
@@ -149,7 +148,6 @@ export const slotRecipes = {
   switchField,
   sliderField,
   calendar,
-  inlineEditRow,
   mediaBlock,
   carousel,
   propertiesPanel,

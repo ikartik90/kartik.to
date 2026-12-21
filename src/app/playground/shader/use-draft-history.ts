@@ -25,8 +25,7 @@ export function useDraftHistory(): void {
       (draft, previous) => {
         if (
           draft.settings === previous.settings &&
-          draft.shaderId === previous.shaderId &&
-          draft.editedAspects === previous.editedAspects
+          draft.shaderId === previous.shaderId
         ) {
           return;
         }

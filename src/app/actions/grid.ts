@@ -4,11 +4,7 @@ import { revalidateHome } from "@/lib/revalidate-home";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth/server";
-import {
-  ComponentAspectSchema,
-  GridIndexSchema,
-  GridSpanSchema,
-} from "@/domain/component";
+import { GridIndexSchema, GridSpanSchema } from "@/domain/component";
 import { LinkCardConfigSchema } from "@/domain/link-card";
 import { PostCardConfigSchema, type PostCardConfig } from "@/domain/post";
 
@@ -84,14 +80,12 @@ const InsertSchema = z.object({
   key: z.string().min(1),
   componentId: z.string().min(1),
   index: GridIndexSchema.nullable(),
-  aspect: ComponentAspectSchema.nullable().optional(),
   logger: z.boolean().nullable().optional(),
 });
 
 const GridDraftSchema = z.object({
   pins: z.record(z.string(), GridIndexSchema.nullable()),
   spans: z.record(z.string(), GridSpanSchema),
-  aspects: z.record(z.string(), ComponentAspectSchema),
   loggers: z.record(z.string(), z.boolean()),
   props: z.record(z.string(), LinkCardConfigSchema),
   cards: z.record(z.string(), PostCardConfigSchema),
@@ -116,7 +110,6 @@ function parseCardKey(key: string): GridTarget | null {
 interface RowPatch {
   gridIndex?: number | null;
   gridSpan?: number;
-  aspect?: string;
   /** Components only. */
   logger?: boolean;
   /** Components only. */
@@ -127,7 +120,7 @@ interface RowPatch {
 
 export async function saveGridLayout(draft: GridDraftInput): Promise<void> {
   await requireAdmin();
-  const { pins, spans, aspects, loggers, props, cards, inserts, removals } =
+  const { pins, spans, loggers, props, cards, inserts, removals } =
     GridDraftSchema.parse(draft);
 
   await prisma.$transaction(async (tx) => {
@@ -158,10 +151,6 @@ export async function saveGridLayout(draft: GridDraftInput): Promise<void> {
     for (const [key, span] of Object.entries(spans)) {
       const data = patchFor(key);
       if (data) data.gridSpan = span;
-    }
-    for (const [key, aspect] of Object.entries(aspects)) {
-      const data = patchFor(key);
-      if (data) data.aspect = aspect;
     }
     for (const [key, logger] of Object.entries(loggers)) {
       // Checked before `patchFor`: an update with a column the table lacks throws and rolls back everything.
@@ -195,7 +184,6 @@ export async function saveGridLayout(draft: GridDraftInput): Promise<void> {
         data: {
           componentId: insert.componentId,
           // Draft edits win over the insert's defaults; null tracks the registry.
-          aspect: aspects[insert.key] ?? insert.aspect ?? null,
           logger: loggers[insert.key] ?? insert.logger ?? null,
           props: props[insert.key] ?? null,
           gridIndex: pins[insert.key] ?? insert.index,
