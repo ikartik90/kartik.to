@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { allCartonsDone, cartonProgress, cartonStatus, issueCount, pendingUnits, reduce, shelfCount, shelvedByShelf, totals } from "../putaway";
 import { SCENARIOS, shelfLabels } from "../scenarios";
 import { formatElapsed } from "../elapsed";
@@ -22,6 +22,11 @@ describe("scenarios", () => {
   });
 
   it("time the tasks they open partway through from 1h 11m before the clock, as the Figma does", () => {
+    // A clock that moves between the two reads shows 1h 10m on a slow runner.
+    vi.useFakeTimers();
+    onTestFinished(() => {
+      vi.useRealTimers();
+    });
     for (const s of SCENARIOS.filter((s) => s.id !== "happy")) {
       expect(formatElapsed(Date.now() - s.state().startedAt!)).toBe("1h 11m");
     }
