@@ -210,6 +210,34 @@ describe("getGridCards — a post's card", () => {
   });
 });
 
+describe("getGridCards — shape", () => {
+  beforeEach(() => {
+    mockPostFindMany.mockReset().mockResolvedValue([]);
+    mockComponentFindMany.mockReset().mockResolvedValue([]);
+  });
+
+  it("draws every card square, whatever shape its row or demo holds", async () => {
+    mockPostFindMany.mockResolvedValue([
+      row({ id: "wide", aspect: "16/9" }),
+      row({ id: "unset", slug: "unset", aspect: null }),
+    ]);
+    mockComponentFindMany.mockResolvedValue([
+      // `link-card` is 16:9 in the registry.
+      { id: "c1", componentId: "link-card", aspect: "2/1", logger: null, props: {}, gridIndex: null, gridSpan: null, publishedAt: NOW, createdAt: NOW, updatedAt: NOW },
+      { id: "c2", componentId: "link-card", aspect: null, logger: null, props: {}, gridIndex: null, gridSpan: null, publishedAt: NOW, createdAt: NOW, updatedAt: NOW },
+    ]);
+    const cards = await getGridCards();
+    expect(cards.map((card) => [card.id, card.aspect])).toEqual(
+      expect.arrayContaining([
+        ["wide", "1/1"],
+        ["unset", "1/1"],
+        ["c1", "1/1"],
+        ["c2", "1/1"],
+      ]),
+    );
+  });
+});
+
 describe("getGridShaderPresets", () => {
   beforeEach(() => {
     mockPublishedPresets.mockReset();

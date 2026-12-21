@@ -4,14 +4,12 @@ import {
   type GridDraft,
   type PendingComponentInsert,
 } from "@/utils/grid-draft";
-import type { DemoFrameAspectRatio } from "@/utils/demo-frame-sizing";
 import type { LinkCardConfig } from "@/domain/link-card";
 import type { PostCardConfig } from "@/domain/post";
 
 interface GridDraftStore extends GridDraft {
   setPin: (key: string, index: number | null) => void;
   setSpan: (key: string, span: number) => void;
-  setAspect: (key: string, aspect: DemoFrameAspectRatio) => void;
   setLogger: (key: string, logger: boolean) => void;
   setProps: (key: string, props: LinkCardConfig) => void;
   setCard: (key: string, card: PostCardConfig) => void;
@@ -29,9 +27,6 @@ export const useGridDraftStore = create<GridDraftStore>()((set) => ({
 
   // Callers clamp the span.
   setSpan: (key, span) => set((s) => ({ spans: { ...s.spans, [key]: span } })),
-
-  setAspect: (key, aspect) =>
-    set((s) => ({ aspects: { ...s.aspects, [key]: aspect } })),
 
   setLogger: (key, logger) =>
     set((s) => ({ loggers: { ...s.loggers, [key]: logger } })),

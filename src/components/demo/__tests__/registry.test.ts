@@ -84,21 +84,16 @@ describe("demo component registry", () => {
 });
 
 describe("pendingInsertFor", () => {
-  it("takes the registry's shape as the card's default", () => {
+  it("drafts a card for the demo at the seat it was asked for", () => {
     expect(pendingInsertFor("scheduling-layout-redesign", 3)).toMatchObject({
       componentId: "scheduling-layout-redesign",
       index: 3,
-      aspect: "2/1",
       logger: false,
     });
   });
 
   it("opens the log panel for a demo the registry logs", () => {
     expect(pendingInsertFor("calchemy-demo", 0).logger).toBe(true);
-  });
-
-  it("falls back to 3/2 for an entry that names no shape", () => {
-    expect(pendingInsertFor("calchemy-demo", 0).aspect).toBe("3/2");
   });
 
   it("carries a null seat through, for a widget chosen from a list", () => {

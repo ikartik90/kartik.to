@@ -36,20 +36,6 @@ export const ASPECT_RATIOS = {
 
 export type DemoFrameAspectRatio = keyof typeof ASPECT_RATIOS;
 
-/** 16:9 ↔ 9:16; returns `aspect` itself if the flip names no ratio. */
-export function aspectCounterpart(
-  aspect: DemoFrameAspectRatio,
-): DemoFrameAspectRatio {
-  const [w, h] = aspect.split("/");
-  const flipped = `${h}/${w}`;
-  return flipped in ASPECT_RATIOS ? (flipped as DemoFrameAspectRatio) : aspect;
-}
-
-export function isPortraitAspect(aspect: DemoFrameAspectRatio): boolean {
-  const [w, h] = ASPECT_RATIOS[aspect];
-  return h > w;
-}
-
 export function getAspectRatioHeight(
   width: number,
   aspectRatio: DemoFrameAspectRatio,

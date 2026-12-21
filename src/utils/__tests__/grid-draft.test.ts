@@ -82,7 +82,6 @@ describe("applyGridDraft", () => {
           key: "pending:1",
           componentId: "cosmic-track",
           index: 1,
-          aspect: "3/2",
           logger: false,
         },
       ],
@@ -99,7 +98,6 @@ describe("applyGridDraft", () => {
           key: "pending:1",
           componentId: "x",
           index: 0,
-          aspect: "1/1",
           logger: false,
         },
       ],
@@ -116,7 +114,6 @@ describe("applyGridDraft", () => {
           key: "pending:1",
           componentId: "x",
           index: 0,
-          aspect: "1/1",
           logger: false,
         },
       ],
@@ -134,7 +131,6 @@ describe("applyGridDraft", () => {
           key: "pending:1",
           componentId: "x",
           index: 0,
-          aspect: "1/1",
           logger: false,
         },
       ],
@@ -179,7 +175,6 @@ describe("applyGridDraft", () => {
           key: "pending:1",
           componentId: "x",
           index: 0,
-          aspect: "1/1",
           logger: false,
         },
       ],
@@ -189,69 +184,13 @@ describe("applyGridDraft", () => {
   });
 });
 
-describe("applyGridDraft — aspect", () => {
-  it("reshapes a card the draft gave an aspect to", () => {
-    const cards = [post("a"), post("bb")];
-    const out = applyGridDraft(cards, {
-      ...emptyGridDraft(),
-      aspects: { "post:a": "3/4" },
-    });
-    expect(out.find((c) => c.key === "post:a")?.aspect).toBe("3/4");
-    expect(cards[0].aspect).toBe("16/9");
-  });
-
-  it("leaves every other card at the shape it came with", () => {
-    const out = applyGridDraft([post("a"), comp("c1")], {
-      ...emptyGridDraft(),
-      aspects: { "post:a": "1/1" },
-    });
-    expect(out.find((c) => c.key === "component:c1")?.aspect).toBe("3/2");
-  });
-
-  it("keeps a pin, a span and an aspect on the same card", () => {
-    const out = applyGridDraft([post("a"), post("bb"), post("ccc")], {
-      ...emptyGridDraft(),
-      pins: { "post:a": 2 },
-      spans: { "post:a": 2 },
-      aspects: { "post:a": "2/1" },
-    });
-    expect(keys(out).indexOf("post:a")).toBe(2);
-    const card = out.find((c) => c.key === "post:a");
-    expect(card?.span).toBe(2);
-    expect(card?.aspect).toBe("2/1");
-  });
-
-  it("overrides the shape a pending insert arrived with", () => {
+describe("applyGridDraft — shape", () => {
+  it("draws a pending insert square, like every saved card", () => {
     const out = applyGridDraft([post("a")], {
       ...emptyGridDraft(),
-      inserts: [
-        {
-          key: "pending:1",
-          componentId: "x",
-          index: 0,
-          aspect: "3/2",
-          logger: false,
-        },
-      ],
-      aspects: { "pending:1": "9/16" },
+      inserts: [{ key: "pending:1", componentId: "x", index: 0, logger: false }],
     });
-    expect(out.find((c) => c.key === "pending:1")?.aspect).toBe("9/16");
-  });
-
-  it("leaves an untouched insert at the shape the registry gave it", () => {
-    const out = applyGridDraft([post("a")], {
-      ...emptyGridDraft(),
-      inserts: [
-        {
-          key: "pending:1",
-          componentId: "x",
-          index: 0,
-          aspect: "3/2",
-          logger: false,
-        },
-      ],
-    });
-    expect(out.find((c) => c.key === "pending:1")?.aspect).toBe("3/2");
+    expect(out.find((c) => c.key === "pending:1")?.aspect).toBe("1/1");
   });
 });
 
@@ -266,11 +205,6 @@ describe("isGridDraftDirty", () => {
     ).toBe(true);
   });
 
-  it("is dirty once a card has been reshaped", () => {
-    expect(
-      isGridDraftDirty({ ...emptyGridDraft(), aspects: { "post:a": "1/1" } }),
-    ).toBe(true);
-  });
 });
 
 const loggerOf = (cards: ReturnType<typeof applyGridDraft>, key: string) => {
@@ -313,7 +247,6 @@ describe("applyGridDraft — logger", () => {
           key: "pending:1",
           componentId: "x",
           index: 0,
-          aspect: "3/2",
           logger: true,
         },
       ],
@@ -330,7 +263,6 @@ describe("applyGridDraft — logger", () => {
           key: "pending:1",
           componentId: "x",
           index: 0,
-          aspect: "3/2",
           logger: true,
         },
       ],
@@ -383,7 +315,6 @@ describe("applyGridDraft — configuration", () => {
           key: "pending:1",
           componentId: "link-card",
           index: 0,
-          aspect: "16/9",
           logger: false,
         },
       ],
@@ -400,7 +331,6 @@ describe("applyGridDraft — configuration", () => {
           key: "pending:1",
           componentId: "link-card",
           index: 0,
-          aspect: "16/9",
           logger: false,
         },
       ],
@@ -487,7 +417,6 @@ describe("applyGridDraft — a widget added with no seat", () => {
           key: "pending:1",
           componentId: "cosmic-track",
           index: null,
-          aspect: "3/2",
           logger: false,
         },
       ],
@@ -505,7 +434,6 @@ describe("applyGridDraft — a widget added with no seat", () => {
           key: "pending:1",
           componentId: "cosmic-track",
           index: null,
-          aspect: "3/2",
           logger: false,
         },
       ],

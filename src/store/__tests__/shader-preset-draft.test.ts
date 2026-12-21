@@ -85,36 +85,6 @@ describe("useShaderPresetDraftStore", () => {
     expect(content.settings).toEqual(savedSettings(SHADER_SPECS.cosmicTrack));
   });
 
-  it("opens a switched-to shader square", () => {
-    useShaderPresetDraftStore.getState().setAspect("16/9");
-    useShaderPresetDraftStore.getState().selectShader("cosmicTrack");
-
-    expect(useShaderPresetDraftStore.getState().aspect).toBe("1/1");
-  });
-
-  it("leaves the draft clean when only the shape moves", () => {
-    useShaderPresetDraftStore.getState().setAspect("4/3");
-
-    expect(useShaderPresetDraftStore.getState().isDirty).toBe(false);
-    expect(useShaderPresetDraftStore.getState().aspect).toBe("4/3");
-  });
-
-  it("writes no placement for a shape that was only looked at", () => {
-    useShaderPresetDraftStore.getState().setFraming("scale", 2);
-    useShaderPresetDraftStore.getState().setAspect("4/3");
-    useShaderPresetDraftStore.getState().setAspect("16/9");
-
-    const { framing } = useShaderPresetDraftStore.getState().settings;
-    expect(Object.keys(framing)).toEqual(["1/1"]);
-  });
-
-  it("leaves the shape alone when the params are reset", () => {
-    useShaderPresetDraftStore.getState().setAspect("4/3");
-    useShaderPresetDraftStore.getState().resetParams();
-
-    expect(useShaderPresetDraftStore.getState().aspect).toBe("4/3");
-  });
-
   it("resets a loaded preset's params to what was saved, not to the defaults", () => {
     const saved = {
       ...savedSettings(SHADER_SPECS.cosmicTrack),
@@ -162,15 +132,14 @@ describe("useShaderPresetDraftStore", () => {
   // Unreachable while SHADER_SPECS holds one shader; the guard in `savedParamsFor` remains.
   it.todo("resets to the defaults after switching off the saved preset's shader");
 
-  const framing = () => framingFor(useShaderPresetDraftStore.getState().settings, useShaderPresetDraftStore.getState().aspect);
+  const framing = () => framingFor(useShaderPresetDraftStore.getState().settings, "1/1");
 
-  it("writes a placement onto the shape on screen and no other", () => {
-    useShaderPresetDraftStore.getState().setAspect("4/3");
+  it("writes a placement onto the square and no other shape", () => {
     useShaderPresetDraftStore.getState().setFraming("scale", 2);
 
-    const { settings } = useShaderPresetDraftStore.getState();
-    expect(settings.framing["4/3"]?.scale).toBe(2);
-    expect(settings.framing["16/9"]).toBeUndefined();
+    const { framing } = useShaderPresetDraftStore.getState().settings;
+    expect(framing["1/1"]?.scale).toBe(2);
+    expect(Object.keys(framing)).toEqual(["1/1"]);
   });
 
   it("keeps a placement out of the shader's own params", () => {
@@ -179,82 +148,30 @@ describe("useShaderPresetDraftStore", () => {
     expect("scale" in useShaderPresetDraftStore.getState().settings.params).toBe(false);
   });
 
-  it("gives each shape back its own placement", () => {
-    useShaderPresetDraftStore.getState().setAspect("4/3");
-    useShaderPresetDraftStore.getState().setFraming("scale", 2);
-    useShaderPresetDraftStore.getState().setAspect("16/9");
-    useShaderPresetDraftStore.getState().setFraming("scale", 3);
-
-    useShaderPresetDraftStore.getState().setAspect("4/3");
-    expect(framing().scale).toBe(2);
-    useShaderPresetDraftStore.getState().setAspect("16/9");
-    expect(framing().scale).toBe(3);
-  });
-
-  it("carries the placement into a shape of the same orientation", () => {
-    useShaderPresetDraftStore.getState().setAspect("16/9");
-    useShaderPresetDraftStore.getState().setFraming("rotation", 30);
-    useShaderPresetDraftStore.getState().setFraming("scale", 2);
-    useShaderPresetDraftStore.getState().setAspect("4/3");
-
-    expect(framing()).toMatchObject({ scale: 2, rotation: 30 });
-  });
-
-  it("carries the placement across an orientation change, unchanged", () => {
-    useShaderPresetDraftStore.getState().setAspect("4/3");
-    useShaderPresetDraftStore.getState().setFraming("rotation", 30);
-    useShaderPresetDraftStore.getState().setFraming("scale", 2);
-    useShaderPresetDraftStore.getState().setAspect("3/4");
-
-    expect(framing()).toMatchObject({ scale: 2, rotation: 30 });
-  });
-
-  it("lets the two sides of an orientation pair be framed apart", () => {
-    useShaderPresetDraftStore.getState().setAspect("4/3");
-    useShaderPresetDraftStore.getState().setFraming("rotation", 30);
-    useShaderPresetDraftStore.getState().setAspect("3/4");
-    useShaderPresetDraftStore.getState().setFraming("rotation", -90);
-
-    expect(framing().rotation).toBe(-90);
-    useShaderPresetDraftStore.getState().setAspect("4/3");
-    expect(framing().rotation).toBe(30);
-  });
-
-  it("keeps an unframed shape following the shape it inherits from", () => {
-    useShaderPresetDraftStore.getState().setAspect("16/9");
-    useShaderPresetDraftStore.getState().setFraming("scale", 2);
-    useShaderPresetDraftStore.getState().setAspect("2/1");
-    expect(framing().scale).toBe(2);
-
-    useShaderPresetDraftStore.getState().setAspect("16/9");
-    useShaderPresetDraftStore.getState().setFraming("scale", 4);
-    useShaderPresetDraftStore.getState().setAspect("2/1");
-
-    expect(framing().scale).toBe(4);
-  });
-
   it("keeps the placements across a shader switch", () => {
-    useShaderPresetDraftStore.getState().setAspect("4/3");
     useShaderPresetDraftStore.getState().setFraming("scale", 2);
     useShaderPresetDraftStore.getState().selectShader("cosmicTrack");
-    // The switch opens square, so go back to the shape the work was done in.
-    useShaderPresetDraftStore.getState().setAspect("4/3");
 
     expect(framing().scale).toBe(2);
   });
 
-  it("resets the placement of the shape on screen, and only that one", () => {
-    useShaderPresetDraftStore.getState().setAspect("4/3");
+  it("resets the square's placement and leaves another shape's saved one alone", () => {
+    useShaderPresetDraftStore.getState().load({
+      id: "preset-1",
+      title: "Dusk",
+      shaderId: "cosmicTrack",
+      settings: {
+        ...savedSettings(SHADER_SPECS.cosmicTrack),
+        framing: { "16/9": { ...FRAMING_DEFAULTS, scale: 3 } },
+      },
+      publishedAt: null,
+    });
     useShaderPresetDraftStore.getState().setFraming("scale", 2);
-    useShaderPresetDraftStore.getState().setAspect("16/9");
-    useShaderPresetDraftStore.getState().setFraming("scale", 3);
     useShaderPresetDraftStore.getState().resetParams();
 
-    expect(
-      useShaderPresetDraftStore.getState().settings.framing["16/9"],
-    ).toBeUndefined();
-    expect(framing().scale).toBe(2);
-    expect(useShaderPresetDraftStore.getState().settings.framing["4/3"]?.scale).toBe(2);
+    const { framing: saved } = useShaderPresetDraftStore.getState().settings;
+    expect(saved["1/1"]).toBeUndefined();
+    expect(saved["16/9"]?.scale).toBe(3);
   });
 
   it("resets to the saved placement where the preset has one", () => {
@@ -264,70 +181,14 @@ describe("useShaderPresetDraftStore", () => {
       shaderId: "cosmicTrack",
       settings: {
         ...savedSettings(SHADER_SPECS.cosmicTrack),
-        framing: { "4/3": { ...FRAMING_DEFAULTS, scale: 2 } },
+        framing: { "1/1": { ...FRAMING_DEFAULTS, scale: 2 } },
       },
       publishedAt: null,
     });
-    // A load opens square, so the shape under test must be put on screen first.
-    useShaderPresetDraftStore.getState().setAspect("4/3");
     useShaderPresetDraftStore.getState().setFraming("scale", 3.5);
     useShaderPresetDraftStore.getState().resetParams();
 
     expect(framing().scale).toBe(2);
-  });
-
-  const edited = () => useShaderPresetDraftStore.getState().editedAspects;
-
-  it("opens with no shape marked", () => {
-    expect(edited()).toEqual([]);
-  });
-
-  it("marks a shape when its framing is moved", () => {
-    useShaderPresetDraftStore.getState().setAspect("4/3");
-    useShaderPresetDraftStore.getState().setFraming("scale", 2);
-
-    expect(edited()).toEqual(["4/3"]);
-  });
-
-  it("marks nothing for a shape that was only looked at", () => {
-    useShaderPresetDraftStore.getState().setAspect("4/3");
-    useShaderPresetDraftStore.getState().setAspect("16/9");
-    useShaderPresetDraftStore.getState().setAspect("9/16");
-
-    expect(edited()).toEqual([]);
-  });
-
-  it("marks each edited shape once, however many sliders move", () => {
-    useShaderPresetDraftStore.getState().setAspect("4/3");
-    useShaderPresetDraftStore.getState().setFraming("scale", 2);
-    useShaderPresetDraftStore.getState().setFraming("rotation", 15);
-    useShaderPresetDraftStore.getState().setAspect("16/9");
-    useShaderPresetDraftStore.getState().setFraming("scale", 3);
-
-    expect(edited()).toEqual(["4/3", "16/9"]);
-  });
-
-  it("unmarks the shape Reset puts back, and no other", () => {
-    useShaderPresetDraftStore.getState().setAspect("4/3");
-    useShaderPresetDraftStore.getState().setFraming("scale", 2);
-    useShaderPresetDraftStore.getState().setAspect("16/9");
-    useShaderPresetDraftStore.getState().setFraming("scale", 3);
-    useShaderPresetDraftStore.getState().resetParams();
-
-    expect(edited()).toEqual(["4/3"]);
-  });
-
-  it("clears the marks when a preset is loaded", () => {
-    useShaderPresetDraftStore.getState().setFraming("scale", 2);
-    useShaderPresetDraftStore.getState().load({
-      id: "preset-1",
-      title: "Dusk",
-      shaderId: "cosmicTrack",
-      settings: savedSettings(SHADER_SPECS.cosmicTrack),
-      publishedAt: null,
-    });
-
-    expect(edited()).toEqual([]);
   });
 
   it("opens a draft with nothing published behind it", () => {
@@ -360,11 +221,6 @@ describe("useShaderPresetDraftStore", () => {
     useShaderPresetDraftStore.getState().reset();
 
     expect(useShaderPresetDraftStore.getState().publishedAt).toBeNull();
-  });
-
-  // The literal, not the constant the code reads, so a changed default fails here.
-  it("opens a new draft square", () => {
-    expect(useShaderPresetDraftStore.getState().aspect).toBe("1/1");
   });
 
   const preset = (id: string, travel = 0.5) => ({
@@ -407,15 +263,13 @@ describe("useShaderPresetDraftStore", () => {
     expect(useShaderPresetDraftStore.getState().isDirty).toBe(false);
   });
 
-  it("brings a preset's reframed shapes back with it", () => {
+  it("brings a preset's reframing back with it", () => {
     useShaderPresetDraftStore.getState().load(preset("a"));
-    useShaderPresetDraftStore.getState().setAspect("16/9");
     useShaderPresetDraftStore.getState().setFraming("scale", 2);
     useShaderPresetDraftStore.getState().load(preset("b"));
     useShaderPresetDraftStore.getState().load(preset("a"));
 
-    expect(useShaderPresetDraftStore.getState().editedAspects).toEqual(["16/9"]);
-    expect(useShaderPresetDraftStore.getState().aspect).toBe("16/9");
+    expect(framing().scale).toBe(2);
   });
 
   it("does not buffer a draft against itself when a save re-adopts it", () => {

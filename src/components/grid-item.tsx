@@ -30,7 +30,6 @@ export interface GridItemProps {
   canRemoveColumn: boolean;
   onAddColumn: () => void;
   onRemoveColumn: () => void;
-  onAspectChange: (aspect: DemoFrameAspectRatio) => void;
   propertiesOpen: boolean;
   onToggleProperties: () => void;
   onUnpublish?: () => void;
@@ -117,7 +116,6 @@ export function GridItem({
   canRemoveColumn,
   onAddColumn,
   onRemoveColumn,
-  onAspectChange,
   propertiesOpen,
   onToggleProperties,
   onUnpublish,
@@ -159,8 +157,6 @@ export function GridItem({
             onMoveForward={onMoveForward}
             onAddColumn={onAddColumn}
             onRemoveColumn={onRemoveColumn}
-            aspect={aspect}
-            onAspectChange={onAspectChange}
             propertiesOpen={propertiesOpen}
             onToggleProperties={onToggleProperties}
             onUnpublish={onUnpublish}

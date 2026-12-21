@@ -127,7 +127,6 @@ export function pendingInsertFor(
     key: nextPendingKey(),
     componentId,
     index,
-    aspect: entry?.aspectRatio ?? "3/2",
     logger: Boolean(entry?.logger),
   };
 }

@@ -13,13 +13,10 @@ import { getPublishedShaderPresets } from "@/app/actions/shader-preset";
 import { listApprovedIconsWithSvg } from "@/lib/icons";
 import type { CoverIcon } from "@/domain/icon";
 import { GRID_CATEGORIES, POST_CATEGORIES } from "@/data/post-categories";
+import { CARD_ASPECT } from "@/data/home-grid";
 import { getPostReadUrl } from "@/utils/post-urls";
 
 // The homepage feed: published posts and components as one list in grid order, so a pin's seat counts across all.
-
-/** Default tile shape; a post's own `aspect` overrides it. */
-const POST_ASPECT: DemoFrameAspectRatio = "16/9";
-const COMPONENT_FALLBACK_ASPECT: DemoFrameAspectRatio = "3/2";
 
 interface GridCardBase {
   /** Stable across renders and unique across the two tables. */
@@ -66,7 +63,7 @@ function postToCard(post: Post): GridPostCard {
     card: post.card ?? {},
     gridIndex: post.gridIndex ?? null,
     publishedAt: post.publishedAt ?? null,
-    aspect: post.aspect ?? POST_ASPECT,
+    aspect: CARD_ASPECT,
     span: post.gridSpan ?? 1,
   };
 }
@@ -115,10 +112,7 @@ export async function getGridCards(): Promise<GridCard[]> {
         key: `component:${row.id}`,
         id: row.id,
         componentId: row.componentId,
-        // Null defers to the registry, so a later correction there reaches every showing.
-        aspect: (row.aspect as DemoFrameAspectRatio | null) ??
-          entry.aspectRatio ??
-          COMPONENT_FALLBACK_ASPECT,
+        aspect: CARD_ASPECT,
         logger: row.logger ?? Boolean(entry.logger),
         props: LinkCardConfigSchema.safeParse(row.props ?? {}).data ?? {},
         gridIndex: row.gridIndex,

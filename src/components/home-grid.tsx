@@ -388,7 +388,6 @@ export function HomeGrid({
             onRemoveColumn={() =>
               draft.setSpan(card.key, Math.max(1, card.span - 1))
             }
-            onAspectChange={(aspect) => draft.setAspect(card.key, aspect)}
             propertiesOpen={propertiesKey === card.key}
             onToggleProperties={() => togglePropertiesPanel(card.key)}
             onUnpublish={

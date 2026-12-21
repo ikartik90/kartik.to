@@ -214,8 +214,6 @@ describe("ShaderPlayground panel dismissal", () => {
 
   const panel = () => screen.getByRole("complementary", { name: "Preset properties" });
   const reopen = () => screen.queryByRole("button", { name: "Preset properties" });
-  const railToolbar = () =>
-    screen.getByRole("toolbar", { name: "Preview aspect ratio" });
 
   it("opens with the panel up, and nothing offering to open it", async () => {
     await renderReady();
@@ -241,7 +239,7 @@ describe("ShaderPlayground panel dismissal", () => {
     expect(panel().hasAttribute("data-dismissed")).toBe(true);
   });
 
-  it("offers the way back in the aspect rail's toolbar, behind a separator", async () => {
+  it("offers the way back on its own, with nothing before it", async () => {
     const user = userEvent.setup();
     await renderReady();
 
@@ -249,10 +247,7 @@ describe("ShaderPlayground panel dismissal", () => {
 
     const button = reopen();
     expect(button).not.toBeNull();
-    expect(button?.parentElement?.contains(railToolbar())).toBe(true);
-    expect(button?.previousElementSibling?.getAttribute("aria-hidden")).toBe(
-      "true",
-    );
+    expect(button?.previousElementSibling).toBeNull();
   });
 
   it("brings the panel back, and stops offering to", async () => {
@@ -601,83 +596,28 @@ describe("ShaderPlayground dither group", () => {
   it.todo("is absent for a shader that has none");
 });
 
-describe("ShaderPlayground aspect toolbar", () => {
+describe("ShaderPlayground preview shape", () => {
   beforeEach(() => useShaderPresetDraftStore.getState().reset());
   afterEach(cleanup);
 
-  const aspectRail = () =>
-    screen.getByRole("toolbar", { name: "Preview aspect ratio" });
+  const stage = (container: HTMLElement) =>
+    container.querySelector<HTMLElement>("[data-preset-stage]");
 
-  const gutterRow = () => {
-    const menu = screen.getByRole("button", { name: "Menu" });
-    const toggle = screen.getByRole("button", { name: "Light theme" });
-    return Array.from(document.querySelectorAll("div"))
-      .filter((el) => el.contains(menu) && el.contains(toggle))
-      .pop();
-  };
-
-  it("keeps the gutter row to the page's own two controls", async () => {
+  it("offers no shape to pick", async () => {
     await renderReady();
-    const menu = screen.getByRole("button", { name: "Menu" });
-    const toggle = screen.getByRole("button", { name: "Light theme" });
-    const order = Array.from(gutterRow()?.children ?? []);
-
-    expect(order.length).toBe(2);
-    expect(order[0].contains(menu)).toBe(true);
-    expect(order[1].contains(toggle)).toBe(true);
-    expect(gutterRow()?.contains(aspectRail())).toBe(false);
+    expect(screen.queryByRole("toolbar", { name: "Preview aspect ratio" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "16:9" })).toBeNull();
   });
 
-  it("stands with the card, after the gutter row", async () => {
-    await renderReady();
-    const rail = aspectRail();
-    const card = document.querySelector("[data-preset-stage]");
-    const canvas = card?.parentElement;
-    const kids = Array.from(canvas?.children ?? []);
-
-    expect(canvas?.contains(rail)).toBe(true);
-    expect(kids.findIndex((el) => el.contains(rail))).toBeGreaterThan(
-      kids.findIndex((el) => el === gutterRow()),
-    );
-  });
-
-  it("opens square", async () => {
-    await renderReady();
-    expect(
-      aspectRail()
-        .querySelector('button[aria-pressed="true"]')
-        ?.getAttribute("aria-label"),
-    ).toBe("1:1");
-  });
-
-  it("records the shape on the draft without dirtying it", async () => {
-    const user = userEvent.setup();
-    await renderReady();
-
-    await user.click(screen.getByRole("button", { name: "4:3" }));
-
-    expect(useShaderPresetDraftStore.getState().aspect).toBe("4/3");
-    expect(useShaderPresetDraftStore.getState().isDirty).toBe(false);
-  });
-
-  it("reshapes the preview to the chosen frame", async () => {
-    const user = userEvent.setup();
+  it("frames the preview square", async () => {
     const { container } = await renderReady();
-    const preset = () =>
-      container.querySelector<HTMLElement>("[data-preset-stage]");
-
-    await waitFor(() => expect(preset()).not.toBeNull());
-    expect(preset()?.style.getPropertyValue("--preset-w")).toBe("1");
-    expect(preset()?.style.getPropertyValue("--preset-h")).toBe("1");
-
-    await user.click(screen.getByRole("button", { name: "16:9" }));
-
-    expect(preset()?.style.getPropertyValue("--preset-w")).toBe("16");
-    expect(preset()?.style.getPropertyValue("--preset-h")).toBe("9");
+    await waitFor(() => expect(stage(container)).not.toBeNull());
+    expect(stage(container)?.style.getPropertyValue("--preset-w")).toBe("1");
+    expect(stage(container)?.style.getPropertyValue("--preset-h")).toBe("1");
   });
 
-  it("opens a saved preset square as well", () => {
-    render(
+  it("frames a saved preset square too, whatever shape it was framed for", () => {
+    const { container } = render(
       <ShaderPlayground
         preset={{
           id: "preset-1",
@@ -691,43 +631,8 @@ describe("ShaderPlayground aspect toolbar", () => {
         }}
       />,
     );
-
-    expect(
-      aspectRail()
-        .querySelector('button[aria-pressed="true"]')
-        ?.getAttribute("aria-label"),
-    ).toBe("1:1");
-  });
-});
-
-describe("ShaderPlayground unsaved marks", () => {
-  beforeEach(() => {
-    useShaderPresetDraftStore.getState().reset();
-    (getShaderPresets as Mock).mockResolvedValue([]);
-  });
-  afterEach(cleanup);
-
-  const railMarked = () =>
-    !!screen
-      .getByRole("toolbar", { name: "Preview aspect ratio" })
-      .querySelector("[data-unsaved]");
-
-  it("marks the reframed shape for the author", async () => {
-    signedIn();
-    await renderReady();
-
-    expect(railMarked()).toBe(false);
-    act(() => useShaderPresetDraftStore.getState().setFraming("rotation", 30));
-    expect(railMarked()).toBe(true);
-  });
-
-  it("marks nothing for a visitor, who has no save to be behind on", async () => {
-    signedOut();
-    await renderReady();
-
-    act(() => useShaderPresetDraftStore.getState().setFraming("rotation", 30));
-    expect(useShaderPresetDraftStore.getState().editedAspects).toContain("1/1");
-    expect(railMarked()).toBe(false);
+    expect(stage(container)?.style.getPropertyValue("--preset-w")).toBe("1");
+    expect(stage(container)?.style.getPropertyValue("--preset-h")).toBe("1");
   });
 });
 
@@ -939,7 +844,6 @@ describe("ShaderPlayground preloader", () => {
 
     const page = screen.getByRole("main");
     expect(page.hasAttribute("data-entered")).toBe(false);
-    screen.getByRole("toolbar", { name: "Preview aspect ratio" });
 
     await act(async () => {
       settle([]);
@@ -975,92 +879,18 @@ describe("ShaderPlayground framing", () => {
   });
   afterEach(cleanup);
 
-  const rail = () =>
-    screen.getByRole("toolbar", { name: "Preview aspect ratio" });
-  const pick = (ratio: string) =>
-    fireEvent.click(within(rail()).getByRole("button", { name: ratio }));
-  const flip = (to: "portrait" | "landscape") =>
-    fireEvent.click(
-      within(rail()).getByRole("button", { name: `Switch to ${to}` }),
-    );
-
-  const framingSlider = (label: string) => {
-    const group = screen.getByRole("group", { name: /^Framing/ });
-    return within(group)
-      .getAllByRole("slider")
-      .find((node) =>
-        node.closest("[data-field]")?.textContent?.startsWith(label),
-      );
-  };
-
   it("names the shape its placement controls apply to", async () => {
     await renderReady();
-
     expect(screen.getByRole("group", { name: "Framing 1:1" })).toBeTruthy();
-    pick("4:3");
-    expect(screen.getByRole("group", { name: "Framing 4:3" })).toBeTruthy();
   });
 
-  // Rotation, not scale: its step lands on whole numbers.
-  it("keeps a placement per shape, and gives each one back", async () => {
-    await renderReady();
-    pick("16:9");
-
-    act(() => useShaderPresetDraftStore.getState().setFraming("rotation", 30));
-    pick("4:3");
-    act(() => useShaderPresetDraftStore.getState().setFraming("rotation", -90));
-
-    expect(framingSlider("Rotation")?.getAttribute("aria-valuenow")).toBe(
-      "-90",
-    );
-    pick("16:9");
-    expect(framingSlider("Rotation")?.getAttribute("aria-valuenow")).toBe("30");
-  });
-
-  it("carries the placement across an orientation change, unchanged", async () => {
-    await renderReady();
-    // Square has no other side, so start from 4:3.
-    pick("4:3");
-
-    act(() => useShaderPresetDraftStore.getState().setFraming("rotation", 30));
-    flip("portrait");
-
-    expect(screen.getByRole("group", { name: "Framing 3:4" })).toBeTruthy();
-    expect(framingSlider("Rotation")?.getAttribute("aria-valuenow")).toBe("30");
-  });
-
-  it("lets the two sides of an orientation pair be framed apart", async () => {
-    await renderReady();
-    pick("4:3");
-
-    act(() => useShaderPresetDraftStore.getState().setFraming("rotation", 30));
-    flip("portrait");
-    act(() => useShaderPresetDraftStore.getState().setFraming("rotation", -90));
-
-    expect(framingSlider("Rotation")?.getAttribute("aria-valuenow")).toBe(
-      "-90",
-    );
-    flip("landscape");
-    expect(framingSlider("Rotation")?.getAttribute("aria-valuenow")).toBe("30");
-  });
-
-  it("carries the placement between shapes of one orientation", async () => {
-    await renderReady();
-
-    pick("16:9");
-    act(() => useShaderPresetDraftStore.getState().setFraming("rotation", 30));
-    pick("4:3");
-
-    expect(framingSlider("Rotation")?.getAttribute("aria-valuenow")).toBe("30");
-  });
-
-  it("hands the shader the placement of the shape on screen", async () => {
+  it("hands the shader the square's placement", async () => {
     await renderReady();
 
     act(() => useShaderPresetDraftStore.getState().setFraming("scale", 2));
-    const { settings, aspect } = useShaderPresetDraftStore.getState();
+    const { settings } = useShaderPresetDraftStore.getState();
 
-    expect(shaderParamsFor(settings, aspect).scale).toBe(2);
+    expect(shaderParamsFor(settings, "1/1").scale).toBe(2);
     expect("scale" in settings.params).toBe(false);
   });
 });

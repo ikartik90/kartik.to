@@ -2,11 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { css } from "../../styled-system/css";
-import {
-  inlineEditRow,
-  menuIcon,
-  toolbarSwatch,
-} from "../../styled-system/recipes";
+import { menuIcon, toolbarSwatch } from "../../styled-system/recipes";
 import { OptionList } from "@/components/ui/input/option-list";
 import LinkIcon from "@/assets/icons/link.svg";
 import EditIcon from "@/assets/icons/edit.svg";
@@ -18,7 +14,64 @@ import type { ButtonLinkColor } from "@/domain/nodes";
 
 const iconStyle = menuIcon();
 
-const editRow = inlineEditRow();
+// The inline editor that replaces the toolbar's buttons: an icon, a text input and an Esc hint.
+const editRow = {
+  root: css({
+    display: "flex",
+    // Shrinkable, or the input's intrinsic width pushes the toolbar wider than its cell.
+    flex: "1 0 0",
+    minWidth: 0,
+    alignItems: "center",
+    gap: "sm",
+    height: "token(spacing.4xl)",
+    paddingInline: "xs",
+  }),
+  input: css({
+    flex: "1 0 0",
+    minWidth: 0,
+    paddingInlineStart: "sm",
+    background: "transparent",
+    border: "none",
+    color: "text.default",
+    textStyle: "bodySmall",
+    // The pill is the focus indicator.
+    focusVisibleRing: "none",
+    _placeholder: { color: "text.default/40" },
+  }),
+  // Button height, so a stretched divider stops at 28px, not the toolbar's 40.
+  options: css({
+    display: "flex",
+    alignItems: "center",
+    gap: "sm",
+    flexShrink: 0,
+    height: "token(sizes.toolbarButton)",
+  }),
+  hint: css({
+    display: "flex",
+    alignItems: "center",
+    gap: "sm",
+    flexShrink: 0,
+  }),
+  hintKey: css({
+    display: "flex",
+    alignItems: "center",
+    paddingInline: "sm",
+    height: "token(spacing.xxl)",
+    borderRadius: "sm",
+    borderWidth: "token(spacing.3xs)",
+    borderStyle: "solid",
+    borderColor: "border.divider",
+    backgroundColor: "bg.itemHover",
+    color: "text.default",
+    textStyle: "caption",
+    whiteSpace: "nowrap",
+  }),
+  hintLabel: css({
+    color: "text.default/50",
+    textStyle: "caption",
+    whiteSpace: "nowrap",
+  }),
+};
 
 const swatchGroupStyle = css({ display: "contents" });
 

@@ -201,68 +201,20 @@ describe("saveGridLayout — widths", () => {
     });
   });
 
-  it("writes a component's shape to its own aspect column", async () => {
-    await saveGridLayout(draft({ aspects: { "component:xyz": "9/16" } }));
-    expect(componentUpdate).toHaveBeenCalledWith({
-      where: { id: "xyz" },
-      data: { aspect: "9/16" },
-    });
-  });
-
-  it("writes a post's shape to the post row", async () => {
-    await saveGridLayout(draft({ aspects: { "post:abc": "1/1" } }));
-    expect(postUpdate).toHaveBeenCalledWith({
-      where: { id: "abc" },
-      data: { aspect: "1/1" },
-    });
-  });
-
-  it("sends a seat, a width and a shape as one update", async () => {
+  it("sends a seat and a width as one update", async () => {
     await saveGridLayout(
       draft({
         pins: { "post:abc": 1 },
         spans: { "post:abc": 2 },
-        aspects: { "post:abc": "2/1" },
       }),
     );
     expect(postUpdate).toHaveBeenCalledOnce();
     expect(postUpdate).toHaveBeenCalledWith({
       where: { id: "abc" },
-      data: { gridIndex: 1, gridSpan: 2, aspect: "2/1" },
+      data: { gridIndex: 1, gridSpan: 2 },
     });
   });
 
-  it("creates an inserted component at the shape it was reshaped to", async () => {
-    await saveGridLayout(
-      draft({
-        inserts: [
-          {
-            key: "pending:1",
-            componentId: "cosmic-track",
-            index: 0,
-            aspect: "3/2",
-          },
-        ],
-        aspects: { "pending:1": "1/1" },
-      }),
-    );
-    expect(componentCreate).toHaveBeenCalledWith(
-      expect.objectContaining({
-        data: expect.objectContaining({ aspect: "1/1" }),
-      }),
-    );
-  });
-
-  it("refuses a shape the frame has no ratio for", async () => {
-    await expect(
-      saveGridLayout(
-        draft({
-          aspects: { "post:abc": "7/3" } as unknown as Record<string, never>,
-        }),
-      ),
-    ).rejects.toThrow();
-    expect(postUpdate).not.toHaveBeenCalled();
-  });
 });
 
 describe("saveGridLayout — log output", () => {
@@ -293,18 +245,17 @@ describe("saveGridLayout — log output", () => {
     });
   });
 
-  it("sends a seat, a shape and a log panel as one update", async () => {
+  it("sends a seat and a log panel as one update", async () => {
     await saveGridLayout(
       draft({
         pins: { "component:xyz": 1 },
-        aspects: { "component:xyz": "1/1" },
         loggers: { "component:xyz": true },
       }),
     );
     expect(componentUpdate).toHaveBeenCalledOnce();
     expect(componentUpdate).toHaveBeenCalledWith({
       where: { id: "xyz" },
-      data: { gridIndex: 1, aspect: "1/1", logger: true },
+      data: { gridIndex: 1, logger: true },
     });
   });
 
@@ -382,18 +333,17 @@ describe("saveGridLayout — configuration", () => {
     });
   });
 
-  it("sends a seat, a shape and a configuration as one update", async () => {
+  it("sends a seat and a configuration as one update", async () => {
     await saveGridLayout(
       draft({
         pins: { "component:xyz": 1 },
-        aspects: { "component:xyz": "1/1" },
         props: { "component:xyz": config },
       }),
     );
     expect(componentUpdate).toHaveBeenCalledOnce();
     expect(componentUpdate).toHaveBeenCalledWith({
       where: { id: "xyz" },
-      data: { gridIndex: 1, aspect: "1/1", props: config },
+      data: { gridIndex: 1, props: config },
     });
   });
 
