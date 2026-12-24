@@ -14,9 +14,9 @@ const rowStyle = css({
   height: "token(spacing.4xl)",
   paddingInline: "lg",
   "&:not(:first-child)": {
-    borderTopWidth: "token(spacing.3xs)",
+    borderTopWidth: "token(borderWidths.divider)",
     borderTopStyle: "solid",
-    borderTopColor: "field.border.default",
+    borderTopColor: "border.field.default",
   },
 });
 
@@ -27,12 +27,12 @@ const fieldStyle = css({
   padding: 0,
   border: "none",
   background: "transparent",
-  color: "field.text.default",
+  color: "ink.field.default",
   textStyle: "bodySmall",
-  caretColor: "field.text.active",
+  caretColor: "ink.field.focus",
   focusVisibleRing: "none",
   _focusVisible: { boxShadow: "none" },
-  "&::placeholder": { color: "field.text.placeholder" },
+  "&::placeholder": { color: "ink.field.placeholder" },
   "&::-webkit-search-cancel-button": { display: "none" },
 });
 

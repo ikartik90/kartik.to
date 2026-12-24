@@ -20,13 +20,13 @@ const MOTION: KeyframeAnimationOptions = { duration: 200, easing: "ease-out" };
 const rowStyle = css({ display: "flex", flexShrink: 0, alignItems: "center", gap: "xxl" });
 
 const stateStyle = css({
-  "&:not([aria-current=true]):hover": { backgroundColor: "bg.surface" },
-  "&[aria-current=true]": { backgroundColor: "field.bg.active", color: "field.text.active" },
+  "&:not([aria-current=true]):hover": { backgroundColor: "bg.sheet" },
+  "&[aria-current=true]": { backgroundColor: "bg.field.selected", color: "ink.field.selected" },
 });
 
 // Figma's secondary and accent fills are see-through and vanish over the shader, so the pills are glass and the
 // current one takes the opaque active fill: Figma's accent over a dark ground.
-export const glassStyle = cx(css({ backgroundColor: "bg.surfaceGlass" }), stateStyle);
+export const glassStyle = cx(css({ backgroundColor: "bg.glass.default" }), stateStyle);
 
 const pillStyle = css({ flexShrink: 0, borderRadius: "full", textStyle: "bodySmall" });
 
@@ -36,7 +36,7 @@ const versionsStyle = css({
   flexShrink: 0,
   borderRadius: "full",
   overflow: "clip",
-  backgroundColor: "bg.surfaceGlass",
+  backgroundColor: "bg.glass.default",
 });
 
 // Inline: Panda's `backdropFilter` emits only the -webkit- form, which Chromium ignores.
@@ -49,9 +49,9 @@ const versionStyle = css({
   backgroundColor: "transparent",
   textStyle: "bodySmall",
   _active: { transform: "none" },
-  "& + &": { boxShadow: "inset 0.5px 0 0 var(--colors-bg-button-secondary-default)" },
+  "& + &": { boxShadow: "inset token(borderWidths.divider) 0 0 var(--colors-bg-button-secondary-default)" },
   "&[aria-current=true] + &, & + &[aria-current=true]": {
-    boxShadow: "inset 0.5px 0 0 var(--colors-field-border-active)",
+    boxShadow: "inset token(borderWidths.divider) 0 0 var(--colors-border-field-selected)",
   },
 });
 
@@ -107,7 +107,7 @@ const dotsStyle = css({
   gap: "md",
   padding: "calc(token(spacing.sm) + token(spacing.md))",
   borderRadius: "full",
-  backgroundColor: "bg.surfaceGlass",
+  backgroundColor: "bg.glass.default",
   transition: "opacity 200ms ease-out",
   _motionReduce: { transition: "none" },
   "&[data-away]": { opacity: 0 },
@@ -117,8 +117,8 @@ const dotStyle = css({
   width: "token(spacing.md)",
   height: "token(spacing.md)",
   borderRadius: "full",
-  backgroundColor: "field.text.default",
-  "&[data-current]": { backgroundColor: "field.text.active" },
+  backgroundColor: "ink.field.default",
+  "&[data-current]": { backgroundColor: "ink.field.selected" },
 });
 
 const dockRowStyle = css({ padding: "sm", "&[data-away] > *": { opacity: 0 } });

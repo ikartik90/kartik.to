@@ -54,7 +54,7 @@ const messageStyle = css({
   paddingInline: "lg",
   paddingBlockStart: "md",
   textStyle: "bodySmall",
-  color: "text.body/50",
+  color: "ink.paragraph/50",
   textWrap: "pretty",
 });
 

@@ -46,7 +46,7 @@ const headingStyle = css({
   maxWidth: "calc(token(sizes.articleShowcase) * 2 / 3)",
   textStyle: "subheadingLarge",
   textWrap: "balance",
-  color: "text.title",
+  color: "ink.title",
   marginBlockEnd: "calc(token(spacing.xl) + token(spacing.md))",
   _hasCursor: {
     marginBlockEnd: "calc(token(spacing.xl) + token(spacing.md) + token(spacing.sm))",
@@ -153,7 +153,7 @@ const masonryGridStyle = css({
     inset: 0,
     borderStyle: "solid",
     borderColor: "border.divider",
-    borderWidth: "token(spacing.3xs) 0 0 token(spacing.3xs)",
+    borderWidth: "token(borderWidths.divider) 0 0 token(borderWidths.divider)",
     pointerEvents: "none",
   },
 

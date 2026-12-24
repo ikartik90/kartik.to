@@ -4,7 +4,7 @@ import { defineSlotRecipe } from "@pandacss/dev";
 const transparencyCheckerboard = {
   backgroundColor: "bg.canvas",
   backgroundImage:
-    "conic-gradient(token(colors.bg.surface) 25%, transparent 0 50%, token(colors.bg.surface) 0 75%, transparent 0)",
+    "conic-gradient(token(colors.bg.sheet) 25%, transparent 0 50%, token(colors.bg.sheet) 0 75%, transparent 0)",
   backgroundSize: "token(spacing.xl) token(spacing.xl)",
 } as const;
 
@@ -145,7 +145,7 @@ export const carousel = defineSlotRecipe({
       position: "relative",
       overflow: "hidden",
       borderRadius: "xl",
-      borderWidth: "token(spacing.3xs)",
+      borderWidth: "token(borderWidths.divider)",
       borderStyle: "solid",
       borderColor: "border.divider",
       "&[data-media-cell]": { cursor: "grab" },
@@ -165,7 +165,7 @@ export const carousel = defineSlotRecipe({
         transition: "none",
         borderStyle: "dashed",
         borderWidth: "token(spacing.xxs)",
-        borderColor: "field.border.default",
+        borderColor: "border.field.default",
         "& > *": { opacity: 0 },
       },
       // Under the carried photo as it flies in.
@@ -181,7 +181,7 @@ export const carousel = defineSlotRecipe({
       appearance: "none",
       cursor: "zoom-in",
       "html[data-keyboard-focus] &:focus-visible": {
-        boxShadow: "inset 0 0 0 1.5px var(--colors-border-focus-ring)",
+        boxShadow: "inset 0 0 0 1.5px var(--colors-outline-focus)",
       },
     },
     image: {
@@ -214,7 +214,7 @@ export const carousel = defineSlotRecipe({
       pointerEvents: "none",
       overflow: "hidden",
       borderRadius: "xl",
-      borderWidth: "token(spacing.3xs)",
+      borderWidth: "token(borderWidths.divider)",
       borderStyle: "solid",
       borderColor: "border.divider",
       // Position on `translate`, press on `scale`, so the pointer tracking never transitions.
@@ -225,7 +225,7 @@ export const carousel = defineSlotRecipe({
       "& [data-checkered]": transparencyCheckerboard,
       willChange: "translate, scale, rotate",
       boxShadow:
-        "0 4px 16px color-mix(in srgb, var(--colors-neutral-900) 24%, transparent)",
+        "0 4px 16px color-mix(in srgb, var(--colors-shadow-ink) 24%, transparent)",
     },
     add: {
       display: "flex",
@@ -235,12 +235,12 @@ export const carousel = defineSlotRecipe({
       height: "var(--slide-height)",
       aspectRatio: "1",
       borderRadius: "xl",
-      borderWidth: "token(spacing.3xs)",
+      borderWidth: "token(borderWidths.divider)",
       borderStyle: "solid",
       borderColor: "border.divider",
-      backgroundColor: "bg.itemHover",
+      backgroundColor: "bg.field.hover",
       appearance: "none",
-      color: "field.text.default",
+      color: "ink.field.default",
       textStyle: "bodySmall",
       cursor: "pointer",
       userSelect: "none",
@@ -256,12 +256,12 @@ export const carousel = defineSlotRecipe({
       "& svg path[fill]": { fill: "currentColor" },
       "&:hover": { backgroundColor: "bg.button.secondary.hover" },
       "&:active": {
-        backgroundColor: "field.bg.active",
-        color: "field.text.active",
+        backgroundColor: "bg.field.selected",
+        color: "ink.field.selected",
       },
       "html[data-keyboard-focus] &": {
         "&:focus-visible": {
-          boxShadow: "inset 0 0 0 1.5px var(--colors-border-focus-ring)",
+          boxShadow: "inset 0 0 0 1.5px var(--colors-outline-focus)",
         },
       },
     },

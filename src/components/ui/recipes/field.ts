@@ -39,7 +39,7 @@ export const field = defineSlotRecipe({
       },
     },
     label: {
-      color: "field.text.muted",
+      color: "ink.field.muted",
       width: "token(spacing.full)",
       wordBreak: "break-word",
       cursor: "default",
@@ -48,13 +48,13 @@ export const field = defineSlotRecipe({
       // (the slider's div, which misses :focus-visible after a click), `aria-expanded` (open triggers).
       "[data-field]:has([data-control]:focus-visible, [data-control][role='slider']:focus, [data-control][aria-expanded='true']) &":
         {
-          color: "field.text.active",
+          color: "ink.field.focus",
         },
       "[data-field]:has([role='switch'], [role='checkbox']) &": {
         gridColumn: 2,
         gridRow: 1,
         width: "auto",
-        color: "field.text.default",
+        color: "ink.field.default",
         cursor: "pointer",
       },
     },
@@ -65,7 +65,7 @@ export const field = defineSlotRecipe({
       width: "token(spacing.full)",
       paddingInline: "md",
       borderRadius: "sm",
-      borderWidth: "token(spacing.3xs)",
+      borderWidth: "token(borderWidths.divider)",
       borderStyle: "solid",
       overflow: "hidden",
       cursor: "text",
@@ -75,23 +75,23 @@ export const field = defineSlotRecipe({
         alignItems: "flex-start",
         paddingBlock: "sm",
       },
-      backgroundColor: "field.bg.default",
-      borderColor: "field.border.default",
+      backgroundColor: "bg.field.default",
+      borderColor: "border.field.default",
       // The single colour source for the leading icon and the control (both `color: inherit`).
-      color: "field.text.default",
+      color: "ink.field.default",
       transition:
         "background-color 150ms ease, border-color 150ms ease, color 150ms ease",
       "[data-field]:has([data-control]:focus-visible, [data-control][role='slider']:focus, [data-control][aria-expanded='true']) &":
         {
-          backgroundColor: "field.bg.active",
-          borderColor: "field.border.active",
-          color: "field.text.active",
+          backgroundColor: "bg.field.focus",
+          borderColor: "border.field.focus",
+          color: "ink.field.focus",
         },
       // On the shell and inset, so `overflow: hidden` can't clip it.
       "html[data-keyboard-focus] [data-field]:has([data-control]:focus-visible) &":
         {
           boxShadow:
-            "inset 0 0 0 1.5px var(--colors-border-focus-ring)",
+            "inset 0 0 0 1.5px var(--colors-outline-focus)",
         },
       // `> svg` keeps this off icons inside the control.
       "& > svg": {
@@ -116,7 +116,7 @@ export const field = defineSlotRecipe({
       appearance: "none",
       color: "inherit",
       transition: "color 150ms ease",
-      caretColor: "field.text.active",
+      caretColor: "ink.field.focus",
       // `resize` off: the frame clips its overflow, so size the box with `rows`.
       "&:is(textarea)": {
         resize: "none",
@@ -124,17 +124,17 @@ export const field = defineSlotRecipe({
         overflowY: "auto",
       },
       "&::placeholder, &[data-placeholder]": {
-        color: "field.text.placeholder",
+        color: "ink.field.placeholder",
       },
       "[data-field]:has([data-control]:focus-visible, [data-control][role='slider']:focus, [data-control][aria-expanded='true']) &::placeholder, [data-field]:has([data-control]:focus-visible, [data-control][role='slider']:focus, [data-control][aria-expanded='true']) &[data-placeholder]":
-        { color: "field.text.activeMuted" },
+        { color: "ink.field.placeholderFocus" },
       // The frame clips an input's own ring, so the frame carries it instead.
       "html[data-keyboard-focus] &:focus-visible": {
         boxShadow: "none",
       },
     },
     hint: {
-      color: "field.text.muted",
+      color: "ink.field.muted",
       width: "token(spacing.full)",
       wordBreak: "break-word",
       marginTop: "sm",
@@ -148,12 +148,12 @@ export const field = defineSlotRecipe({
     separator: {
       alignSelf: "stretch",
       flexShrink: 0,
-      width: "token(spacing.3xs)",
-      backgroundColor: "field.border.default",
+      width: "token(borderWidths.divider)",
+      backgroundColor: "border.field.default",
       transition: "background-color 150ms ease",
       "[data-field]:has([data-control]:focus-visible, [data-control][role='slider']:focus) &":
         {
-          backgroundColor: "field.border.active",
+          backgroundColor: "border.field.focus",
         },
     },
     thumbnail: {
@@ -163,8 +163,8 @@ export const field = defineSlotRecipe({
       height: "token(spacing.xl)",
       borderRadius: "sm",
       overflow: "hidden",
-      backgroundColor: "field.bg.default",
-      boxShadow: "inset 0 0 0 0.5px var(--colors-field-border-default)",
+      backgroundColor: "bg.field.default",
+      boxShadow: "inset 0 0 0 token(borderWidths.divider) var(--colors-border-field-default)",
     },
     // Worn with `control`, which it must follow in the slot list to win the reset.
     valueBox: {

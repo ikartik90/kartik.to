@@ -53,7 +53,7 @@ const cellStyle = css({
     borderRadius: "lg",
     outlineWidth: "token(spacing.xs)",
     outlineStyle: "solid",
-    outlineColor: "border.focusRing",
+    outlineColor: "outline.focus",
   },
 
   // A minimum, not `aspect-ratio`: on a narrow screen a demo can need more than its shape.

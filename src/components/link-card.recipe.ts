@@ -13,7 +13,7 @@ const CARD_SCRIM_MIN_HEIGHT = `${CARD_SCRIM_MIN_SHARE * 100}%`;
 
 const CARD_WASH = cardWashGradient(
   (alpha) =>
-    `color-mix(in srgb, token(colors.bg.surface) ${(alpha * 100).toFixed(1)}%, transparent)`,
+    `color-mix(in srgb, token(colors.bg.sheet) ${(alpha * 100).toFixed(1)}%, transparent)`,
 );
 
 export const linkCard = defineSlotRecipe({
@@ -48,24 +48,23 @@ export const linkCard = defineSlotRecipe({
         position: "absolute",
         inset: 0,
         borderRadius: "inherit",
-        borderWidth: "token(spacing.3xs)",
+        borderWidth: "token(borderWidths.divider)",
         borderStyle: "solid",
         borderColor: "border.divider",
         pointerEvents: "none",
       },
       // Reassigns tokens, not colours: Typography's utilities layer beats any recipe-layer rule.
       "&[data-covered]": {
-        "--colors-text-body": "var(--colors-text-title)",
-        "--colors-text-default": "var(--colors-text-title)",
+        "--colors-ink-paragraph": "var(--colors-ink-title)",
+        "--colors-ink-body": "var(--colors-ink-title)",
       },
     },
     // Paint order is tree order (no z-index): plate, picture, frosting, wash, then the words.
     cover: {
       position: "absolute",
       inset: 0,
-      backgroundColor: "bg.surface",
-      "--colors-field-bg-default":
-        "var(--colors-field-bg-default-on-surface)",
+      backgroundColor: "bg.sheet",
+      level: "1",
     },
     backgroundEffect: {
       position: "absolute",
@@ -110,18 +109,18 @@ export const linkCard = defineSlotRecipe({
     tone: {
       light: {
         scrim: {
-          "--colors-bg-surface": "var(--colors-neutral-200)",
-          "--colors-text-title": "var(--colors-neutral-900)",
-          "--colors-text-body": "var(--colors-neutral-900)",
-          "--colors-text-default": "var(--colors-neutral-900)",
+          "--colors-bg-sheet": "var(--colors-pinned-light-sheet)",
+          "--colors-ink-title": "var(--colors-pinned-light-ink)",
+          "--colors-ink-paragraph": "var(--colors-pinned-light-ink)",
+          "--colors-ink-body": "var(--colors-pinned-light-ink)",
         },
       },
       dark: {
         scrim: {
-          "--colors-bg-surface": "var(--colors-neutral-800)",
-          "--colors-text-title": "var(--colors-neutral-100)",
-          "--colors-text-body": "var(--colors-neutral-100)",
-          "--colors-text-default": "var(--colors-neutral-100)",
+          "--colors-bg-sheet": "var(--colors-pinned-dark-sheet)",
+          "--colors-ink-title": "var(--colors-pinned-dark-ink)",
+          "--colors-ink-paragraph": "var(--colors-pinned-dark-ink)",
+          "--colors-ink-body": "var(--colors-pinned-dark-ink)",
         },
       },
     },
@@ -134,7 +133,7 @@ export const linkCard = defineSlotRecipe({
       true: {
         root: {
           borderRadius: "0",
-          _after: { borderWidth: "0 token(spacing.3xs) token(spacing.3xs) 0" },
+          _after: { borderWidth: "0 token(borderWidths.divider) token(borderWidths.divider) 0" },
         },
       },
     },

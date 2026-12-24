@@ -60,7 +60,7 @@ export const action = defineRecipe({
         paddingInline: "lg",
         borderRadius: "md",
         backgroundColor: "bg.button.secondary.default",
-        color: "text.body",
+        color: "ink.button.secondary.default",
         textStyle: "bodyLarge",
         _hover: { backgroundColor: "bg.button.secondary.hover" },
       },
@@ -77,27 +77,27 @@ export const action = defineRecipe({
         backgroundColor: "transparent",
         // Scoped to not-pressed: a bare `_hover` ties with the pressed rule, and Panda emits hover last.
         "&:not([aria-pressed='true']):is(:hover, [data-hover])": {
-          backgroundColor: "field.bg.hover",
+          backgroundColor: "bg.field.hover",
         },
         "&[aria-pressed='true']": {
-          backgroundColor: "field.bg.active",
-          color: "field.text.active",
+          backgroundColor: "bg.field.selected",
+          color: "ink.field.selected",
         },
         // A fill, not the base's scale, which drags the glyph off the pixel grid.
         _active: {
           transform: "none",
-          backgroundColor: "field.bg.pressed",
+          backgroundColor: "bg.field.pressed",
         },
         "html[data-keyboard-focus] &:focus-visible": {
           boxShadow:
-            "inset 0 0 0 1.5px var(--colors-border-focus-ring)",
+            "inset 0 0 0 1.5px var(--colors-outline-focus)",
         },
       },
       link: {
         display: "inline",
         padding: "none",
         background: "none",
-        color: { base: "brand.pink", _dark: "brand.orange" },
+        color: "ink.link.default",
         textStyle: "bodySmall",
         textDecoration: "underline",
         textUnderlineOffset: "3px",
@@ -129,7 +129,7 @@ export const action = defineRecipe({
       emphasis: "accent",
       css: {
         backgroundColor: "bg.button.accent.default",
-        color: "field.text.active",
+        color: "ink.button.accent.default",
         _hover: { backgroundColor: "bg.button.accent.hover" },
       },
     },
@@ -139,7 +139,7 @@ export const action = defineRecipe({
       // Compound styles land in a later layer, so they beat the `text` variant's own.
       css: {
         backgroundColor: "transparent",
-        _hover: { backgroundColor: "field.bg.hover" },
+        _hover: { backgroundColor: "bg.field.hover" },
       },
     },
     {
@@ -148,7 +148,7 @@ export const action = defineRecipe({
       css: {
         ...circle,
         backgroundColor: "bg.button.secondary.default",
-        color: "text.body",
+        color: "ink.button.secondary.default",
         _active: { transform: "scale(0.97)" },
       },
     },
@@ -169,9 +169,9 @@ export const action = defineRecipe({
       css: {
         "&:not([aria-pressed='true']):is(:hover, [data-hover])": {
           backgroundColor: "bg.button.accent.hover",
-          color: "field.text.active",
+          color: "ink.button.accent.default",
         },
-        _active: { backgroundColor: "bg.button.accent.hover", color: "field.text.active" },
+        _active: { backgroundColor: "bg.button.accent.hover", color: "ink.button.accent.default" },
       },
     },
     {
@@ -183,10 +183,10 @@ export const action = defineRecipe({
       variant: "icon",
       emphasis: "glass",
       css: {
-        backgroundColor: "bg.surfaceGlass",
+        backgroundColor: "bg.glass.default",
         ...frosted,
-        color: "text.body",
-        _hover: { backgroundColor: "bg.surface" },
+        color: "ink.button.secondary.default",
+        _hover: { backgroundColor: "bg.sheet" },
       },
     },
     {

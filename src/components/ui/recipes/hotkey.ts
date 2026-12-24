@@ -11,10 +11,10 @@ export const hotkey = defineRecipe({
     height: "token(spacing.xxl)",
     paddingInline: "sm",
     borderRadius: "sm",
-    borderWidth: "token(spacing.3xs)",
+    borderWidth: "token(borderWidths.divider)",
     borderStyle: "solid",
     borderColor: "border.divider",
-    color: "text.body",
+    color: "ink.paragraph",
     // Overrides the UA's monospace default on <kbd>.
     textStyle: "caption",
     whiteSpace: "nowrap",
@@ -22,9 +22,9 @@ export const hotkey = defineRecipe({
   variants: {
     surface: {
       page: {
-        backgroundColor: { base: "neutral.200", _dark: "neutral.800" },
+        backgroundColor: "bg.sheet",
       },
-      menu: { backgroundColor: "field.bg.hover" },
+      menu: { backgroundColor: "bg.field.hover" },
     },
   },
   defaultVariants: { surface: "page" },

@@ -235,7 +235,7 @@ const barGroundStyle = css({
   inset: 0,
   zIndex: -1,
   borderRadius: "inherit",
-  borderWidth: "token(spacing.3xs)",
+  borderWidth: "token(borderWidths.divider)",
   borderInlineEndWidth: 0,
   borderStyle: "solid",
   borderColor: "border.divider",
@@ -249,6 +249,7 @@ const cardStyle = cx(
     flexDirection: "column",
     gap: "md",
     flexShrink: 0,
+    level: "1",
     padding: "var(--sheet-card-padding)",
     // The metric card draws its own padding and corners.
     "&[data-flush]": { padding: 0, overflow: "hidden" },
@@ -256,11 +257,11 @@ const cardStyle = cx(
 );
 
 // An eyebrow's letters start where the card's padding ends.
-const labelStyle = css({ textStyle: "caption", color: "text.body", textBox: "trim-both cap alphabetic" });
+const labelStyle = css({ textStyle: "caption", color: "ink.paragraph", textBox: "trim-both cap alphabetic" });
 
-const headingStyle = css({ textStyle: "quote", color: "text.title", textWrap: "balance" });
+const headingStyle = css({ textStyle: "quote", color: "ink.title", textWrap: "balance" });
 
-const bodyStyle = css({ textStyle: "bodySmall", color: "text.body" });
+const bodyStyle = css({ textStyle: "bodySmall", color: "ink.paragraph" });
 
 // A row under a card's words, the card's gap above its divider (none atop its card): a fact beside its value, or a
 // demo beside its Play.
@@ -278,7 +279,7 @@ const rowStyle = css({
   "&:first-child": { paddingBlockStart: 0, borderBlockStartWidth: 0 },
 });
 
-const rowTextStyle = css({ textStyle: "bodyLarge", color: "text.title", whiteSpace: "nowrap" });
+const rowTextStyle = css({ textStyle: "bodyLarge", color: "ink.title", whiteSpace: "nowrap" });
 
 const rowListStyle = css({ display: "flex", flexDirection: "column", alignItems: "flex-end" });
 
@@ -312,7 +313,7 @@ const chevronStyle = css({
   height: "xxl",
   marginBlock: "-md",
   marginInlineStart: "md",
-  color: "text.body",
+  color: "ink.paragraph",
   rotate: "180deg",
   transitionProperty: "rotate",
   transitionDuration: "var(--sheet-duration)",

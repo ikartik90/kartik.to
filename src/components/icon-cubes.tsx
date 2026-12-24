@@ -17,7 +17,7 @@ const coverStyle = css({
   overflow: "clip",
   isolation: "isolate",
   backgroundColor: "bg.canvas",
-  color: "text.default",
+  color: "ink.body",
 });
 
 // The cubes and the icons over them are laid out alike, so each icon's place at rest is its cube's front.
@@ -47,7 +47,7 @@ const bodyStyle = css({
   transformStyle: "preserve-3d",
 });
 
-// Opaque, so a turn shows only the faces in front. A side is the brand surface: `bg.highlight` laid over the canvas
+// Opaque, so a turn shows only the faces in front. A side is the brand surface: `bg.mark.default` laid over the canvas
 // as a solid layer, since it's translucent.
 const faceStyle = css({
   position: "absolute",
@@ -56,7 +56,7 @@ const faceStyle = css({
   transformOrigin: "50% 50% calc(var(--cube) / -2)",
   backfaceVisibility: "hidden",
   "&[data-side]": {
-    backgroundImage: "linear-gradient(token(colors.bg.highlight), token(colors.bg.highlight))",
+    backgroundImage: "linear-gradient(token(colors.bg.mark.default), token(colors.bg.mark.default))",
   },
 });
 
@@ -72,7 +72,7 @@ const flatIconStyle = css({
   width: "fit-content",
   height: "fit-content",
   transformOrigin: "0 0",
-  "&[data-side]": { color: "text.highlight" },
+  "&[data-side]": { color: "ink.accent.default" },
 });
 
 /** The set's icons on a grid of cubes that turn toward the cursor and flip to fresh icons as it passes over them. */

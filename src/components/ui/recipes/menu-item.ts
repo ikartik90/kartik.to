@@ -13,10 +13,10 @@ export const menuItem = defineRecipe({
     borderRadius: "sm",
     cursor: "default",
     textStyle: "bodySmall",
-    color: "text.body",
+    color: "ink.paragraph",
     // cmdk sets data-selected; the slash menu uses aria-selected.
     "&[data-selected='true'], &[aria-selected='true']": {
-      backgroundColor: "field.bg.hover",
+      backgroundColor: "bg.field.hover",
     },
   },
 });

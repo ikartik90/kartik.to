@@ -13,12 +13,12 @@ export const comboboxPopover = defineRecipe({
     left: "anchor(left)",
     width: "token(sizes.optionListWidth)",
     minWidth: "anchor-size(width)",
-    backgroundColor: "field.bg.popover",
+    backgroundColor: "bg.field.focus",
     borderRadius: "sm",
     overflow: "hidden",
     display: "flex",
     flexDirection: "column",
     boxShadow:
-      "inset 0 0 0 0.5px var(--colors-field-border-active), 0 4px 16px color-mix(in srgb, var(--colors-neutral-900) 12%, transparent)",
+      "inset 0 0 0 token(borderWidths.divider) var(--colors-border-field-focus), 0 4px 16px var(--colors-shadow-sheet)",
   },
 });

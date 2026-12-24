@@ -258,7 +258,7 @@ const commentStyle = css({
   "&[data-open], &[data-dragging]": { zIndex: 12 },
 });
 
-const DROP = "0 4px 16px color-mix(in srgb, var(--colors-neutral-900) 12%, transparent)";
+const DROP = "0 4px 16px var(--colors-shadow-sheet)";
 
 // The corner on the point is square, as on a Figma comment, and both grow out of it.
 const anchoredStyle = css({
@@ -287,7 +287,7 @@ const pinStyle = css({
   display: "flex",
   padding: "sm",
   borderRadius: "full",
-  backgroundColor: "text.highlight",
+  backgroundColor: "ink.accent.default",
   boxShadow: DROP,
   cursor: "pointer",
   touchAction: "none",
@@ -322,7 +322,7 @@ const bodyStyle = css({
   gap: "md",
   minWidth: 0,
   textStyle: "bodySmall",
-  color: "text.body",
+  color: "ink.paragraph",
 });
 
 interface Drag {

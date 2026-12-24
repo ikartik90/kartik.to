@@ -45,8 +45,7 @@ const stackStyle = css({
   maxWidth: "token(spacing.full)",
 });
 
-const wireBorder =
-  "color-mix(in srgb, var(--colors-neutral-500) 10%, transparent)";
+const wireBorder = "token(colors.bg.wash)";
 
 const headerStyle = css({
   display: "flex",
@@ -79,7 +78,7 @@ const wireTitleStyle = css({
   minWidth: 0,
   fontSize: "1.25rem",
   lineHeight: "1.4",
-  color: "field.text.placeholder",
+  color: "ink.field.placeholder",
   whiteSpace: "nowrap",
   overflow: "hidden",
   textOverflow: "ellipsis",
@@ -89,7 +88,7 @@ const wireIconStyle = css({
   flexShrink: 0,
   width: "token(spacing.xxl)",
   height: "token(spacing.xxl)",
-  color: "field.text.placeholder",
+  color: "ink.field.placeholder",
   "& svg": {
     width: "token(spacing.full)",
     height: "token(spacing.full)",
@@ -99,8 +98,8 @@ const wireIconStyle = css({
 
 // The block padding holds the 20px teeth on top of the 16px inset.
 const formStyle = css({
-  backgroundColor: "bg.surface",
-  "--colors-field-bg-default": "var(--colors-field-bg-default-on-surface)",
+  backgroundColor: "bg.sheet",
+  level: "1",
   paddingInline: "xl",
   paddingBlock: "calc(token(spacing.xxl) + token(spacing.xl))",
   clipPath: TORN_CLIP,
@@ -142,7 +141,7 @@ const footerWrapStyle = css({
 
 const wireButtonStyle = css({
   textStyle: "bodyLarge",
-  color: "field.text.placeholder",
+  color: "ink.field.placeholder",
   whiteSpace: "nowrap",
   display: "flex",
   alignItems: "center",
@@ -153,15 +152,14 @@ const wireButtonStyle = css({
 
 const wirePrimaryButtonStyle = css({
   textStyle: "bodyLarge",
-  color: "field.text.placeholder",
+  color: "ink.field.placeholder",
   whiteSpace: "nowrap",
   paddingInline: "lg",
   height: "token(spacing.4xl)",
   display: "flex",
   alignItems: "center",
   borderRadius: "md",
-  backgroundColor:
-    "color-mix(in srgb, var(--colors-neutral-500) 10%, transparent)",
+  backgroundColor: "token(colors.bg.wash)",
 });
 
 const croppedHeaderStyle = css({
@@ -175,15 +173,15 @@ const croppedHeaderStyle = css({
 });
 
 const croppedBodyStyle = css({
-  backgroundColor: "bg.surface",
-  "--colors-field-bg-default": "var(--colors-field-bg-default-on-surface)",
+  backgroundColor: "bg.sheet",
+  level: "1",
   overflow: "hidden",
 });
 
 const croppedTearStyle = css({
   height: "token(spacing.xxl)",
-  backgroundColor: "bg.surface",
-  "--colors-field-bg-default": "var(--colors-field-bg-default-on-surface)",
+  backgroundColor: "bg.sheet",
+  level: "1",
   clipPath: TORN_FOOT_CLIP,
 });
 

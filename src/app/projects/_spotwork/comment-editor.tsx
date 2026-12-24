@@ -20,13 +20,13 @@ const editorStyle = css({ display: "flex", flexDirection: "column", gap: "xl" })
 
 const headStyle = css({ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "md" });
 
-const titleStyle = css({ textStyle: "subheading", color: "text.title" });
+const titleStyle = css({ textStyle: "subheading", color: "ink.title" });
 
 const actionsStyle = css({ display: "flex", alignItems: "center", gap: "xs" });
 
 const addStyle = css({ display: "flex", alignItems: "center", gap: "md", flexWrap: "wrap" });
 
-const noteStyle = css({ textStyle: "caption", color: "text.body" });
+const noteStyle = css({ textStyle: "caption", color: "ink.paragraph" });
 
 const listStyle = css({ display: "flex", flexDirection: "column", gap: "xl" });
 
@@ -36,7 +36,7 @@ const itemStyle = css({
   gap: "sm",
   paddingInlineStart: "lg",
   boxShadow: "inset 1px 0 0 var(--colors-border-divider)",
-  "&[aria-current]": { boxShadow: "inset 2px 0 0 var(--colors-text-highlight)" },
+  "&[aria-current]": { boxShadow: "inset 2px 0 0 var(--colors-ink-accent-default)" },
   "&[data-deleted] textarea": { textDecoration: "line-through" },
 });
 

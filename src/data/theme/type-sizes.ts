@@ -20,6 +20,10 @@ export const TYPE_SIZES = {
     mobile: { size: 18, lineHeight: 26 },
     desktop: { size: 22, lineHeight: 32 },
   },
+  paragraph: {
+    mobile: { size: 13, lineHeight: 24 },
+    desktop: { size: 16, lineHeight: 28 },
+  },
   bodyLarge: {
     mobile: { size: 13, lineHeight: 24 },
     desktop: { size: 16, lineHeight: 28 },
@@ -45,3 +49,36 @@ export const TYPE_SIZES = {
     desktop: { size: 10, lineHeight: 16 },
   },
 } satisfies Record<string, FluidTypeSize>;
+
+/** The same styles in Newline's look: its sizes at desktop, this site's scaling below. */
+export const NEWLINE_TYPE_SIZES = {
+  title: {
+    mobile: { size: 28, lineHeight: 36 },
+    desktop: { size: 40, lineHeight: 48 },
+  },
+  subheadingLarge: {
+    mobile: { size: 24, lineHeight: 32 },
+    desktop: { size: 32, lineHeight: 40 },
+  },
+  subheading: {
+    mobile: { size: 20, lineHeight: 28 },
+    desktop: { size: 26, lineHeight: 36 },
+  },
+  quote: {
+    mobile: { size: 18, lineHeight: 26 },
+    desktop: { size: 24, lineHeight: 32 },
+  },
+  paragraph: {
+    mobile: { size: 16, lineHeight: 24 },
+    desktop: { size: 18, lineHeight: 28 },
+  },
+  bodyLarge: TYPE_SIZES.bodyLarge,
+  bodySmall: TYPE_SIZES.bodySmall,
+  code: {
+    mobile: { size: 12, lineHeight: 20 },
+    desktop: { size: 12, lineHeight: 20 },
+  },
+  caption: TYPE_SIZES.caption,
+  sidenote: TYPE_SIZES.sidenote,
+  fineprint: TYPE_SIZES.fineprint,
+} satisfies Record<keyof typeof TYPE_SIZES, FluidTypeSize>;

@@ -48,14 +48,14 @@ const pillStyle = css({
   paddingBlock: "xs",
   paddingInline: "md",
   borderRadius: "full",
-  boxShadow: "inset 0 0 0 token(spacing.xxs) var(--colors-field-border-default)",
+  boxShadow: "inset 0 0 0 token(spacing.xxs) var(--colors-border-field-default)",
   textStyle: "caption",
-  color: "text.body",
+  color: "ink.paragraph",
   whiteSpace: "nowrap",
 });
-const dotStyle = css({ width: "listBullet", height: "listBullet", borderRadius: "full", backgroundColor: "text.highlight" });
+const dotStyle = css({ width: "listBullet", height: "listBullet", borderRadius: "full", backgroundColor: "ink.accent.default" });
 
-const headingStyle = css({ gridArea: "heading", textStyle: "title", color: "text.title", textWrap: "balance", margin: 0 });
+const headingStyle = css({ gridArea: "heading", textStyle: "title", color: "ink.title", textWrap: "balance", margin: 0 });
 const headingLineStyle = css({ display: "block" });
 // The full lines need a 405px window; the short ones' "and" a 376px one.
 const shown = { display: "contents" };
@@ -83,10 +83,10 @@ const paragraphsStyle = css({
   rowGap: "xl",
   md: { "& > p:first-child": { textBox: "trim-start cap alphabetic" } },
 });
-const paragraphStyle = css({ textStyle: "bodyLarge", color: "text.body", margin: 0, maxWidth: "var(--measure)" });
+const paragraphStyle = css({ textStyle: "paragraph", color: "ink.paragraph", margin: 0, maxWidth: "var(--measure)", _newline: { textWrap: "pretty" } });
 // The lede's md column at full width in ems of its desktop size, so smaller type breaks its lines in the same places.
 const ledeColumn = ((parseFloat(tokens.sizes.articleShowcase.value) - parseFloat(tokens.spacing["3xl"].value)) * 5) / 12;
-const ledeMeasure = { "--measure": `${ledeColumn / TYPE_SIZES.bodyLarge.desktop.size}em` } as CSSProperties;
+const ledeMeasure = { "--measure": `${ledeColumn / TYPE_SIZES.paragraph.desktop.size}em` } as CSSProperties;
 
 export function HomeHero() {
   return (

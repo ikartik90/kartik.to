@@ -12,7 +12,7 @@ const noticeRootStyle = css({
   paddingBlock: "md",
   borderRadius: "sm",
   backgroundColor: "bg.notice",
-  color: "field.text.default",
+  color: "ink.field.default",
 });
 
 const noticeIconBase = css.raw({
@@ -35,10 +35,10 @@ const noticeLabelBase = css.raw({
   flex: "1 1 0",
   minWidth: 0,
   textStyle: "sidenote",
-  color: "field.text.default/75",
+  color: "ink.field.default/75",
   wordBreak: "break-word",
   "& :is(strong, b)": {
-    color: "field.text.default",
+    color: "ink.field.default",
     fontWeight: "bold",
   },
 });

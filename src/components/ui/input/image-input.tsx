@@ -56,7 +56,7 @@ const imageThumbnailStyle = css({
   "& svg": {
     width: "token(spacing.lg)",
     height: "token(spacing.lg)",
-    color: "field.text.muted",
+    color: "ink.field.muted",
   },
 });
 

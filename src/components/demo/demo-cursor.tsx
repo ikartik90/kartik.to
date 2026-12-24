@@ -17,8 +17,8 @@ const cursorBase = css.raw({
   zIndex: 60,
   pointerEvents: "none",
   // A selected date's colours, reversed: the secondary brand colour edging the brand colour.
-  "--cursor-ink": "token(colors.field.text.active)",
-  "--cursor-edge": "token(colors.field.bg.active)",
+  "--cursor-ink": "token(colors.ink.accent.default)",
+  "--cursor-edge": "token(colors.bg.field.selected)",
   opacity: 0,
   transitionProperty: "transform, opacity",
   // Transform's duration is set per move; opacity's is fixed.

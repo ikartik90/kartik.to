@@ -30,7 +30,7 @@ const problemStyle = css({ paddingInline: "xl", paddingBlock: "md" });
 
 const proseHintStyle = css({
   textStyle: "fineprint",
-  color: "text.body/50",
+  color: "ink.paragraph/50",
   margin: "none",
 });
 

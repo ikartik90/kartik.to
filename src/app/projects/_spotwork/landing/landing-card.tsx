@@ -37,7 +37,7 @@ const RIDING = { "--ride-x": INSET_X, "--ride-y": INSET_Y };
 const RODE = { "--ride-x": "0px", "--ride-y": "0px" };
 const RIDE = `--ride-x ${HOVER_EASE}, --ride-y ${HOVER_EASE}`;
 
-const ring = { outline: "1.5px solid var(--colors-border-focus-ring)", outlineOffset: "2px" };
+const ring = { outline: "1.5px solid var(--colors-outline-focus)", outlineOffset: "2px" };
 
 // As tall as the large carousel's slides, or from `xl` as the column is wide at 16:10, and never wider than the
 // column. From `md`, where the gutter is barely wider than the gap between slides, it gives up the room
@@ -120,7 +120,7 @@ const frameStyle = css({
     opacity: 0,
     transition: `opacity 300ms ease, x ${HOVER_EASE}, y ${HOVER_EASE}, width ${HOVER_EASE}, height ${HOVER_EASE}`,
   },
-  "& stop": { stopColor: "token(colors.text.highlight)" },
+  "& stop": { stopColor: "token(colors.ink.accent.default)" },
   "&[data-hover-held]": { ...FRAME_OPEN, ...BRAND_SHOWN },
   "[data-sheet-card] > a:focus-visible ~ * &": { ...FRAME_OPEN, "&[data-hover-brand]": BRAND_SHOWN },
 });
@@ -151,7 +151,7 @@ function Frame(props: HTMLAttributes<HTMLSpanElement>) {
   );
 }
 
-const lit = { backgroundColor: "bg.button.accent.hover", color: "field.text.active" };
+const lit = { backgroundColor: "bg.button.accent.hover", color: "ink.button.accent.default" };
 
 const expandStyle = css({
   position: "absolute",
@@ -164,7 +164,7 @@ const expandStyle = css({
   width: "token(spacing.4xl)",
   height: "token(spacing.4xl)",
   borderRadius: "full",
-  color: "text.body",
+  color: "ink.paragraph",
   pointerEvents: "none",
   willChange: "transform",
   translate: "calc(-1 * var(--ride-x)) var(--ride-y)",
@@ -206,12 +206,12 @@ const faceTextStyle = css({
 });
 const faceTitleStyle = css({
   textStyle: "caption",
-  color: "text.body",
+  color: "ink.paragraph",
   transition: "color 300ms ease",
-  "&[data-hover-held]": { color: "text.highlight" },
-  "[data-sheet-card] > a:focus-visible ~ * &": { "&[data-hover-brand]": { color: "text.highlight" } },
+  "&[data-hover-held]": { color: "ink.accent.default" },
+  "[data-sheet-card] > a:focus-visible ~ * &": { "&[data-hover-brand]": { color: "ink.accent.default" } },
 });
-const faceHeadingStyle = css({ textStyle: "subheading", color: "text.title", textWrap: "balance" });
+const faceHeadingStyle = css({ textStyle: "subheading", color: "ink.title", textWrap: "balance" });
 
 // The monitor and its backlight covering the face from its top, the words on it, and the app's window on the monitor's
 // screen (monitor.tsx). Centred without a transform, which would cut the stand off the backlight. The words' row is as

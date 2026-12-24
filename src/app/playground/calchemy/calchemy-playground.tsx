@@ -285,14 +285,13 @@ const barStyle = css({
   flexDirection: "column",
   width: BAR_WIDTH,
   borderRadius: "md",
-  borderWidth: "token(spacing.3xs)",
+  borderWidth: "token(borderWidths.divider)",
   borderStyle: "solid",
-  borderColor: "field.border.default",
-  backgroundColor: "bg.surface",
-  "--colors-field-bg-default": "var(--colors-field-bg-default-on-surface)",
-  boxShadow:
-    "0 4px 16px color-mix(in srgb, var(--colors-neutral-900) 12%, transparent)",
-  color: "field.text.default",
+  borderColor: "border.field.default",
+  backgroundColor: "bg.sheet",
+  level: "1",
+  boxShadow: "0 4px 16px var(--colors-shadow-sheet)",
+  color: "ink.field.default",
   left: "calc(50% - var(--page-inset-end, 0px) / 2)",
   transition: "left 200ms ease-out",
 });
@@ -354,16 +353,16 @@ const railSectionHeaderStyle = css({
   flexShrink: 0,
   height: "token(spacing.4xl)",
   paddingInline: "lg",
-  color: "text.body",
+  color: "ink.paragraph",
 });
 
 const definitionStyle = css({
   display: "flex",
   flexDirection: "column",
   minWidth: 0,
-  borderTopWidth: "token(spacing.3xs)",
+  borderTopWidth: "token(borderWidths.divider)",
   borderTopStyle: "solid",
-  borderTopColor: "field.border.default",
+  borderTopColor: "border.field.default",
 });
 
 const definitionRowsStyle = css({
@@ -371,7 +370,7 @@ const definitionRowsStyle = css({
   flexDirection: "column",
   gap: "sm",
   paddingBlock: "sm",
-  color: "text.body",
+  color: "ink.paragraph",
 });
 
 const definitionRowStyle = css({
@@ -403,7 +402,7 @@ const definitionActionSlotStyle = css({
 });
 
 const definitionFlagLabelStyle = css({
-  color: "field.text.muted",
+  color: "ink.field.muted",
 });
 
 const definitionFootStyle = css({
@@ -413,9 +412,9 @@ const definitionFootStyle = css({
   flexShrink: 0,
   height: "calc(token(spacing.4xl) + token(spacing.md))",
   paddingInline: "lg",
-  borderTopWidth: "token(spacing.3xs)",
+  borderTopWidth: "token(borderWidths.divider)",
   borderTopStyle: "solid",
-  borderTopColor: "field.border.default",
+  borderTopColor: "border.field.default",
 });
 
 const barActionsStyle = css({
@@ -426,7 +425,7 @@ const barActionsStyle = css({
 });
 
 const definitionHeadingStyle = css({
-  color: "field.text.default",
+  color: "ink.field.default",
   minWidth: 0,
   whiteSpace: "nowrap",
   overflow: "hidden",
@@ -451,7 +450,7 @@ const QUERY_PLACEHOLDERS: Record<ExpectedDateValue, string> = {
   multiple: 'Try "mondays and fridays next month"',
 };
 
-const RANGE_WASH = "token(colors.bg.calendarRange)";
+const RANGE_WASH = "token(colors.bg.calendar.range)";
 
 // Makes the cells' `cqw` the grid's width.
 const monthGridStyle = css({
@@ -465,7 +464,7 @@ const rangeDateStyle = css({
     // Catches the band's negative z-index: above the cell's background, below its text.
     isolation: "isolate",
     opacity: 1,
-    color: "field.text.active",
+    color: "ink.field.selected",
   },
   "&[data-range-run]::before": {
     content: '""',

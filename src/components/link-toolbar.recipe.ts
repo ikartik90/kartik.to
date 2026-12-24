@@ -12,7 +12,7 @@ export const toolbarSwatch = defineRecipe({
     borderRadius: "xs",
     borderWidth: "token(spacing.xxs)",
     borderStyle: "solid",
-    borderColor: "bg.surface",
+    borderColor: "bg.sheet",
     backgroundColor: "currentColor",
     transition: "box-shadow 150ms ease",
     "[aria-checked='true'] > &": {
@@ -21,8 +21,8 @@ export const toolbarSwatch = defineRecipe({
   },
   variants: {
     tone: {
-      neutral: { color: "field.text.default" },
-      accent: { color: "field.text.active" },
+      neutral: { color: "ink.field.default" },
+      accent: { color: "ink.field.selected" },
     },
   },
   defaultVariants: { tone: "neutral" },

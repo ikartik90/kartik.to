@@ -12,7 +12,7 @@ const dotStyle = css({
   height: "var(--unsaved-dot-size, 2.5px)",
   // `radii` has no `half`: `token(radii.half)` resolves to nothing and draws a square.
   borderRadius: "token(spacing.half)",
-  backgroundColor: "border.focusRing",
+  backgroundColor: "outline.focus",
   pointerEvents: "none",
 });
 

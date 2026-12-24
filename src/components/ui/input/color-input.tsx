@@ -34,7 +34,7 @@ const colorSwatchStyle = css({
   borderWidth: "0",
   cursor: "pointer",
   backgroundImage:
-    "conic-gradient(var(--colors-border-divider) 0deg 90deg, transparent 90deg 180deg, var(--colors-border-divider) 180deg 270deg, transparent 270deg 360deg)",
+    "conic-gradient(var(--colors-border-field-default) 0deg 90deg, transparent 90deg 180deg, var(--colors-border-field-default) 180deg 270deg, transparent 270deg 360deg)",
   backgroundSize: "token(spacing.md) token(spacing.md)",
 });
 

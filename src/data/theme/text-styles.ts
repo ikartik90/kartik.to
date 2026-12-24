@@ -1,95 +1,71 @@
 import { defineTextStyles } from "@pandacss/dev";
-import { fluidFontSize, fluidLineHeight } from "../../utils/fluid-type";
+import {
+  fluidFontSize,
+  fluidLineHeight,
+  type FluidTypeSize,
+} from "../../utils/fluid-type";
 import { tokens } from "./tokens";
-import { TYPE_SIZES, TYPE_VIEWPORTS } from "./type-sizes";
+import { NEWLINE_TYPE_SIZES, TYPE_SIZES, TYPE_VIEWPORTS } from "./type-sizes";
 
 // Line heights between the two viewports round to the grid's smallest step.
 const grid = parseFloat(tokens.spacing.sm.value);
 
-const fluidType = (name: keyof typeof TYPE_SIZES) => ({
-  fontSize: fluidFontSize(TYPE_SIZES[name], TYPE_VIEWPORTS),
-  lineHeight: fluidLineHeight(TYPE_SIZES[name], TYPE_VIEWPORTS, grid),
+const fontSize = (size: FluidTypeSize) => fluidFontSize(size, TYPE_VIEWPORTS);
+const lineHeight = (size: FluidTypeSize) =>
+  fluidLineHeight(size, TYPE_VIEWPORTS, grid);
+
+/** `tracking` is the current look's; Newline sets every style with none. */
+const style = (
+  name: keyof typeof TYPE_SIZES,
+  {
+    font = "sans",
+    tracking,
+  }: { font?: "sans" | "serif"; tracking?: string } = {},
+) => ({
+  value: {
+    fontFamily: `{fonts.${font}}`,
+    fontWeight: "{fontWeights.base}",
+    fontSize: {
+      base: fontSize(TYPE_SIZES[name]),
+      _newline: fontSize(NEWLINE_TYPE_SIZES[name]),
+    },
+    lineHeight: {
+      base: lineHeight(TYPE_SIZES[name]),
+      _newline: lineHeight(NEWLINE_TYPE_SIZES[name]),
+    },
+    ...(tracking && { letterSpacing: { base: tracking, _newline: "0" } }),
+  },
 });
 
 export const textStyles = defineTextStyles({
-  title: {
-    value: {
-      fontFamily: "{fonts.switzer}",
-      fontWeight: "{fontWeights.base}",
-      ...fluidType("title"),
-      letterSpacing: "-1.5%",
-    },
-  },
-  subheadingLarge: {
-    value: {
-      fontFamily: "{fonts.switzer}",
-      fontWeight: "{fontWeights.base}",
-      ...fluidType("subheadingLarge"),
-    },
-  },
-  subheading: {
-    value: {
-      fontFamily: "{fonts.switzer}",
-      fontWeight: "{fontWeights.base}",
-      ...fluidType("subheading"),
-    },
-  },
-  bodyLarge: {
-    value: {
-      fontFamily: "{fonts.switzer}",
-      fontWeight: "{fontWeights.base}",
-      ...fluidType("bodyLarge"),
-    },
-  },
-  quote: {
-    value: {
-      fontFamily: "{fonts.switzer}",
-      fontWeight: "{fontWeights.base}",
-      ...fluidType("quote"),
-      letterSpacing: "-1%",
-    },
-  },
-  caption: {
-    value: {
-      fontFamily: "{fonts.switzer}",
-      fontWeight: "{fontWeights.base}",
-      ...fluidType("caption"),
-      letterSpacing: "0.5%",
-    },
-  },
-  sidenote: {
-    value: {
-      fontFamily: "{fonts.switzer}",
-      fontWeight: "{fontWeights.base}",
-      ...fluidType("sidenote"),
-      letterSpacing: "0.5%",
-    },
-  },
-  bodySmall: {
-    value: {
-      fontFamily: "{fonts.switzer}",
-      fontWeight: "{fontWeights.base}",
-      ...fluidType("bodySmall"),
-    },
-  },
-  fineprint: {
-    value: {
-      fontFamily: "{fonts.switzer}",
-      fontWeight: "{fontWeights.base}",
-      ...fluidType("fineprint"),
-      letterSpacing: "0.5%",
-    },
-  },
+  title: style("title", { tracking: "-1.5%" }),
+  subheadingLarge: style("subheadingLarge"),
+  subheading: style("subheading"),
+  // An article's paragraphs and list items, in the serif.
+  paragraph: style("paragraph", { font: "serif" }),
+  bodyLarge: style("bodyLarge"),
+  quote: style("quote", { tracking: "-1%" }),
+  caption: style("caption", { tracking: "0.5%" }),
+  sidenote: style("sidenote", { tracking: "0.5%" }),
+  bodySmall: style("bodySmall"),
+  fineprint: style("fineprint", { tracking: "0.5%" }),
   inlineCode: {
     value: {
-      fontFamily: "{fonts.jetbrainsMono}",
+      fontFamily: "{fonts.mono}",
       fontSize: "0.875em",
     },
   },
   code: {
     value: {
-      fontFamily: "{fonts.jetbrainsMono}",
-      ...fluidType("code"),
+      fontFamily: "{fonts.mono}",
+      fontSize: {
+        base: fontSize(TYPE_SIZES.code),
+        _newline: fontSize(NEWLINE_TYPE_SIZES.code),
+      },
+      lineHeight: {
+        base: lineHeight(TYPE_SIZES.code),
+        _newline: lineHeight(NEWLINE_TYPE_SIZES.code),
+      },
     },
   },
 });

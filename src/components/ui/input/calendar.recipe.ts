@@ -30,15 +30,15 @@ export const calendar = defineSlotRecipe({
       paddingInline: "md",
       paddingBlock: "none",
       border: "none",
-      borderBottomWidth: "token(spacing.3xs)",
+      borderBottomWidth: "token(borderWidths.divider)",
       borderBottomStyle: "solid",
-      borderBottomColor: "field.border.default",
+      borderBottomColor: "border.field.default",
       background: "transparent",
       appearance: "none",
-      color: "field.text.default",
+      color: "ink.field.default",
       textStyle: "bodyLarge",
-      caretColor: "field.text.active",
-      "&::placeholder": { color: "field.text.placeholder" },
+      caretColor: "ink.field.focus",
+      "&::placeholder": { color: "ink.field.placeholder" },
       "&::-webkit-search-cancel-button": { display: "none" },
     },
     periodList: {
@@ -51,7 +51,7 @@ export const calendar = defineSlotRecipe({
       overflow: "hidden",
       userSelect: "none",
       // The chevrons are `color: inherit`, so the list owns their hue.
-      color: "field.text.default",
+      color: "ink.field.default",
       // Direct children only, so a nav nested in consumer chrome stays in flow.
       // zIndex lifts it over both pages of a turn.
       "& > [data-nav]": { position: "absolute", zIndex: 2 },
@@ -95,7 +95,7 @@ export const calendar = defineSlotRecipe({
       height: "token(sizes.toolbarButton)",
       textAlign: "center",
       textStyle: "bodyLarge",
-      color: "field.text.default",
+      color: "ink.field.default",
     },
     week: {
       display: "grid",
@@ -108,7 +108,7 @@ export const calendar = defineSlotRecipe({
       placeItems: "center",
       width: "token(sizes.calendarDay)",
       textStyle: "bodySmall",
-      color: "field.text.default",
+      color: "ink.field.default",
       userSelect: "none",
       "&[data-weekend]": { opacity: 0.5 },
     },
@@ -124,8 +124,8 @@ export const calendar = defineSlotRecipe({
       borderWidth: "1px",
       borderStyle: "solid",
       borderColor:
-        "color-mix(in srgb, var(--colors-field-text-active) 50%, transparent)",
-      backgroundColor: "bg.calendarMarquee",
+        "color-mix(in srgb, var(--colors-ink-field-selected) 50%, transparent)",
+      backgroundColor: "bg.calendar.marquee",
     },
     date: {
       display: "grid",
@@ -136,22 +136,22 @@ export const calendar = defineSlotRecipe({
       // Anchors the selection ring; the nav scrims and marquee sit above it by z-index.
       position: "relative",
       textStyle: "bodySmall",
-      color: "field.text.default",
+      color: "ink.field.default",
       cursor: "pointer",
       userSelect: "none",
       transition:
         "background-color 150ms ease, color 150ms ease, box-shadow 150ms ease",
       // Selected cells opt out rather than override: at equal specificity, emission order decides.
       "&:is(:hover, [data-query]):not([aria-selected='true'])": {
-        backgroundColor: "bg.itemHover",
+        backgroundColor: "bg.field.hover",
       },
       "&[data-weekend]:not([aria-selected='true'], [data-state='today'], [data-outside])":
         { opacity: 0.5 },
       "&[data-outside]": { opacity: 0.15 },
-      "&[data-state='today']": { color: "field.text.active" },
+      "&[data-state='today']": { color: "ink.field.selected" },
       "&[aria-selected='true']": {
-        backgroundColor: "field.bg.active",
-        color: "field.text.active",
+        backgroundColor: "bg.field.selected",
+        color: "ink.field.selected",
       },
       // On a pseudo, not box-shadow, which the focus ring already uses.
       "&[aria-selected='true']::after": {
@@ -159,19 +159,19 @@ export const calendar = defineSlotRecipe({
         position: "absolute",
         inset: 0,
         borderRadius: "inherit",
-        borderWidth: "token(spacing.3xs)",
+        borderWidth: "token(borderWidths.divider)",
         borderStyle: "solid",
-        borderColor: "field.border.active",
+        borderColor: "border.field.selected",
         pointerEvents: "none",
       },
       "&:disabled": {
-        color: "field.text.muted",
+        color: "ink.field.muted",
         opacity: 0.4,
         cursor: "not-allowed",
         "&:hover, &[data-query]": { backgroundColor: "transparent" },
       },
       "html[data-keyboard-focus] &:focus-visible": {
-        boxShadow: "inset 0 0 0 1.5px var(--colors-border-focus-ring)",
+        boxShadow: "inset 0 0 0 1.5px var(--colors-outline-focus)",
       },
     },
   },
@@ -238,7 +238,7 @@ export const calendar = defineSlotRecipe({
             left: 0,
             justifyContent: "flex-start",
             backgroundImage:
-              "linear-gradient(to right, token(colors.bg.surfaceRaised), transparent)",
+              "linear-gradient(to right, token(colors.bg.shell.default), transparent)",
             "&::before": {
               maskImage:
                 "linear-gradient(to right, #000, transparent 55%)",
@@ -259,7 +259,7 @@ export const calendar = defineSlotRecipe({
             right: 0,
             justifyContent: "flex-end",
             backgroundImage:
-              "linear-gradient(to left, token(colors.bg.surfaceRaised), transparent)",
+              "linear-gradient(to left, token(colors.bg.shell.default), transparent)",
             "&::before": {
               maskImage:
                 "linear-gradient(to left, #000, transparent 55%)",
@@ -282,7 +282,7 @@ export const calendar = defineSlotRecipe({
     tone: {
       default: {
         root: {
-          backgroundColor: "field.bg.default",
+          backgroundColor: "bg.field.default",
           borderRadius: "sm",
           overflow: "hidden",
           position: "relative",
@@ -294,7 +294,7 @@ export const calendar = defineSlotRecipe({
             inset: 0,
             borderRadius: "inherit",
             boxShadow:
-              "inset 0 0 0 0.5px var(--colors-field-border-default)",
+              "inset 0 0 0 token(borderWidths.divider) var(--colors-border-field-default)",
             pointerEvents: "none",
             zIndex: 3,
           },
@@ -302,19 +302,19 @@ export const calendar = defineSlotRecipe({
       },
       onBrand: {
         search: {
-          color: "field.text.active",
-          borderBottomColor: "field.border.active",
-          "&::placeholder": { color: "field.text.activeMuted" },
+          color: "ink.field.selected",
+          borderBottomColor: "border.field.selected",
+          "&::placeholder": { color: "ink.field.placeholderFocus" },
         },
-        periodList: { color: "field.text.active" },
-        month: { color: "field.text.active" },
-        weekday: { color: "field.text.active" },
+        periodList: { color: "ink.field.selected" },
+        month: { color: "ink.field.selected" },
+        weekday: { color: "ink.field.selected" },
         date: {
-          color: "field.text.active",
-          "&[data-state='today']": { color: "field.text.default" },
+          color: "ink.field.selected",
+          "&[data-state='today']": { color: "ink.field.default" },
           "&[aria-selected='true']": {
-            backgroundColor: "field.bg.selected",
-            color: "field.text.default",
+            backgroundColor: "bg.option.selected",
+            color: "ink.field.default",
           },
           "&[aria-selected='true']::after": { borderWidth: 0 },
         },

@@ -134,12 +134,12 @@ const canvasChromeStyle = css({
 });
 
 const panelReopenStyle = css({
-  borderWidth: "token(spacing.3xs)",
+  borderWidth: "token(borderWidths.divider)",
   borderStyle: "solid",
   borderColor: "border.divider",
 
   // The panel button would otherwise inherit the page's ink.
-  color: "field.text.default",
+  color: "ink.field.default",
 
   position: "absolute",
   insetBlockStart: "calc((var(--chrome-band) - token(spacing.4xl)) / 2)",

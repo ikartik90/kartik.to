@@ -5,6 +5,7 @@ export type TypographyType =
   | "title"
   | "subheadingLarge"
   | "subheading"
+  | "paragraph"
   | "bodyLarge"
   | "bodySmall"
   | "quote"
@@ -29,14 +30,14 @@ export type TypographyTag =
 // Variant values must stay static literals so Panda can extract them at build time.
 export const typographyStyles = cva({
   base: {
-    color: "text.default",
+    color: "ink.body",
     textWrap: "pretty",
   },
   variants: {
     type: {
       title: {
         textStyle: "title",
-        color: "text.title",
+        color: "ink.title",
         textWrap: "balance",
       },
       subheadingLarge: {
@@ -47,13 +48,17 @@ export const typographyStyles = cva({
         textStyle: "subheading",
         textWrap: "balance",
       },
+      paragraph: {
+        textStyle: "paragraph",
+        color: "ink.paragraph",
+      },
       bodyLarge: {
         textStyle: "bodyLarge",
-        color: "text.body",
+        color: "ink.paragraph",
       },
       bodySmall: {
         textStyle: "bodySmall",
-        color: "text.body",
+        color: "ink.paragraph",
       },
       quote: {
         textStyle: "quote",

@@ -66,7 +66,7 @@ const noticeActionStyle = css({
   alignItems: "center",
   gap: "sm",
   textStyle: "bodySmall",
-  color: "field.text.active",
+  color: "ink.accent.default",
   whiteSpace: "nowrap",
 });
 
@@ -87,7 +87,7 @@ const noticeHintStyle = css({
   flexDirection: "column",
   marginBlockStart: "xs",
   textStyle: "sidenote",
-  color: "field.text.muted",
+  color: "ink.field.muted",
 });
 
 const fieldsStyle = css({
@@ -112,7 +112,7 @@ const wideFieldStyle = css({
   minWidth: 0,
 });
 
-const DIMMED_INK = "field.text.default/50";
+const DIMMED_INK = "ink.field.default/50";
 
 const disabledInputStyle = css({ opacity: 0.5 });
 
@@ -151,7 +151,7 @@ const textareaLinesStyle = css({
   minWidth: 0,
   display: "flex",
   flexDirection: "column",
-  color: "field.text.default",
+  color: "ink.field.default",
 });
 
 const DISABLED_FIELDS = [
@@ -204,8 +204,8 @@ const panelStyle = css({
     "&:nth-child(2)": { transitionDelay: "60ms" },
   },
   borderRadius: "md",
-  backgroundColor: "field.bg.default",
-  boxShadow: "inset 0 0 0 token(spacing.3xs) var(--colors-field-border-default)",
+  backgroundColor: "bg.field.default",
+  boxShadow: "inset 0 0 0 token(borderWidths.divider) var(--colors-border-field-default)",
 });
 
 const panelHeaderStyle = css({
@@ -215,10 +215,10 @@ const panelHeaderStyle = css({
   gap: "lg",
   height: "token(spacing.4xl)",
   paddingInline: "lg",
-  borderBottomWidth: "token(spacing.3xs)",
+  borderBottomWidth: "token(borderWidths.divider)",
   borderBottomStyle: "solid",
-  borderBottomColor: "field.border.default",
-  color: "field.text.default",
+  borderBottomColor: "border.field.default",
+  color: "ink.field.default",
 });
 
 const panelBodyStyle = css({
@@ -251,21 +251,21 @@ const detailStyle = css({
 
 const detailLabelStyle = css({
   textStyle: "sidenote",
-  color: "field.text.muted",
+  color: "ink.field.muted",
   whiteSpace: "nowrap",
 });
 
 const detailValueStyle = css({
   display: "flex",
   flexDirection: "column",
-  color: "field.text.default",
+  color: "ink.field.default",
   opacity: 0.5,
 });
 
 const detailHintStyle = css({
   display: "flex",
   flexDirection: "column",
-  color: "field.text.muted",
+  color: "ink.field.muted",
   opacity: 0.5,
 });
 
@@ -276,9 +276,9 @@ const mapStyle = css({
   height: "112px",
   flexShrink: 0,
   borderRadius: "sm",
-  backgroundColor: "field.bg.default",
-  boxShadow: "inset 0 0 0 token(spacing.3xs) var(--colors-field-border-default)",
-  color: "field.text.muted",
+  backgroundColor: "bg.field.default",
+  boxShadow: "inset 0 0 0 token(borderWidths.divider) var(--colors-border-field-default)",
+  color: "ink.field.muted",
   "& > svg": {
     display: "block",
     width: "token(spacing.full)",
@@ -292,7 +292,7 @@ const mapPinStyle = css({
   insetInlineStart: "102px",
   width: "token(spacing.xxl)",
   height: "token(spacing.xxl)",
-  color: "field.text.active",
+  color: "ink.accent.default",
   "& svg": {
     display: "block",
     width: "token(spacing.full)",

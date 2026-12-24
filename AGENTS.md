@@ -95,7 +95,7 @@ Project Root
 ## Styling (Panda CSS)
 
 - **Token First**: All styling must give preference to theme tokens via the `css()` function or `stack`, `flex`, and `box` patterns.
-- **Zero Arbitrary Values**: Use design tokens from `DESIGN.md`. Avoid `css({ color: '#123456' })`. Prefer `css({ color: 'primary.500' })`.
+- **Zero Arbitrary Values**: Use system tokens, as `DESIGN.md` describes. Avoid `css({ color: '#123456' })` and palette steps (`slate.500`). Prefer `css({ color: 'ink.body' })`.
 - **One definition per look.** A style block that repeats most of another block's declarations is a **near-copy**. Write the difference as a variant of the existing block, the way `action` carries `emphasis` and `size`.
 - **Before writing any style block**, search the recipes and other components' `css()` calls for its two or three most distinctive declarations. The search is done when you can name the closest existing block, or have confirmed there isn't one. Then:
   - **It's a recipe:** add a variant (or compound variant) holding only what differs.

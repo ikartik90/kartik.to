@@ -51,10 +51,10 @@ const marqueeStyle = css({
   position: "absolute",
   zIndex: 1,
   borderRadius: "xs",
-  borderWidth: "token(spacing.3xs)",
+  borderWidth: "token(borderWidths.divider)",
   borderStyle: "solid",
-  borderColor: "text.highlight",
-  backgroundColor: "bg.highlight",
+  borderColor: "ink.accent.default",
+  backgroundColor: "bg.mark.default",
   pointerEvents: "none",
 });
 

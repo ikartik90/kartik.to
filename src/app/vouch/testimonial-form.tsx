@@ -29,7 +29,7 @@ const footerStyle = css({
 });
 
 // The design system has no error colour; aria-invalid carries the state.
-const errorTextStyle = css({ color: "field.text.default" });
+const errorTextStyle = css({ color: "ink.field.default" });
 
 // Off-screen, not display: none, or bots that skip hidden inputs skip the trap.
 const honeypotStyle = css({

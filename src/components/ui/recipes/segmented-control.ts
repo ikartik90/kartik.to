@@ -30,12 +30,12 @@ export const segmentedControl = defineSlotRecipe({
         position: "absolute",
         insetBlock: "none",
         insetInlineStart: 0,
-        width: "token(spacing.3xs)",
+        width: "token(borderWidths.divider)",
         backgroundColor: "transparent",
       },
       '&[aria-selected="false"] + [aria-selected="false"]::before, &[aria-pressed="false"] + [aria-pressed="false"]::before':
         {
-          backgroundColor: "field.border.default",
+          backgroundColor: "border.field.default",
         },
 
       // The ring is stated in full, not inherited from `optionList`'s. Per-side longhands, so the
@@ -46,20 +46,20 @@ export const segmentedControl = defineSlotRecipe({
         inset: 0,
         pointerEvents: "none",
         borderStyle: "solid",
-        borderColor: "field.border.active",
-        borderWidth: "token(spacing.3xs)",
+        borderColor: "border.field.selected",
+        borderWidth: "token(borderWidths.divider)",
       },
       // The end segments carry the rail's corner (`toolbar` passes it down), and their rings take it from
       // them, so a ring curves inside the clip instead of being sliced, a pill's included.
       '&[aria-selected="true"]:first-child::after, &[aria-pressed="true"]:first-child::after':
         {
-          borderInlineStartWidth: "token(spacing.3xs)",
+          borderInlineStartWidth: "token(borderWidths.divider)",
           borderStartStartRadius: "inherit",
           borderEndStartRadius: "inherit",
         },
       '&[aria-selected="true"]:last-child::after, &[aria-pressed="true"]:last-child::after':
         {
-          borderInlineEndWidth: "token(spacing.3xs)",
+          borderInlineEndWidth: "token(borderWidths.divider)",
           borderStartEndRadius: "inherit",
           borderEndEndRadius: "inherit",
         },

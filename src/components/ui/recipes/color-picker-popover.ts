@@ -15,12 +15,11 @@ export const colorPickerPopover = defineRecipe({
     insetInlineEnd:
       "calc(token(sizes.propertiesPanelWidth) + token(spacing.xs))",
     width: "token(sizes.propertiesPanelWidth)",
-    backgroundColor: "bg.surface",
-    "--colors-field-bg-default":
-      "var(--colors-field-bg-default-on-surface)",
-    color: "text.body",
+    backgroundColor: "bg.sheet",
+    level: "1",
+    color: "ink.paragraph",
     borderRadius: "md",
-    borderWidth: "token(spacing.3xs)",
+    borderWidth: "token(borderWidths.divider)",
     borderStyle: "solid",
     borderColor: "border.divider",
     // Not clipped: the format menu runs past the footer and must live inside this panel to anchor.
@@ -28,7 +27,7 @@ export const colorPickerPopover = defineRecipe({
     display: "flex",
     flexDirection: "column",
     boxShadow:
-      "0 4px 16px color-mix(in srgb, var(--colors-neutral-900) 12%, transparent)",
+      "0 4px 16px var(--colors-shadow-sheet)",
     _bottomSheet: {
       positionAnchor: "auto",
       top: "token(spacing.lg)",

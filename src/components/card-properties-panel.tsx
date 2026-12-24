@@ -101,7 +101,7 @@ export interface CardPropertiesPanelProps {
 
 const emptyNoteStyle = css({
   padding: "lg",
-  color: "text.body",
+  color: "ink.paragraph",
 });
 
 function slotFile(node: MediaNode | undefined) {

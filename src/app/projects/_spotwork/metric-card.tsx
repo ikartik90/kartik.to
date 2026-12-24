@@ -89,9 +89,9 @@ const metricStyle = css({ display: "flex", flexDirection: "column", gap: "xs" })
 const numberRowStyle = css({ display: "flex", alignItems: "center", gap: "md" });
 const numberStyle = css({
   textStyle: "title",
-  color: "text.title",
+  color: "ink.title",
   fontVariantNumeric: "tabular-nums",
-  "[data-metric-card][data-variant='brand'] &": { color: "text.highlight" },
+  "[data-metric-card][data-variant='brand'] &": { color: "ink.accent.default" },
 });
 // At the number's size, so `em` is the number's: Switzer's digits sit 0.0435em below the centre of their line box,
 // and the pill drops as far to centre on them.
@@ -105,8 +105,8 @@ const pillStyle = css({
   paddingInlineEnd: "md",
   borderRadius: "full",
   // A ring inside its box, so the line adds nothing to its height.
-  boxShadow: "inset 0 0 0 token(spacing.xxs) token(colors.text.body)",
-  color: "text.body",
+  boxShadow: "inset 0 0 0 token(spacing.xxs) token(colors.ink.paragraph)",
+  color: "ink.paragraph",
   textStyle: "caption",
   fontVariantNumeric: "tabular-nums",
   whiteSpace: "nowrap",
@@ -114,21 +114,21 @@ const pillStyle = css({
   "& path": { stroke: "currentColor" },
   "&[data-trend='down'] svg": { scale: "1 -1" },
   "[data-metric-card][data-variant='brand'] &": {
-    boxShadow: "inset 0 0 0 token(spacing.xxs) token(colors.text.highlight)",
-    color: "text.highlight",
+    boxShadow: "inset 0 0 0 token(spacing.xxs) token(colors.ink.accent.default)",
+    color: "ink.accent.default",
   },
-  "[data-landscape] &": { backgroundColor: "color-mix(in srgb, token(colors.text.highlight) 5%, transparent)" },
+  "[data-landscape] &": { backgroundColor: "color-mix(in srgb, token(colors.ink.accent.default) 5%, transparent)" },
 });
-const labelStyle = css({ textStyle: "bodyLarge", color: "text.title", textWrap: "pretty" });
+const labelStyle = css({ textStyle: "bodyLarge", color: "ink.title", textWrap: "pretty" });
 // What the number means, said once: the part between `*`s brighter than the rest.
 const captionStyle = css({
   marginBlockStart: "auto",
   paddingBlockStart: "xl",
   textStyle: "bodySmall",
-  color: "text.body",
+  color: "ink.paragraph",
   textWrap: "pretty",
-  "& > strong": { fontWeight: "inherit", color: "text.title" },
-  "[data-metric-card][data-variant='brand'] &": { "& > strong": { color: "text.highlight" } },
+  "& > strong": { fontWeight: "inherit", color: "ink.title" },
+  "[data-metric-card][data-variant='brand'] &": { "& > strong": { color: "ink.accent.default" } },
   // As far under the metric as it is beside it from `md`.
   "[data-landscape] &": {
     marginBlockStart: 0,

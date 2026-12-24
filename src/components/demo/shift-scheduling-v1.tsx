@@ -126,7 +126,7 @@ const hyphenStyle = css({
   alignItems: "center",
   flexShrink: 0,
   height: "token(spacing.4xl)",
-  color: "field.text.muted",
+  color: "ink.field.muted",
   textStyle: "bodyLarge",
   userSelect: "none",
 });
@@ -143,9 +143,9 @@ const repeatCardStyle = css({
   flexDirection: "column",
   paddingBlock: "md",
   borderRadius: "md",
-  borderWidth: "token(spacing.3xs)",
+  borderWidth: "token(borderWidths.divider)",
   borderStyle: "solid",
-  borderColor: "field.border.default",
+  borderColor: "border.field.default",
 });
 
 const switchRowStyle = css({ paddingInline: "lg" });
@@ -199,7 +199,7 @@ const recurrenceContentStyle = css({
 
 const dividerStyle = css({
   flexShrink: 0,
-  height: "token(spacing.3xs)",
+  height: "token(borderWidths.divider)",
   backgroundColor: "border.divider",
 });
 
@@ -248,7 +248,7 @@ const weekdaysGroupStyle = css({ display: "flex", flexDirection: "column" });
 
 const weekdaysLabelStyle = css({
   textStyle: "bodySmall",
-  color: "field.text.muted",
+  color: "ink.field.muted",
   whiteSpace: "nowrap",
 });
 
@@ -258,8 +258,9 @@ const weekdaysFrameStyle = css({
   height: "token(spacing.4xl)",
   paddingInline: "md",
   borderRadius: "sm",
-  backgroundColor: "field.bg.default",
-  boxShadow: "inset 0 0 0 0.5px var(--colors-field-border-default)",
+  backgroundColor: "bg.field.default",
+  boxShadow:
+    "inset 0 0 0 token(borderWidths.divider) var(--colors-border-field-default)",
   width: "fit-content",
 });
 

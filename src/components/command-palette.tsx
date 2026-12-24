@@ -63,14 +63,14 @@ const inputStyle = css({
   border: "none",
   textStyle: "bodyLarge",
   _hasCursor: { textStyle: "bodySmall" },
-  color: "text.body",
+  color: "ink.paragraph",
   focusVisibleRing: "none",
   _focusVisible: {
     boxShadow: "none",
     borderRadius: "unset",
   },
   _placeholder: {
-    color: "text.body/25",
+    color: "ink.paragraph/25",
   },
 });
 
@@ -89,7 +89,7 @@ const hotkeyKeyStyle = hotkey({ surface: "menu" });
 
 const hotkeyLabelStyle = css({
   textStyle: "caption",
-  color: "text.body/50",
+  color: "ink.paragraph/50",
   whiteSpace: "nowrap",
 });
 
@@ -103,7 +103,7 @@ const groupHeadingStyle = css({
   height: "24px",
   paddingInline: "md",
   textStyle: "caption",
-  color: "text.body/50",
+  color: "ink.paragraph/50",
 });
 
 const itemStyle = menuItem();

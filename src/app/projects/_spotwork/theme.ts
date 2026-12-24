@@ -239,6 +239,6 @@ export const spotworkTheme = css({
   },
   // The site's keyboard focus ring (globals.css) draws in SW Curie's Active, as a Chip's does; a field's box shows its
   // own input's focus, so the input draws none.
-  "--colors-border-focus-ring": "var(--sw-border-focus)",
-  "& :where(input, textarea, select)": { "--colors-border-focus-ring": "transparent" },
+  "--colors-outline-focus": "var(--sw-border-focus)",
+  "& :where(input, textarea, select)": { "--colors-outline-focus": "transparent" },
 });

@@ -33,7 +33,7 @@ export const weatherWidget = defineSlotRecipe({
     },
 
     place: {
-      fontFamily: "switzer",
+      fontFamily: "sans",
       fontWeight: "base",
       fontSize: "4.5cqw",
       lineHeight: "1.4",
@@ -66,13 +66,13 @@ export const weatherWidget = defineSlotRecipe({
     },
 
     temperature: {
-      fontFamily: "switzer",
+      fontFamily: "sans",
       fontWeight: "base",
       fontSize: "15cqw",
       // 1, not 1.5: at this size the leading would push the readout off the drawing.
       lineHeight: "1",
       letterSpacing: "-3%",
-      color: "text.default",
+      color: "ink.body",
     },
 
     // Absolute with no offsets: it keeps its static position but leaves the digits alone on the axis.
@@ -81,13 +81,13 @@ export const weatherWidget = defineSlotRecipe({
     },
 
     condition: {
-      fontFamily: "switzer",
+      fontFamily: "sans",
       fontWeight: "base",
       fontSize: "5cqw",
       lineHeight: "1.2",
       letterSpacing: "-1.5%",
       textTransform: "lowercase",
-      color: "text.default",
+      color: "ink.body",
     },
   },
   variants: {

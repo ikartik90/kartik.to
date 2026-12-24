@@ -165,7 +165,7 @@ const dotStyle = css({
   borderRadius: "full",
   appearance: "none",
   cursor: "pointer",
-  backgroundColor: "text.body",
+  backgroundColor: "ink.paragraph",
   transition:
     "width 150ms ease, height 150ms ease, background-color 150ms ease",
   // A finger-sized target that stops where its neighbours' begin.
@@ -178,7 +178,7 @@ const dotStyle = css({
   "&[aria-current=true]": {
     width: "token(spacing.md)",
     height: "token(spacing.md)",
-    backgroundColor: "text.title",
+    backgroundColor: "ink.title",
   },
 });
 

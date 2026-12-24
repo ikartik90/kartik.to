@@ -38,12 +38,11 @@ const positionStyle = css({
   // Above the cover plate, which is itself positioned.
   zIndex: 1,
 
-  borderWidth: "token(spacing.3xs)",
+  borderWidth: "token(borderWidths.divider)",
   borderStyle: "solid",
   borderColor: "border.divider",
   overflow: "hidden",
-  boxShadow:
-    "0 4px 16px color-mix(in srgb, var(--colors-neutral-900) 12%, transparent)",
+  boxShadow: "0 4px 16px var(--colors-shadow-sheet)",
 });
 
 const iconStyle = menuIcon();

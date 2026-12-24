@@ -4,7 +4,7 @@ import { eased, type Curve } from "./fade";
 
 // The About sheet's look; one saved in this browser wins over the defaults. The defaults are the tuned
 // look: three layers whole behind the cards' column, each ramping in over a short edge to its left, and
-// `bg.surfaceGlass` cards (the surface at 75%, frosted by md) with lg corners, xxl padding and lg gaps.
+// `bg.glass.default` cards (the surface at 75%, frosted by md) with lg corners, xxl padding and lg gaps.
 
 export const LAYERS = ["outer", "middle", "inner"] as const;
 export type Layer = (typeof LAYERS)[number];
@@ -169,7 +169,7 @@ export function turnedMask({ width, fade, easing, curve }: Pick<LayerTuning, "wi
 const backdrop = ({ blur, saturation, brightness }: { blur: number; saturation: number; brightness: number }) =>
   `blur(${blur}px) saturate(${saturation}%) brightness(${brightness}%)`;
 
-const shade = (percent: number) => `color-mix(in srgb, var(--colors-neutral-900) ${percent}%, transparent)`;
+const shade = (percent: number) => `color-mix(in srgb, var(--colors-shadow-ink) ${percent}%, transparent)`;
 
 /** The cards' CSS variables, which `cardGroundStyle`, `FROSTED` and the About sheet's cards read. */
 export const cardVars = (cards: SheetTuning["cards"]): Record<`--${string}`, string> => ({

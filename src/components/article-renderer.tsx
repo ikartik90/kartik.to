@@ -210,7 +210,7 @@ function renderBlockNode(
         <Typography
           key={index}
           tag="p"
-          type="bodyLarge"
+          type="paragraph"
           data-indented={node.indent ? "" : undefined}
           data-align={node.align}
           wrap={node.align === "center" ? "balance" : undefined}

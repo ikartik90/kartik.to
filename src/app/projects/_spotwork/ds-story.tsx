@@ -242,7 +242,7 @@ const codeStyle = css({
     maxHeight: "18rem",
     overflow: "auto",
     font: "var(--sw-text-style-3)",
-    fontFamily: "jetbrainsMono",
+    fontFamily: "mono",
     tabSize: 2,
     color: "var(--sw-glyph-default)",
     counterReset: "line",

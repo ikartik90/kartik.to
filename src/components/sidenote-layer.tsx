@@ -15,12 +15,12 @@ const contentClass = css({
   flex: "1 0 0",
   minWidth: 0,
   textStyle: "sidenote",
-  color: "text.default",
+  color: "ink.body",
 });
 
 const markerClass = css({
   fontWeight: "medium",
-  background: "bg.brandedEmphasis",
+  background: "bg.emphasis",
   backgroundClip: "text",
   color: "transparent",
   WebkitTextFillColor: "transparent",
@@ -32,12 +32,12 @@ const bodyClass = css({
   // box, so the caret is placeable on click.
   display: "inline-block",
   minWidth: "token(spacing.md)",
-  caretColor: "text.default",
+  caretColor: "ink.body",
   focusVisibleRing: "none",
   "& > * + *": { marginTop: "sm" },
   "&[data-placeholder]:empty::after": {
     content: "attr(data-placeholder)",
-    color: "text.default/40",
+    color: "ink.body/40",
   },
 });
 
@@ -53,16 +53,16 @@ const hintKeyStyle = css({
   paddingInline: "sm",
   height: "token(spacing.xxl)",
   borderRadius: "sm",
-  borderWidth: "token(spacing.3xs)",
+  borderWidth: "token(borderWidths.divider)",
   borderStyle: "solid",
   borderColor: "border.divider",
-  backgroundColor: "bg.itemHover",
-  color: "text.default",
+  backgroundColor: "bg.field.hover",
+  color: "ink.body",
   textStyle: "caption",
   whiteSpace: "nowrap",
 });
 const hintLabelStyle = css({
-  color: "text.default/50",
+  color: "ink.body/50",
   textStyle: "caption",
   whiteSpace: "nowrap",
 });

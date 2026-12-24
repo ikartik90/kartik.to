@@ -10,11 +10,11 @@ export const commandHeader = defineRecipe({
     gap: "md",
     height: "token(spacing.4xl)",
     paddingInline: "lg",
-    borderBottomWidth: "token(spacing.3xs)",
+    borderBottomWidth: "token(borderWidths.divider)",
     borderBottomStyle: "solid",
     borderColor: "border.divider",
     flexShrink: 0,
-    color: "text.body",
+    color: "ink.paragraph",
   },
 });
 

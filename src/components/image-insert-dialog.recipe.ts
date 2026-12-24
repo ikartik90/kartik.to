@@ -19,7 +19,7 @@ export const uploadBody = defineRecipe({
   variants: {
     dragOver: {
       true: {
-        backgroundColor: "bg.itemHover",
+        backgroundColor: "bg.field.hover",
         borderRadius: "sm",
       },
       false: {},

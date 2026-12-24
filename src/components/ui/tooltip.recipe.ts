@@ -21,11 +21,11 @@ export const tooltip = defineRecipe({
     paddingBlock: "none",
     overflow: "hidden",
     borderRadius: "sm",
-    borderWidth: "token(spacing.3xs)",
+    borderWidth: "token(borderWidths.divider)",
     borderStyle: "solid",
     borderColor: "border.divider",
-    backgroundColor: { base: "neutral.200", _dark: "neutral.800" },
-    color: "text.body",
+    backgroundColor: "bg.sheet",
+    color: "ink.paragraph",
     textStyle: "caption",
     whiteSpace: "nowrap",
     opacity: 0,
@@ -68,16 +68,9 @@ export const tooltip = defineRecipe({
   variants: {
     tone: {
       brand: {
-        backgroundColor: {
-          base: "brand.rosemilk",
-          _dark: "brand.rust",
-        },
-        color: { base: "brand.pink", _dark: "brand.orange" },
-        borderColor: {
-          base: "color-mix(in srgb, var(--colors-brand-pink) 25%, transparent)",
-          _dark:
-            "color-mix(in srgb, var(--colors-brand-orange) 25%, transparent)",
-        },
+        backgroundColor: "bg.field.selected",
+        color: "ink.field.selected",
+        borderColor: "border.field.selected",
       },
     },
   },

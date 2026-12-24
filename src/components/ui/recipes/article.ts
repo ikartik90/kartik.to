@@ -40,7 +40,7 @@ export const inlineCode = defineRecipe({
   description: "Inline code inside article text.",
   base: {
     textStyle: "inlineCode",
-    background: "bg.surface",
+    background: "bg.sheet",
     paddingInline: "sm",
     paddingBlock: "xs",
     borderRadius: "sm",
@@ -53,17 +53,17 @@ export const articleLink = defineRecipe({
     "A link inside article text, with an underline that turns into the brand gradient on hover.",
   base: {
     textDecorationLine: "none",
-    color: "text.default",
+    color: "ink.body",
     paddingBottom: "xs",
     backgroundImage:
-      "token(colors.bg.brandedEmphasis), linear-gradient(color-mix(in srgb, var(--colors-text-body) 50%, transparent), color-mix(in srgb, var(--colors-text-body) 50%, transparent))",
+      "token(colors.bg.emphasis), linear-gradient(color-mix(in srgb, var(--colors-ink-paragraph) 50%, transparent), color-mix(in srgb, var(--colors-ink-paragraph) 50%, transparent))",
     backgroundRepeat: "no-repeat",
     backgroundPosition: "0 100%",
     backgroundSize: "100% 0, 100% token(spacing.xxs)",
     // Not `box-decoration-break: clone`, as `articleHighlight`.
     transition: "color 150ms ease, background-size 150ms ease",
     _hover: {
-      color: "text.title",
+      color: "ink.title",
       backgroundSize:
         "100% token(spacing.xxs), 100% token(spacing.xxs)",
     },
@@ -93,8 +93,8 @@ export const articleHighlight = defineRecipe({
   description:
     "Highlighted text inside an article, on a tint of the brand accent.",
   base: {
-    backgroundColor: "bg.highlight",
-    color: "text.highlight",
+    backgroundColor: "bg.mark.default",
+    color: "ink.mark.default",
     paddingInline: "xxs",
     paddingBlock: "xxs",
     // Not `box-decoration-break: clone`: WebKit and Chromium won't wrap a paragraph holding it pretty or balanced.
@@ -120,7 +120,7 @@ export const articleSidenoteText = defineRecipe({
     textDecorationLine: "underline",
     textDecorationStyle: "dotted",
     textDecorationColor:
-      "color-mix(in srgb, var(--colors-text-body) 50%, transparent)",
+      "color-mix(in srgb, var(--colors-ink-paragraph) 50%, transparent)",
     textDecorationThickness: "token(spacing.xxs)",
     textUnderlineOffset: "token(spacing.xs)",
   },
@@ -140,7 +140,7 @@ export const articleSidenoteRef = defineRecipe({
     display: "inline",
     _after: {
       content: "attr(data-sidenote-number)",
-      background: "bg.brandedEmphasis",
+      background: "bg.emphasis",
       backgroundClip: "text",
       WebkitBackgroundClip: "text",
       color: "transparent",
@@ -154,11 +154,11 @@ export const codeBlock = defineRecipe({
   description: "A code block inside an article.",
   base: {
     textStyle: "code",
-    background: "bg.surface",
+    background: "bg.sheet",
     borderRadius: "md",
     padding: "3xl",
     overflowX: "auto",
-    color: "text.default",
+    color: "ink.body",
     whiteSpace: "pre",
     _focusVisible: { focusVisibleRing: "none" },
   },
@@ -224,14 +224,14 @@ export const articleBlockquoteMark = defineRecipe({
     },
     // `opacity`, not a 15% copy of the gradient, so the two can't drift apart.
     "&::before": {
-      background: "bg.brandedEmphasis",
+      background: "bg.emphasis",
       opacity: 0.15,
       maskImage: QUOTE_GLYPH_FILL_MASK,
       WebkitMaskImage: QUOTE_GLYPH_FILL_MASK,
     },
     // The 2px stroke intersected with the body keeps only its inner 1px.
     "&::after": {
-      background: "bg.brandedEmphasis",
+      background: "bg.emphasis",
       maskImage: `${QUOTE_GLYPH_STROKE_MASK}, ${QUOTE_GLYPH_FILL_MASK}`,
       maskComposite: "intersect",
       WebkitMaskImage: `${QUOTE_GLYPH_STROKE_MASK}, ${QUOTE_GLYPH_FILL_MASK}`,
@@ -245,7 +245,8 @@ export const articleBlockquote = defineRecipe({
   description: "The text style of an article blockquote.",
   base: {
     textStyle: "quote",
-    color: "text.default",
+    fontFamily: "serif",
+    color: "ink.body",
     wordBreak: "break-word",
     paddingBlockStart: "lg",
   },
@@ -272,7 +273,7 @@ export const articleSubheadingCaption = defineRecipe({
     wordBreak: "break-word",
     // Only once there is text, or an empty editor field's placeholder turns transparent.
     "&:not(:empty):not([data-empty])": {
-      background: "bg.brandedEmphasis",
+      background: "bg.emphasis",
       backgroundClip: "text",
       WebkitBackgroundClip: "text",
       WebkitTextFillColor: "transparent",
@@ -299,7 +300,7 @@ export const articleBlockquoteCite = defineRecipe({
   base: {
     textStyle: "caption",
     fontStyle: "normal",
-    color: "text.body/50",
+    color: "ink.paragraph/50",
     wordBreak: "break-word",
   },
 });
@@ -342,7 +343,7 @@ export const listMarker = defineRecipe({
     borderRadius: "lg",
     // Two layers on one element: a pseudo-element chip would cover the `background-clip: text` digits.
     backgroundImage:
-      "token(colors.bg.brandedEmphasis), linear-gradient(token(colors.bg.listMarker) 0 0)",
+      "token(colors.ink.listMarker), linear-gradient(token(colors.bg.listMarker) 0 0)",
     backgroundClip: "text, padding-box",
     WebkitBackgroundClip: "text, padding-box",
     WebkitTextFillColor: "transparent",
@@ -367,7 +368,7 @@ export const listBullet = defineRecipe({
       width: "token(sizes.listBullet)",
       height: "token(sizes.listBullet)",
       borderRadius: "token(spacing.half)",
-      background: "bg.brandedEmphasis",
+      background: "ink.listMarker",
     },
   },
 });
@@ -400,7 +401,7 @@ export const listBulletCircle = defineRecipe({
       width: "token(sizes.listBulletGlyph)",
       height: "token(sizes.listBulletGlyph)",
       transform: "translate(-50%, -50%)",
-      background: "bg.brandedEmphasis",
+      background: "ink.listMarker",
       maskSize: "contain",
       maskRepeat: "no-repeat",
       maskPosition: "center",
@@ -434,8 +435,8 @@ export const articleListItemContent = defineRecipe({
   base: {
     flex: "1 1 auto",
     minWidth: 0,
-    textStyle: "bodyLarge",
-    color: "text.body",
+    textStyle: "paragraph",
+    color: "ink.paragraph",
     wordBreak: "break-word",
   },
 });
@@ -457,7 +458,7 @@ export const articleMetricCaption = defineRecipe({
   description: "The optional caption above a metric's value.",
   base: {
     textStyle: "caption",
-    color: "text.default",
+    color: "ink.body",
     textAlign: "left",
     wordBreak: "break-word",
   },
@@ -473,7 +474,7 @@ export const articleMetricValue = defineRecipe({
     wordBreak: "break-word",
     // Only once there is text; see articleSubheadingCaption.
     "&:not(:empty):not([data-empty])": {
-      background: "bg.brandedEmphasis",
+      background: "bg.emphasis",
       backgroundClip: "text",
       WebkitBackgroundClip: "text",
       WebkitTextFillColor: "transparent",
@@ -486,7 +487,7 @@ export const articleMetricLabel = defineRecipe({
   description: "The label under a metric's value.",
   base: {
     textStyle: "bodyLarge",
-    color: "text.default",
+    color: "ink.body",
     wordBreak: "break-word",
   },
 });
@@ -497,7 +498,7 @@ export const horizontalRule = defineRecipe({
     "A horizontal rule in an article, the same in the reader and the editor.",
   base: {
     border: "none",
-    height: "token(spacing.3xs)",
+    height: "token(borderWidths.divider)",
     backgroundColor: "border.divider",
     marginBlock: "3xl",
   },

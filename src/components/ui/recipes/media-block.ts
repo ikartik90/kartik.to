@@ -37,14 +37,14 @@ export const mediaBlock = defineSlotRecipe({
       position: "relative",
       zIndex: 1,
       "html[data-keyboard-focus] &:focus-visible": {
-        boxShadow: "inset 0 0 0 1.5px var(--colors-border-focus-ring)",
+        boxShadow: "inset 0 0 0 1.5px var(--colors-outline-focus)",
       },
     },
     image: {
       width: "token(spacing.full)",
       // No radius: the picture's own properties state it.
       display: "block",
-      borderWidth: "token(spacing.3xs)",
+      borderWidth: "token(borderWidths.divider)",
       borderStyle: "solid",
       borderColor: "border.divider",
       // The editor has no tile, so the image takes rung 1 itself.

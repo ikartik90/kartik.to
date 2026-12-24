@@ -6,6 +6,9 @@ import {
 } from "./src/data/media-queries";
 import { recipes, slotRecipes } from "./src/components/ui/recipes";
 import { keyframes } from "./src/data/theme/keyframes";
+import { LEVELS } from "./src/data/theme/levels";
+import { LOOK_CONDITIONS } from "./src/data/theme/looks";
+import { RADIUS_UTILITIES } from "./src/data/theme/radius";
 import { semanticTokens } from "./src/data/theme/semantic-tokens";
 import { textStyles } from "./src/data/theme/text-styles";
 import { tokens } from "./src/data/theme/tokens";
@@ -21,6 +24,7 @@ export default defineConfig({
     extend: {
       starting: "@starting-style",
       dark: '.dark &, [data-theme="dark"] &',
+      ...LOOK_CONDITIONS,
       // Queries shared with JS are imported so the stylesheet and the script cannot drift.
       hasCursor: `@media ${HAS_CURSOR_QUERY}`,
       bottomSheet: `@media ${BOTTOM_SHEET_QUERY}`,
@@ -52,10 +56,34 @@ export default defineConfig({
     },
   },
 
+  utilities: {
+    extend: {
+      level: {
+        className: "level",
+        values: Object.keys(LEVELS),
+        transform: (value: keyof typeof LEVELS) => LEVELS[value],
+      },
+      ...RADIUS_UTILITIES,
+    },
+  },
+
   // Panda's focus ring falls back to a hardcoded blue unless this is set.
   globalCss: {
     ":root": {
-      "--global-color-focus-ring": "var(--colors-border-focus-ring)",
+      "--corner-shape": "round",
+      "--global-color-focus-ring": "var(--colors-outline-focus)",
+    },
+    '[data-look="newline"]': { "--corner-shape": "squircle" },
+    // A circular arc reads rounder than a squircle of the same radius: 0.6 of it looks alike.
+    "@supports not (corner-shape: squircle)": {
+      '[data-look="newline"]': {
+        "--radii-xs": "1px",
+        "--radii-sm": "2px",
+        "--radii-md": "5px",
+        "--radii-lg": "7px",
+        "--radii-xl": "10px",
+        "--radii-xxl": "12px",
+      },
     },
     // Stops iOS anchoring a text selection on a dragged sheet's header.
     "[data-sheet-grip]": {
@@ -66,7 +94,7 @@ export default defineConfig({
       },
     },
     "[data-media-pending]": {
-      backgroundColor: "var(--colors-bg-surface)",
+      backgroundColor: "var(--colors-bg-sheet)",
       backgroundImage:
         "linear-gradient(90deg, transparent 0%, transparent 35%, color-mix(in srgb, var(--colors-bg-canvas) 70%, transparent) 50%, transparent 65%, transparent 100%)",
       backgroundSize: "200% 100%",

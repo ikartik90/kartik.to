@@ -38,16 +38,16 @@ const checkboxBoxStyle = css({
   width: "token(spacing.xl)",
   height: "token(spacing.xl)",
   borderRadius: "sm",
-  backgroundColor: "field.bg.default",
+  backgroundColor: "bg.field.default",
   // Inset box-shadow, not a border, which would shrink the box's interior.
   boxShadow:
-    "inset 0 0 0 token(spacing.3xs) var(--colors-field-border-default)",
-  color: "field.text.active",
+    "inset 0 0 0 token(borderWidths.divider) var(--colors-border-field-default)",
+  color: "ink.field.selected",
   transition: "background-color 150ms ease, box-shadow 150ms ease",
   "[aria-checked='true'] &": {
-    backgroundColor: "field.bg.active",
+    backgroundColor: "bg.field.selected",
     boxShadow:
-      "inset 0 0 0 token(spacing.3xs) var(--colors-field-border-active)",
+      "inset 0 0 0 token(borderWidths.divider) var(--colors-border-field-selected)",
     "& > svg": { opacity: 1 },
   },
   // SVGR sets the stroke to currentColor, so `color` above tints it.

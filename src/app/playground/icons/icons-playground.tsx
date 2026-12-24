@@ -83,7 +83,7 @@ const emptyStyle = css({
   alignItems: "center",
   justifyContent: "center",
   minHeight: `calc(100dvh - var(--chrome-band) - ${SCRIM_CLEARANCE} - ${CANVAS_FOOT})`,
-  color: "text.body",
+  color: "ink.paragraph",
   textAlign: "center",
 });
 
@@ -116,14 +116,14 @@ const barFieldStyle = css({
   display: "flex",
   flexDirection: "column",
   borderRadius: "md",
-  borderWidth: "token(spacing.3xs)",
+  borderWidth: "token(borderWidths.divider)",
   borderStyle: "solid",
-  borderColor: "field.border.default",
-  backgroundColor: "bg.surface",
-  "--colors-field-bg-default": "var(--colors-field-bg-default-on-surface)",
+  borderColor: "border.field.default",
+  backgroundColor: "bg.sheet",
+  level: "1",
   boxShadow:
-    "0 4px 16px color-mix(in srgb, var(--colors-neutral-900) 12%, transparent)",
-  color: "field.text.default",
+    "0 4px 16px var(--colors-shadow-sheet)",
+  color: "ink.field.default",
 });
 
 const barLedgeSlotStyle = css({
@@ -144,13 +144,13 @@ const barLedgeStyle = css({
   paddingInline: "md",
   borderTopRadius: "sm",
   // Opaque: the ledge has no surface under it, and the grid would show through.
-  backgroundColor: "bg.surfaceRaised",
+  backgroundColor: "bg.shell.default",
   // An inset ring, not a border, which would eat into the 28px.
   boxShadow:
-    "inset 0 0 0 token(spacing.3xs) var(--colors-field-border-default)",
+    "inset 0 0 0 token(borderWidths.divider) var(--colors-border-field-default)",
   overflow: "hidden",
-  // An alpha, not `field.text.muted`, which is pre-mixed against `bg.surface`.
-  color: "field.text.default/50",
+  // An alpha, not `ink.field.muted`, which is pre-mixed against `bg.sheet`.
+  color: "ink.field.default/50",
   textStyle: "caption",
   whiteSpace: "nowrap",
 });
@@ -201,8 +201,8 @@ const dropFrameStyle = css({
   borderRadius: "md",
   borderWidth: "token(spacing.xxs)",
   borderStyle: "dashed",
-  borderColor: "text.body/30",
-  color: "text.body",
+  borderColor: "ink.paragraph/30",
+  color: "ink.paragraph",
   textAlign: "center",
 });
 

@@ -32,12 +32,11 @@ export const propertiesPanel = defineSlotRecipe({
       // A shadow, not a border: a 0.5px border puts this fixed layer's content on a subpixel.
       // The edge lives in a custom property so the bottom sheet can re-point it.
       "--panel-hairline":
-        "inset 0.5px 0 0 var(--colors-border-divider)",
-      backgroundColor: "bg.surface",
-      "--colors-field-bg-default":
-        "var(--colors-field-bg-default-on-surface)",
+        "inset token(borderWidths.divider) 0 0 var(--colors-border-divider)",
+      backgroundColor: "bg.sheet",
+      level: "1",
       boxShadow:
-        "var(--panel-hairline), 0 4px 16px color-mix(in srgb, var(--colors-neutral-900) 12%, transparent)",
+        "var(--panel-hairline), 0 4px 16px var(--colors-shadow-sheet)",
       // Scrolls on both axes: the rows have a fixed width a phone may not fit.
       overflow: "auto",
       overscrollBehavior: "contain",
@@ -57,7 +56,7 @@ export const propertiesPanel = defineSlotRecipe({
         maxWidth: "none",
         height: "50dvh",
         "--panel-hairline":
-          "inset 0 0.5px 0 var(--colors-border-divider)",
+          "inset 0 token(borderWidths.divider) 0 var(--colors-border-divider)",
         animation: "bottomSheetIn 200ms ease-out",
         "&[data-dismissed]": { translate: "0 100%" },
         "&[data-dragging]": { transition: "none" },
@@ -68,9 +67,8 @@ export const propertiesPanel = defineSlotRecipe({
       position: "sticky",
       insetBlockStart: 0,
       zIndex: 1,
-      backgroundColor: "bg.surface",
-      "--colors-field-bg-default":
-        "var(--colors-field-bg-default-on-surface)",
+      backgroundColor: "bg.sheet",
+      level: "1",
       flexShrink: 0,
       display: "flex",
       alignItems: "center",
@@ -80,9 +78,9 @@ export const propertiesPanel = defineSlotRecipe({
       paddingInline: "lg",
       // Redraws the panel's edge: the root's inset hairline paints under this opaque strip.
       boxShadow:
-        "var(--panel-hairline), inset 0 -0.5px 0 var(--colors-border-divider)",
+        "var(--panel-hairline), inset 0 calc(-1 * token(borderWidths.divider)) 0 var(--colors-border-divider)",
       // One ink for the strip: icon buttons paint in `currentColor`.
-      color: "text.body",
+      color: "ink.paragraph",
     },
     title: {
       minWidth: 0,
@@ -97,7 +95,7 @@ export const propertiesPanel = defineSlotRecipe({
       flexDirection: "column",
       alignItems: "stretch",
       // A shadow, not a border: borders here accumulate subpixel offsets. See `root`.
-      boxShadow: "inset 0 -0.5px 0 var(--colors-border-divider)",
+      boxShadow: "inset 0 calc(-1 * token(borderWidths.divider)) 0 var(--colors-border-divider)",
     },
     footer: {
       flexShrink: 0,
@@ -112,7 +110,7 @@ export const propertiesPanel = defineSlotRecipe({
       gap: "md",
       height: "token(spacing.4xl)",
       paddingInline: "lg",
-      color: "text.body",
+      color: "ink.paragraph",
     },
     sectionTitle: {
       display: "flex",
@@ -137,7 +135,7 @@ export const propertiesPanel = defineSlotRecipe({
       gap: "md",
       padding: "lg",
       // Icon actions paint in `currentColor`; without this they take the page's brighter ink.
-      color: "text.body",
+      color: "ink.paragraph",
       // Full-width controls still stop at the action column.
       "& [data-property-block]": {
         width:
@@ -193,7 +191,7 @@ export const propertiesPanel = defineSlotRecipe({
           width:
             "calc(token(spacing.md) + token(sizes.toolbarButton) / 2)",
           height: "token(spacing.sm)",
-          borderColor: "field.border.default",
+          borderColor: "border.field.default",
           borderRightWidth: "token(spacing.xxs)",
           borderRightStyle: "solid",
         },
@@ -237,14 +235,14 @@ export const propertiesPanel = defineSlotRecipe({
       border: "none",
       padding: "none",
       textStyle: "sidenote",
-      color: "text.body",
-      caretColor: "text.body",
+      color: "ink.paragraph",
+      caretColor: "ink.paragraph",
       focusVisibleRing: "none",
       // Grows with its content and never scrolls itself; `rows` is the fallback without `field-sizing`.
       resize: "none",
       fieldSizing: "content",
       overflow: "hidden",
-      _placeholder: { color: "text.body/40" },
+      _placeholder: { color: "ink.paragraph/40" },
     },
     // The field draws the rest; this only lets the box grow with its content instead of scrolling.
     framedText: {

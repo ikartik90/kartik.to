@@ -433,7 +433,7 @@ describe("MediaCarousel settings", () => {
         captionStyle="paragraph"
       />,
     );
-    expect(slideCaptions()[0].classList.contains("textStyle_bodyLarge")).toBe(
+    expect(slideCaptions()[0].classList.contains("textStyle_paragraph")).toBe(
       true,
     );
   });

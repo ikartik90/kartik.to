@@ -38,7 +38,7 @@ import CloseIcon from "@/assets/icons/cross.svg";
 import TrashIcon from "@/assets/icons/trash.svg";
 
 const ALPHA_CHECKERBOARD =
-  "conic-gradient(var(--colors-border-divider) 0deg 90deg, transparent 90deg 180deg, var(--colors-border-divider) 180deg 270deg, transparent 270deg 360deg)";
+  "conic-gradient(var(--colors-border-field-default) 0deg 90deg, transparent 90deg 180deg, var(--colors-border-field-default) 180deg 270deg, transparent 270deg 360deg)";
 
 // End-caps filling the frame's inset past each end of a ramp. Outside the track, not by
 // insetting the gradient, so the colour under the thumb stays the one it names.
@@ -73,10 +73,10 @@ const pickerHeaderStyle = css({
   gap: "md",
   height: "token(spacing.4xl)",
   paddingInline: "lg",
-  borderBottomWidth: "token(spacing.3xs)",
+  borderBottomWidth: "token(borderWidths.divider)",
   borderBottomStyle: "solid",
   borderBottomColor: "border.divider",
-  color: "text.body",
+  color: "ink.paragraph",
 });
 
 const pickerTitleStyle = css({
@@ -99,7 +99,7 @@ const pickerDividerStyle = css({
   width: 0,
   alignSelf: "stretch",
   marginBlock: "xs",
-  borderLeftWidth: "token(spacing.3xs)",
+  borderLeftWidth: "token(borderWidths.divider)",
   borderLeftStyle: "solid",
   borderLeftColor: "border.divider",
 });
@@ -124,7 +124,7 @@ const pickerMapStyle = css({
   backgroundColor: "var(--color-picker-hue)",
   backgroundImage:
     "linear-gradient(to top, black, transparent), linear-gradient(to right, white, transparent)",
-  boxShadow: "inset 0 0 0 0.5px var(--colors-field-border-default)",
+  boxShadow: "inset 0 0 0 token(borderWidths.divider) var(--colors-border-field-default)",
   _disabled: { cursor: "not-allowed", opacity: 0.5 },
 });
 
@@ -135,14 +135,14 @@ const pickerMapThumbStyle = css({
   borderRadius: "full",
   transform: "translate(-50%, -50%)",
   boxShadow:
-    "inset 0 0 0 2px token(colors.neutral.100), 0 0 0 0.5px color-mix(in srgb, var(--colors-neutral-900) 40%, transparent), inset 0 0 0 2.5px color-mix(in srgb, var(--colors-neutral-900) 40%, transparent)",
+    "inset 0 0 0 2px token(colors.pinned.dark.ink), 0 0 0 0.5px color-mix(in srgb, var(--colors-pinned-light-ink) 40%, transparent), inset 0 0 0 2.5px color-mix(in srgb, var(--colors-pinned-light-ink) 40%, transparent)",
   pointerEvents: "none",
 });
 
 const pickerRampTrackStyle = css({
   // Resting ink even on focus (an accent thumb is lost on a rainbow), above the end-caps.
   "& [data-slider-thumb]": {
-    backgroundColor: "field.text.default",
+    backgroundColor: "ink.field.default",
     zIndex: 1,
   },
 });
@@ -155,12 +155,12 @@ const pickerHueStyle = css({
 });
 
 const pickerAlphaStyle = css({
-  backgroundColor: "field.bg.default",
+  backgroundColor: "bg.field.default",
   backgroundImage: `linear-gradient(to right, transparent, var(--color-picker-alpha-to)), ${ALPHA_CHECKERBOARD}`,
   backgroundSize: "auto, token(spacing.md) token(spacing.md)",
   "&::before": {
     ...rampPadStart,
-    backgroundColor: "field.bg.default",
+    backgroundColor: "bg.field.default",
     backgroundImage: ALPHA_CHECKERBOARD,
     // Same tile size as the track's, so the pattern stays in phase across the seam.
     backgroundSize: "token(spacing.md) token(spacing.md)",
@@ -178,7 +178,7 @@ const pickerFooterStyle = css({
   gap: "md",
   height: "calc(token(spacing.4xl) + token(spacing.md))",
   paddingInline: "lg",
-  borderTopWidth: "token(spacing.3xs)",
+  borderTopWidth: "token(borderWidths.divider)",
   borderTopStyle: "solid",
   borderTopColor: "border.divider",
 });
@@ -606,11 +606,11 @@ function ChannelSeparator() {
       className={css({
         alignSelf: "stretch",
         flexShrink: 0,
-        width: "token(spacing.3xs)",
-        backgroundColor: "field.border.default",
+        width: "token(borderWidths.divider)",
+        backgroundColor: "border.field.default",
         transition: "background-color 150ms ease",
         "[data-field]:has([data-control]:focus-visible) &": {
-          backgroundColor: "field.border.active",
+          backgroundColor: "border.field.focus",
         },
       })}
     />

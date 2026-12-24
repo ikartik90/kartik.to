@@ -13,10 +13,10 @@ interface HighlightedCodeProps {
   className?: string;
 }
 
-const syntaxPrimaryStyle = css({ color: "brand.pink" });
-const syntaxSecondaryStyle = css({ color: "brand.orange" });
-const syntaxNeutralStyle = css({ color: "text.default" });
-const syntaxCommentStyle = css({ color: "text.body" });
+const syntaxPrimaryStyle = css({ color: "ink.code.primary" });
+const syntaxSecondaryStyle = css({ color: "ink.code.secondary" });
+const syntaxNeutralStyle = css({ color: "ink.body" });
+const syntaxCommentStyle = css({ color: "ink.paragraph" });
 
 const SYNTAX_ROLE_CLASS: Record<SyntaxTokenRole, string> = {
   primary: syntaxPrimaryStyle,

@@ -11,15 +11,14 @@ export const toolbar = defineRecipe({
   variants: {
     tone: {
       surface: {
-        backgroundColor: "bg.surface",
-        "--colors-field-bg-default":
-          "var(--colors-field-bg-default-on-surface)",
+        backgroundColor: "bg.sheet",
+        level: "1",
       },
       field: {
-        backgroundColor: "field.bg.default",
+        backgroundColor: "bg.field.default",
         // An inset ring, not a border: a border would leave the rail a pixel shorter than its neighbours.
         boxShadow:
-          "inset 0 0 0 token(spacing.3xs) var(--colors-field-border-default)",
+          "inset 0 0 0 token(borderWidths.divider) var(--colors-border-field-default)",
       },
     },
     fit: {

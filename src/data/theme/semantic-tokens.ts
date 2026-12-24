@@ -1,332 +1,236 @@
 import { defineSemanticTokens } from "@pandacss/dev";
+import { byLook, byLookOnly } from "./looks";
+
+// Two layers. Primitives are numbered scales, or `highlight`, and are all that changes with the theme or the look.
+// System tokens are named for role, component, variant and state, and stand on primitives; components use only these.
+
+const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900] as const;
+type Step = (typeof STEPS)[number];
+
+const slate = (step: Step) => `{colors.slate.${step}}`;
+const base = (step: Step) => `{colors.base.${step}}`;
+/** The shade as far from the other end of the palette: 50 is 900, 100 is 800. */
+const mirror = (step: Step) => STEPS[STEPS.length - 1 - STEPS.indexOf(step)];
+
+/** A primitive that steps each look's grey alike, a shade in light mirroring its dark twin. */
+const step = (light: Step, dark: Step = mirror(light)) =>
+  byLook([slate(light), slate(dark)], [base(light), base(dark)]);
+
+const alpha = (color: string, percent: number) =>
+  `color-mix(in srgb, var(--colors-${color}) ${percent}%, transparent)`;
+
+const HAIRLINE = [alpha("slate-500", 25), alpha("slate-500", 50)] as const;
+
+const system = (value: string) => ({ value });
 
 export const semanticTokens = defineSemanticTokens({
   colors: {
     bg: {
-      canvas: {
-        value: {
-          base: "{colors.neutral.100}",
-          _dark: "{colors.neutral.900}",
-        },
+      // Primitives: the surface scale, 0 the canvas.
+      0: step(50),
+      1: step(100),
+      2: step(200),
+      3: step(300),
+      4: byLook([slate(400), slate(500)], [base(400), base(500)]),
+      highlight: byLook(
+        ["{colors.pink.100}", "{colors.orange.800}"],
+        ["{colors.sky.100}", "{colors.sky.800}"],
+      ),
+
+      // System tokens. Those a surface steps up (`level`, in `levels.ts`) are written here as they stand on the canvas.
+      canvas: system("{colors.bg.0}"),
+      sheet: system("{colors.bg.1}"),
+      notice: system("{colors.bg.1}"),
+      // A faint fill over a sheet that isn't a step of its own.
+      wash: system(alpha("bg-4", 25)),
+      // The dotted ground under the case studies' figures.
+      dots: system(alpha("bg-4", 40)),
+      // A tint in the current look, so it shows whatever it lies on.
+      mark: {
+        default: byLook(
+          [alpha("ink-highlight", 15), alpha("ink-highlight", 15)],
+          ["{colors.bg.highlight}", "{colors.bg.highlight}"],
+        ),
       },
-      itemHover: {
-        value:
-          "color-mix(in srgb, var(--colors-neutral-500) 25%, transparent)",
-      },
-      notice: {
-        value: {
-          base: "color-mix(in srgb, var(--colors-neutral-500) 15%, transparent)",
-          _dark:
-            "color-mix(in srgb, var(--colors-neutral-500) 20%, transparent)",
-        },
-      },
+      selection: system("{colors.bg.highlight}"),
+      // Laid with `background`, never `backgroundColor`: a gradient in the current look, flat in Newline's.
+      emphasis: byLook(
+        [
+          "linear-gradient(135deg, {colors.orange.200} 0%, {colors.pink.400} 60%)",
+          "linear-gradient(135deg, {colors.pink.400} 0%, {colors.orange.200} 60%)",
+        ],
+        [
+          "linear-gradient({colors.sky.500} 0 0)",
+          "linear-gradient({colors.sky.400} 0 0)",
+        ],
+      ),
+      // The chip a list's number stands on; Newline's stand on nothing.
+      listMarker: byLookOnly("{colors.bg.1}", "transparent"),
       button: {
         secondary: {
-          default: {
-            value: {
-              base: "color-mix(in srgb, var(--colors-neutral-500) 15%, transparent)",
-              _dark:
-                "color-mix(in srgb, var(--colors-neutral-500) 25%, transparent)",
-            },
-          },
-          hover: {
-            value: {
-              base: "color-mix(in srgb, var(--colors-neutral-500) 25%, transparent)",
-              _dark:
-                "color-mix(in srgb, var(--colors-neutral-500) 50%, transparent)",
-            },
-          },
+          default: system("{colors.bg.1}"),
+          hover: system("{colors.bg.2}"),
         },
         accent: {
-          default: {
-            value: {
-              base: "color-mix(in srgb, var(--colors-brand-pink) 15%, transparent)",
-              _dark:
-                "color-mix(in srgb, var(--colors-brand-orange) 15%, transparent)",
-            },
-          },
-          hover: {
-            value: {
-              base: "color-mix(in srgb, var(--colors-brand-pink) 25%, transparent)",
-              _dark:
-                "color-mix(in srgb, var(--colors-brand-orange) 25%, transparent)",
-            },
-          },
+          default: system(alpha("ink-highlight", 15)),
+          hover: system(alpha("ink-highlight", 25)),
         },
       },
-      // Matches `surface` today, but separate so a surface retune cannot change a marker's contrast.
-      listMarker: {
-        value: {
-          base: "{colors.neutral.200}",
-          _dark: "{colors.neutral.800}",
-        },
+      // A chip over a picture, paired with a backdrop blur.
+      glass: {
+        default: byLook(
+          [alpha("bg-1", 75), alpha("bg-1", 75)],
+          [alpha("bg-1", 60), alpha("bg-1", 60)],
+        ),
+        hover: system("{colors.bg.sheet}"),
       },
-      surface: {
-        value: {
-          base: "{colors.neutral.200}",
-          _dark: "{colors.neutral.800}",
-        },
+      shell: { default: system("{colors.bg.1}") },
+      field: {
+        default: system("{colors.bg.1}"),
+        hover: system("{colors.bg.1}"),
+        pressed: system("{colors.bg.2}"),
+        // Opaque, so a selection never compounds with the range band; `selectedVeil` is the translucent twin.
+        selected: system("{colors.bg.highlight}"),
+        // For a tile's photo, which must stay visible under the wash.
+        selectedVeil: system(alpha("ink-highlight", 15)),
+        focus: system("{colors.bg.highlight}"),
       },
-      // `surface` at 75%, for a chip over an image, paired with a backdrop blur.
-      surfaceGlass: {
-        value: {
-          base: "color-mix(in srgb, var(--colors-neutral-200) 75%, transparent)",
-          _dark:
-            "color-mix(in srgb, var(--colors-neutral-800) 75%, transparent)",
-        },
+      // Rows in a popover that already stands on the highlight.
+      option: {
+        hover: system(alpha("ink-highlight", 10)),
+        selected: system(alpha("ink-1", 15)),
       },
-      // `field.bg.default` flattened over `surface` as one opaque colour, for surfaces that cannot layer it.
-      surfaceRaised: {
-        value: {
-          base: "color-mix(in srgb, var(--colors-neutral-500) 15%, var(--colors-neutral-200))",
-          _dark:
-            "color-mix(in srgb, var(--colors-neutral-500) 25%, var(--colors-neutral-800))",
-        },
-      },
-      // 5%: it lies over cells already painting their selection.
-      calendarMarquee: {
-        value: {
-          base: "color-mix(in srgb, var(--colors-brand-pink) 5%, transparent)",
-          _dark:
-            "color-mix(in srgb, var(--colors-brand-orange) 5%, transparent)",
-        },
-      },
-      // A third of the chip's 15%, or the days between the ends read as selected.
-      calendarRange: {
-        value: {
-          base: "color-mix(in srgb, var(--colors-brand-pink) 5%, transparent)",
-          _dark:
-            "color-mix(in srgb, var(--colors-brand-orange) 5%, transparent)",
-        },
-      },
-      selection: {
-        value: {
-          base: "{colors.brand.orange}",
-          _dark: "{colors.brand.pink}",
-        },
-      },
-      // Prose highlight (<mark>) fill, paired with `text.highlight`.
-      highlight: {
-        value: {
-          base: "color-mix(in srgb, var(--colors-brand-pink) 15%, transparent)",
-          _dark:
-            "color-mix(in srgb, var(--colors-brand-orange) 15%, transparent)",
-        },
-      },
-      // Always a gradient — use with `background`, not `backgroundColor`
-      brandedEmphasis: {
-        value: {
-          base: "linear-gradient(135deg, {colors.brand.orange} 0%, {colors.brand.pink} 60%)",
-          _dark:
-            "linear-gradient(135deg, {colors.brand.pink} 0%, {colors.brand.orange} 60%)",
-        },
+      // 5%: they lie over cells already painting their selection.
+      calendar: {
+        marquee: system(alpha("ink-highlight", 5)),
+        range: system(alpha("ink-highlight", 5)),
       },
     },
 
-    text: {
-      default: {
-        value: {
-          base: "{colors.neutral.700}",
-          _dark: "{colors.neutral.200}",
-        },
+    ink: {
+      // Primitives: 0 the strongest.
+      0: step(900),
+      1: byLook([slate(700), slate(100)], [base(800), base(100)]),
+      2: byLook([slate(500), slate(400)], [base(700), base(200)]),
+      3: byLook([slate(500), slate(400)], [base(600), base(300)]),
+      4: byLook(
+        [
+          "color-mix(in srgb, {colors.slate.600} 50%, {colors.slate.100})",
+          "color-mix(in srgb, {colors.slate.400} 50%, {colors.slate.800})",
+        ],
+        [base(500), base(400)],
+      ),
+      highlight: byLook(
+        ["{colors.pink.400}", "{colors.orange.200}"],
+        ["{colors.sky.500}", "{colors.sky.400}"],
+      ),
+
+      title: system("{colors.ink.0}"),
+      body: system("{colors.ink.1}"),
+      paragraph: system("{colors.ink.2}"),
+      logo: system("{colors.ink.2}"),
+      error: system("{colors.ink.highlight}"),
+      link: { default: system("{colors.ink.highlight}") },
+      mark: { default: system("{colors.ink.highlight}") },
+      // What the page picks out in the highlight that no component names: a status dot, a figure, a lit card.
+      accent: { default: system("{colors.ink.highlight}") },
+      // Laid with `background`, as `bg.emphasis` is.
+      listMarker: byLook(
+        ["{colors.bg.emphasis}", "{colors.bg.emphasis}"],
+        [
+          "linear-gradient({colors.base.700} 0 0)",
+          "linear-gradient({colors.base.200} 0 0)",
+        ],
+      ),
+      code: {
+        primary: byLook(
+          ["{colors.pink.400}", "{colors.pink.400}"],
+          ["{colors.sky.500}", "{colors.sky.400}"],
+        ),
+        secondary: byLook(
+          ["{colors.orange.200}", "{colors.orange.200}"],
+          [base(600), base(300)],
+        ),
       },
-      title: {
-        value: {
-          base: "{colors.neutral.900}",
-          _dark: "{colors.neutral.100}",
-        },
+      button: {
+        secondary: { default: system("{colors.ink.2}") },
+        accent: { default: system("{colors.ink.highlight}") },
       },
-      body: {
-        value: {
-          base: "{colors.neutral.500}",
-          _dark: "{colors.neutral.400}",
-        },
+      field: {
+        default: byLook([slate(700), slate(400)], [base(800), base(100)]),
+        muted: system("{colors.ink.4}"),
+        placeholder: system(alpha("ink-field-default", 25)),
+        selected: system("{colors.ink.highlight}"),
+        focus: system("{colors.ink.highlight}"),
+        placeholderFocus: system(alpha("ink-highlight", 25)),
       },
-      // Only readable over bg.brandedEmphasis (the gradient) — same in both themes
-      brandedEmphasis: {
-        value: "{colors.neutral.900}",
-      },
-      selection: {
-        value: "{colors.neutral.900}",
-      },
-      highlight: {
-        value: {
-          base: "{colors.brand.pink}",
-          _dark: "{colors.brand.orange}",
-        },
-      },
+    },
+
+    // Primitives: in Newline's look each a shade past the surface step of its number; in the current one a hairline that
+    // lets its ground through, so one strength does for every step.
+    divider: {
+      0: byLook(HAIRLINE, [base(100), base(800)]),
+      1: byLook(HAIRLINE, [base(200), base(700)]),
+      2: byLook(HAIRLINE, [base(300), base(600)]),
+      highlight: system("{colors.ink.highlight}"),
     },
 
     border: {
-      // Steps 25% → 50% in lockstep with `field.border.default`.
-      divider: {
-        value: {
-          base: "color-mix(in srgb, var(--colors-neutral-500) 25%, transparent)",
-          _dark:
-            "color-mix(in srgb, var(--colors-neutral-500) 50%, transparent)",
-        },
-      },
-      imageOutline: {
-        value: {
-          base: "color-mix(in srgb, var(--colors-neutral-900) 10%, transparent)",
-          _dark:
-            "color-mix(in srgb, var(--colors-neutral-100) 10%, transparent)",
-        },
-      },
-      focusRing: {
-        value: {
-          base: "{colors.brand.pink}",
-          _dark: "{colors.brand.orange}",
-        },
+      divider: system("{colors.divider.0}"),
+      progress: system("{colors.divider.highlight}"),
+      // Newline outlines no picture.
+      imageOutline: byLook(
+        [
+          "color-mix(in srgb, {colors.slate.900} 10%, transparent)",
+          "color-mix(in srgb, {colors.slate.50} 10%, transparent)",
+        ],
+        ["transparent", "transparent"],
+      ),
+      field: {
+        default: system("{colors.divider.2}"),
+        selected: system(alpha("divider-highlight", 25)),
+        focus: system(alpha("divider-highlight", 25)),
       },
     },
 
-    logo: {
-      default: {
-        value: {
-          base: "{colors.neutral.500}",
-          _dark: "{colors.neutral.400}",
-        },
+    outline: { focus: system("{colors.divider.highlight}") },
+
+    shadow: {
+      ink: byLookOnly(slate(900), base(900)),
+      // What a floating sheet casts; in Newline's look, the colour of the canvas it floats over.
+      sheet: byLook(
+        [alpha("shadow-ink", 12), alpha("shadow-ink", 12)],
+        ["{colors.bg.0}", "{colors.bg.0}"],
+      ),
+    },
+
+    // One theme's shades whatever the page's, for words over a picture that keeps its own.
+    pinned: {
+      light: {
+        sheet: byLookOnly(slate(100), base(100)),
+        ink: byLookOnly(slate(900), base(900)),
+      },
+      dark: {
+        sheet: byLookOnly(slate(800), base(800)),
+        ink: byLookOnly(slate(50), base(50)),
       },
     },
 
     // Cosmic Track's three colours in its order, each theme's own, as the published preset pairs them.
     cosmic: {
-      1: { value: { base: "{colors.brand.pink}", _dark: "{colors.cosmic.green}" } },
+      1: { value: { base: "{colors.pink.400}", _dark: "{colors.cosmic.green}" } },
       2: { value: { base: "{colors.cosmic.cyan}", _dark: "{colors.cosmic.violet}" } },
-      3: { value: { base: "{colors.cosmic.yellow}", _dark: "{colors.brand.orange}" } },
+      3: { value: { base: "{colors.cosmic.yellow}", _dark: "{colors.orange.200}" } },
     },
+  },
 
-    // The text-input family; `active` matches `border.focusRing`.
-    field: {
-      bg: {
-        // Its strength depends on the ground; see `defaultOnSurface`.
-        default: {
-          value: {
-            base: "color-mix(in srgb, var(--colors-neutral-500) 15%, transparent)",
-            _dark:
-              "color-mix(in srgb, var(--colors-neutral-500) 25%, transparent)",
-          },
-        },
-        // Anything painting `bg.surface` reassigns `--colors-field-bg-default` to this. It must be the token that is
-        // reassigned: var() resolves where declared (`:root`), so a flag set lower would reach nothing.
-        defaultOnSurface: {
-          value: {
-            base: "color-mix(in srgb, var(--colors-neutral-500) 10%, transparent)",
-            _dark:
-              "color-mix(in srgb, var(--colors-neutral-500) 20%, transparent)",
-          },
-        },
-        // Opaque, so a selection never compounds with the range band; `activeVeil` is the translucent twin.
-        active: {
-          value: {
-            base: "{colors.brand.rosemilk}",
-            _dark: "{colors.brand.rust}",
-          },
-        },
-        // For a tile's photo, which must stay visible under the wash.
-        activeVeil: {
-          value: {
-            base: "color-mix(in srgb, var(--colors-brand-pink) 15%, transparent)",
-            _dark:
-              "color-mix(in srgb, var(--colors-brand-orange) 15%, transparent)",
-          },
-        },
-        // Opaque: the popover covers its field. Same pigment as `active`, named apart on purpose.
-        popover: {
-          value: {
-            base: "{colors.brand.rosemilk}",
-            _dark: "{colors.brand.rust}",
-          },
-        },
-        // Neutral, so it reads against the brand-tinted popover.
-        selected: {
-          value: {
-            base: "color-mix(in srgb, var(--colors-neutral-600) 15%, transparent)",
-            _dark:
-              "color-mix(in srgb, var(--colors-neutral-400) 15%, transparent)",
-          },
-        },
-        // Deliberately equal to `default` and the secondary chip, so a tertiary hover lands exactly on it.
-        hover: {
-          value: {
-            base: "color-mix(in srgb, var(--colors-neutral-500) 15%, transparent)",
-            _dark:
-              "color-mix(in srgb, var(--colors-neutral-500) 25%, transparent)",
-          },
-        },
-        // An icon button's press is a fill, not `scale(0.97)`, which wobbles a 20px glyph off-pixel.
-        pressed: {
-          value: {
-            base: "color-mix(in srgb, var(--colors-neutral-500) 25%, transparent)",
-            _dark:
-              "color-mix(in srgb, var(--colors-neutral-500) 40%, transparent)",
-          },
-        },
-        hoverBrand: {
-          value: {
-            base: "color-mix(in srgb, var(--colors-brand-pink) 10%, transparent)",
-            _dark:
-              "color-mix(in srgb, var(--colors-brand-orange) 5%, transparent)",
-          },
-        },
-      },
-      border: {
-        default: {
-          value: {
-            base: "color-mix(in srgb, var(--colors-neutral-500) 25%, transparent)",
-            _dark:
-              "color-mix(in srgb, var(--colors-neutral-500) 50%, transparent)",
-          },
-        },
-        active: {
-          value: {
-            base: "color-mix(in srgb, var(--colors-brand-pink) 25%, transparent)",
-            _dark:
-              "color-mix(in srgb, var(--colors-brand-orange) 25%, transparent)",
-          },
-        },
-      },
-      text: {
-        // Resting value + leading icon.
-        default: {
-          value: {
-            base: "{colors.neutral.600}",
-            _dark: "{colors.neutral.400}",
-          },
-        },
-        // Resting label + hint (value @ 50%).
-        muted: {
-          value: {
-            base: "color-mix(in srgb, var(--colors-neutral-600) 50%, var(--colors-neutral-200))",
-            _dark:
-              "color-mix(in srgb, var(--colors-neutral-400) 50%, var(--colors-neutral-800))",
-          },
-        },
-        // One step fainter than `muted`.
-        placeholder: {
-          value: {
-            base: "color-mix(in srgb, var(--colors-neutral-600) 25%, transparent)",
-            _dark:
-              "color-mix(in srgb, var(--colors-neutral-400) 25%, transparent)",
-          },
-        },
-        // Active label / value / leading icon accent.
-        active: {
-          value: {
-            base: "{colors.brand.pink}",
-            _dark: "{colors.brand.orange}",
-          },
-        },
-        // `placeholder`'s counterpart on a brand-tinted surface.
-        activeMuted: {
-          value: {
-            base: "color-mix(in srgb, var(--colors-brand-pink) 25%, transparent)",
-            _dark:
-              "color-mix(in srgb, var(--colors-brand-orange) 25%, transparent)",
-          },
-        },
-      },
-    },
+  fonts: {
+    sans: byLookOnly("{fonts.switzer}", "{fonts.overusedGrotesk}"),
+    // An article's prose.
+    serif: byLookOnly("{fonts.switzer}", "{fonts.ebGaramond}"),
+  },
+
+  borderWidths: {
+    divider: byLookOnly("0.5px", "1px"),
   },
 });

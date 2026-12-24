@@ -85,7 +85,7 @@ describe("the About sheet's tuning", () => {
       "--sheet-card-radius": "16px",
       "--sheet-card-padding": "24px",
       "--sheet-card-gap": "8px",
-      "--sheet-card-shadow": "0 6px 24px color-mix(in srgb, var(--colors-neutral-900) 20%, transparent)",
+      "--sheet-card-shadow": "0 6px 24px color-mix(in srgb, var(--colors-shadow-ink) 20%, transparent)",
       "--sheet-column-width": "360px",
       "--sheet-column-inset": "24px",
       "--sheet-duration": "450ms",

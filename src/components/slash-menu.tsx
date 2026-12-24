@@ -100,18 +100,17 @@ const slashMenuPopoverStyle = css({
   left: "anchor(left)",
   marginTop: "xs",
   positionTryFallbacks: "flip-block",
-  backgroundColor: "bg.surface",
-  "--colors-field-bg-default":
-    "var(--colors-field-bg-default-on-surface)",
+  backgroundColor: "bg.sheet",
+  level: "1",
   borderRadius: "md",
-  borderWidth: "token(spacing.3xs)",
+  borderWidth: "token(borderWidths.divider)",
   borderStyle: "solid",
   borderColor: "border.divider",
   display: "flex",
   flexDirection: "column",
   overflow: "visible",
   boxShadow:
-    "0 4px 16px color-mix(in srgb, var(--colors-neutral-900) 12%, transparent)",
+    "0 4px 16px var(--colors-shadow-sheet)",
 });
 
 /**

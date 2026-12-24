@@ -50,14 +50,14 @@ const iconStyle = menuIcon();
 
 const consoleIconStyle = cx(
   iconStyle,
-  css({ color: "text.body" }),
+  css({ color: "ink.paragraph" }),
 );
 
 const headerLabelStyle = css({
   flex: "1 1 auto",
   minWidth: 0,
   textStyle: "bodySmall",
-  color: "text.body",
+  color: "ink.paragraph",
   margin: 0,
 });
 
@@ -96,14 +96,14 @@ const illustrationForLightUiStyle = css({
 
 const emptyMessageStyle = css({
   textStyle: "bodySmall",
-  color: "text.body",
+  color: "ink.paragraph",
   margin: 0,
   textAlign: "center",
 });
 
 const emptyHintStyle = css({
   textStyle: "caption",
-  color: "text.body/50",
+  color: "ink.paragraph/50",
   lineHeight: "1.25rem",
   margin: 0,
   textAlign: "center",

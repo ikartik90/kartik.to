@@ -205,7 +205,7 @@ const windowStyle = css({
   position: "relative",
   overflow: "clip",
   borderRadius: "calc(token(radii.md) * var(--window-scale, 1))",
-  boxShadow: "0 0 0 0.5px var(--colors-border-image-outline)",
+  boxShadow: "0 0 0 token(borderWidths.divider) var(--colors-border-image-outline)",
 });
 
 const scaledStyle = css({ display: "flex", flexDirection: "column", transformOrigin: "0 0" });

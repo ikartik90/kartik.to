@@ -61,12 +61,12 @@ const surfaceStyle = css({
   padding: "lg",
   width: "max-content",
 
-  borderWidth: "token(spacing.3xs)",
+  borderWidth: "token(borderWidths.divider)",
   borderStyle: "solid",
   borderColor: "border.divider",
   borderRadius: "xxl",
-  backgroundColor: "bg.surface",
-  "--colors-field-bg-default": "var(--colors-field-bg-default-on-surface)",
+  backgroundColor: "bg.sheet",
+  level: "1",
 });
 
 const tileStyle = css({
@@ -74,7 +74,7 @@ const tileStyle = css({
   width: "token(spacing.5xl)",
   height: "token(spacing.5xl)",
   borderRadius: "md",
-  borderWidth: "token(spacing.3xs)",
+  borderWidth: "token(borderWidths.divider)",
   borderStyle: "solid",
   borderColor: "border.divider",
   overflow: "hidden",
@@ -84,7 +84,7 @@ const tileStyle = css({
     cursor: "default",
     outlineWidth: "token(spacing.xs)",
     outlineStyle: "solid",
-    outlineColor: "border.focusRing",
+    outlineColor: "outline.focus",
     outlineOffset: "token(spacing.xs)",
   },
 });
@@ -93,7 +93,7 @@ const addTileStyle = css({
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  color: "text.body",
+  color: "ink.paragraph",
   backgroundColor: "bg.button.secondary.default",
   _hover: { backgroundColor: "bg.button.secondary.hover" },
   _disabled: { cursor: "progress", opacity: 0.5 },

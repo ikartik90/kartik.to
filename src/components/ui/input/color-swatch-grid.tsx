@@ -47,11 +47,11 @@ const swatchGridCellStyle = css({
   borderRadius: "sm",
   overflow: "hidden",
   cursor: "pointer",
-  backgroundColor: "field.bg.default",
+  backgroundColor: "bg.field.default",
   // Only under a colour: in the base it would tile across the empty cells too.
   "&[data-swatch-filled]": {
     backgroundImage:
-      "conic-gradient(var(--colors-border-divider) 0deg 90deg, transparent 90deg 180deg, var(--colors-border-divider) 180deg 270deg, transparent 270deg 360deg)",
+      "conic-gradient(var(--colors-border-field-default) 0deg 90deg, transparent 90deg 180deg, var(--colors-border-field-default) 180deg 270deg, transparent 270deg 360deg)",
     backgroundSize: "token(spacing.md) token(spacing.md)",
   },
   // Empty: hatched with the frame's hairline, one corner-to-corner line per whole-pixel tile. Not a
@@ -62,7 +62,7 @@ const swatchGridCellStyle = css({
     inset: 0,
     pointerEvents: "none",
     backgroundImage:
-      "linear-gradient(135deg, transparent calc(50% - 0.25px), var(--colors-field-border-default) calc(50% - 0.25px), var(--colors-field-border-default) calc(50% + 0.25px), transparent calc(50% + 0.25px))",
+      "linear-gradient(135deg, transparent calc(50% - 0.25px), var(--colors-border-field-default) calc(50% - 0.25px), var(--colors-border-field-default) calc(50% + 0.25px), transparent calc(50% + 0.25px))",
     backgroundSize: "token(spacing.sm) token(spacing.sm)",
   },
   "&:disabled": { cursor: "default" },
@@ -74,12 +74,12 @@ const swatchGridCellStyle = css({
     borderRadius: "inherit",
     pointerEvents: "none",
     boxShadow:
-      "inset 0 0 0 0.5px var(--colors-field-border-default)",
+      "inset 0 0 0 token(borderWidths.divider) var(--colors-border-field-default)",
     transition: "box-shadow 150ms ease",
   },
   "html[data-keyboard-focus] &": {
     "&:focus-visible::after": {
-      boxShadow: "inset 0 0 0 1.5px var(--colors-border-focus-ring)",
+      boxShadow: "inset 0 0 0 1.5px var(--colors-outline-focus)",
     },
   },
 });
@@ -92,7 +92,7 @@ const swatchGridIconStyle = css({
   width: "token(spacing.xxl)",
   height: "token(spacing.xxl)",
   display: "block",
-  color: "text.body",
+  color: "ink.paragraph",
   opacity: 0,
   transition: "opacity 150ms ease",
   "& path[stroke]": { stroke: "currentColor" },

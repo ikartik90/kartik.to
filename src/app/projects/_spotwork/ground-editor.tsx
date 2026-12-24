@@ -30,13 +30,13 @@ const headStyle = css({
   gap: "md",
 });
 
-const titleStyle = css({ textStyle: "subheading", color: "text.title" });
+const titleStyle = css({ textStyle: "subheading", color: "ink.title" });
 
 const actionsStyle = css({ display: "flex", alignItems: "center", gap: "xs" });
 
 const groupStyle = css({ display: "flex", flexDirection: "column", gap: "md" });
 
-const groupTitleStyle = css({ textStyle: "caption", color: "text.body" });
+const groupTitleStyle = css({ textStyle: "caption", color: "ink.paragraph" });
 
 const spec = SHADER_SPECS.prismFold;
 

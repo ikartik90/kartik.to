@@ -20,15 +20,15 @@ export const optionList = defineSlotRecipe({
       paddingInline: "md",
       paddingBlock: "none",
       border: "none",
-      borderBottomWidth: "token(spacing.3xs)",
+      borderBottomWidth: "token(borderWidths.divider)",
       borderBottomStyle: "solid",
-      borderBottomColor: "field.border.default",
+      borderBottomColor: "border.field.default",
       background: "transparent",
       appearance: "none",
-      color: "field.text.default",
+      color: "ink.field.default",
       textStyle: "bodyLarge",
-      caretColor: "field.text.active",
-      "&::placeholder": { color: "field.text.placeholder" },
+      caretColor: "ink.field.focus",
+      "&::placeholder": { color: "ink.field.placeholder" },
       "&::-webkit-search-cancel-button": { display: "none" },
     },
     list: {
@@ -57,7 +57,7 @@ export const optionList = defineSlotRecipe({
       appearance: "none",
       textAlign: "left",
       textStyle: "bodySmall",
-      color: "field.text.default",
+      color: "ink.field.default",
       cursor: "pointer",
       userSelect: "none",
       whiteSpace: "nowrap",
@@ -75,14 +75,14 @@ export const optionList = defineSlotRecipe({
         "background-color 150ms ease, color 150ms ease, box-shadow 150ms ease",
       // `:not` guards the selected row (also the roving target), or the hover tint wins at equal specificity.
       "&[data-active]:not([aria-selected='true']):not([aria-pressed='true'])":
-        { backgroundColor: "field.bg.hover" },
+        { backgroundColor: "bg.field.hover" },
       // Hover tints only while the pointer is the live device, except in a toolbar, which has no roving
       // highlight. `:where()` keeps the specificity of a single rule.
       ":where([role='toolbar']) &:hover:not([aria-selected='true']):not([aria-pressed='true']), :where(html:not([data-input-modality='keyboard'])) &:hover:not([aria-selected='true']):not([aria-pressed='true'])":
-        { backgroundColor: "field.bg.hover" },
+        { backgroundColor: "bg.field.hover" },
       "&[aria-selected='true'], &[aria-pressed='true']": {
-        backgroundColor: "field.bg.active",
-        color: "field.text.active",
+        backgroundColor: "bg.field.selected",
+        color: "ink.field.selected",
       },
       // On a pseudo, not box-shadow (the focus ring uses that); `segmentedControl` narrows it.
       "&[aria-selected='true']::after, &[aria-pressed='true']::after": {
@@ -90,19 +90,19 @@ export const optionList = defineSlotRecipe({
         position: "absolute",
         inset: 0,
         borderRadius: "inherit",
-        borderWidth: "token(spacing.3xs)",
+        borderWidth: "token(borderWidths.divider)",
         borderStyle: "solid",
-        borderColor: "field.border.active",
+        borderColor: "border.field.selected",
         pointerEvents: "none",
       },
       "&:disabled": {
-        color: "field.text.muted",
+        color: "ink.field.muted",
         opacity: 0.4,
         cursor: "not-allowed",
         "&:hover, &[data-active]": { backgroundColor: "transparent" },
       },
       "html[data-keyboard-focus] &:focus-visible": {
-        boxShadow: "inset 0 0 0 1.5px var(--colors-border-focus-ring)",
+        boxShadow: "inset 0 0 0 1.5px var(--colors-outline-focus)",
       },
     },
     empty: {
@@ -111,7 +111,7 @@ export const optionList = defineSlotRecipe({
       height: "token(sizes.optionRow)",
       paddingInline: "sm",
       textStyle: "bodySmall",
-      color: "field.text.muted",
+      color: "ink.field.muted",
       userSelect: "none",
     },
     divider: {
@@ -126,28 +126,28 @@ export const optionList = defineSlotRecipe({
       default: {
         // Edge as box-shadow, so it takes no layout.
         root: {
-          backgroundColor: "field.bg.default",
+          backgroundColor: "bg.field.default",
           boxShadow:
-            "inset 0 0 0 0.5px var(--colors-field-border-default)",
+            "inset 0 0 0 token(borderWidths.divider) var(--colors-border-field-default)",
         },
       },
       onBrand: {
         root: { width: "token(spacing.full)" },
         search: {
-          color: "field.text.active",
-          borderBottomColor: "field.border.active",
-          "&::placeholder": { color: "field.text.activeMuted" },
+          color: "ink.field.selected",
+          borderBottomColor: "border.field.selected",
+          "&::placeholder": { color: "ink.field.placeholderFocus" },
         },
         option: {
-          color: "field.text.active",
+          color: "ink.field.selected",
           // Must repeat the base's split: a combined, ungated :hover would outrank the base rule.
           "&[data-active]:not([aria-selected='true']):not([aria-pressed='true'])":
-            { backgroundColor: "field.bg.hoverBrand" },
+            { backgroundColor: "bg.option.hover" },
           ":where([role='toolbar']) &:hover:not([aria-selected='true']):not([aria-pressed='true']), :where(html:not([data-input-modality='keyboard'])) &:hover:not([aria-selected='true']):not([aria-pressed='true'])":
-            { backgroundColor: "field.bg.hoverBrand" },
+            { backgroundColor: "bg.option.hover" },
           "&[aria-selected='true'], &[aria-pressed='true']": {
-            backgroundColor: "field.bg.selected",
-            color: "field.text.default",
+            backgroundColor: "bg.option.selected",
+            color: "ink.field.default",
           },
           "&[aria-selected='true']::after, &[aria-pressed='true']::after":
             { borderWidth: 0 },
@@ -157,7 +157,7 @@ export const optionList = defineSlotRecipe({
             },
           },
         },
-        empty: { color: "field.text.activeMuted" },
+        empty: { color: "ink.field.placeholderFocus" },
       },
       plain: {
         // For a Popover that already owns the surface (the slash menu): the root collapses.

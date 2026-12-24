@@ -24,12 +24,12 @@ export const sliderField = defineSlotRecipe({
       width: "token(spacing.xxs)",
       height: "token(spacing.sm)",
       borderRadius: "full",
-      backgroundColor: "field.border.default",
+      backgroundColor: "border.field.default",
       pointerEvents: "none",
       transition: "background-color 150ms ease",
       "[data-field]:has([data-control]:focus-visible, [data-control][role='slider']:focus) &":
         {
-          backgroundColor: "field.border.active",
+          backgroundColor: "border.field.focus",
         },
     },
     thumb: {

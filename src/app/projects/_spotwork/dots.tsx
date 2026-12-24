@@ -4,13 +4,11 @@ import { css } from "../../../../styled-system/css";
 // stops inside the edge (`data-inset`), so it never blends with the frame.
 
 const dotsStyle = css({
-  "--grid-ink": "color-mix(in srgb, token(colors.neutral.500) 15%, transparent)",
-  _dark: { "--grid-ink": "color-mix(in srgb, token(colors.neutral.500) 25%, transparent)" },
+  "--grid-ink": "token(colors.bg.dots)",
   // In a metric card, a feature's icon box or a graphic's card, the project cards' own dots (`figure.tsx`): text.default
-  // at 10%, unblended. Restated for dark, which would otherwise win the tie.
+  // at 10%, unblended.
   ":is([data-metric-card], [data-feature-icon], [data-take-card]) > &": {
-    "--grid-ink": "color-mix(in srgb, token(colors.text.default) 10%, transparent)",
-    _dark: { "--grid-ink": "color-mix(in srgb, token(colors.text.default) 10%, transparent)" },
+    "--grid-ink": "color-mix(in srgb, token(colors.ink.body) 10%, transparent)",
     mixBlendMode: "normal",
   },
   position: "absolute",

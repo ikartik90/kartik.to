@@ -96,14 +96,13 @@ const barStyle = css({
   marginBlockEnd: EDGE_INSET,
   maxWidth: "calc(token(spacing.full) - 2 * token(spacing.lg))",
   borderRadius: "md",
-  borderWidth: "token(spacing.3xs)",
+  borderWidth: "token(borderWidths.divider)",
   borderStyle: "solid",
-  borderColor: "field.border.default",
-  backgroundColor: "bg.surface",
-  "--colors-field-bg-default": "var(--colors-field-bg-default-on-surface)",
-  boxShadow:
-    "0 4px 16px color-mix(in srgb, var(--colors-neutral-900) 12%, transparent)",
-  color: "field.text.default",
+  borderColor: "border.field.default",
+  backgroundColor: "bg.sheet",
+  level: "1",
+  boxShadow: "0 4px 16px var(--colors-shadow-sheet)",
+  color: "ink.field.default",
 });
 
 // The query row below draws this rule instead.

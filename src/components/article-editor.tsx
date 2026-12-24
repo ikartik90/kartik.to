@@ -829,7 +829,7 @@ const editableBaseStyle = css({
   },
   "&:empty::before": {
     content: "attr(data-placeholder)",
-    color: "text.default/40",
+    color: "ink.body/40",
     pointerEvents: "none",
   },
 });
@@ -846,10 +846,10 @@ const editorCodeLanguageSelectStyle = css({
   right: "md",
   zIndex: 1,
   textStyle: "caption",
-  color: "text.body",
-  backgroundColor: "bg.surface",
-  "--colors-field-bg-default": "var(--colors-field-bg-default-on-surface)",
-  borderWidth: "token(spacing.3xs)",
+  color: "ink.paragraph",
+  backgroundColor: "bg.sheet",
+  level: "1",
+  borderWidth: "token(borderWidths.divider)",
   borderStyle: "solid",
   borderColor: "border.divider",
   borderRadius: "sm",
@@ -929,7 +929,7 @@ const editorImageOverlayTintStyle = css({
   position: "absolute",
   inset: "0",
   backgroundColor: "bg.canvas",
-  borderWidth: "token(spacing.3xs)",
+  borderWidth: "token(borderWidths.divider)",
   borderStyle: "solid",
   borderColor: "border.divider",
   borderRadius: "xl",
@@ -953,7 +953,7 @@ const editorCaptionFieldStyle = css({
   minHeight: "1.5em",
   "&:empty::before, &[data-empty]::before": {
     content: "attr(data-placeholder)",
-    color: "text.default/40",
+    color: "ink.body/40",
     pointerEvents: "none",
   },
 });
@@ -982,7 +982,7 @@ const editorBlockquoteCaptionStyle = cx(
     minHeight: "1.5em",
     "&:empty::before, &[data-empty]::before": {
       content: "attr(data-placeholder)",
-      color: "text.default/40",
+      color: "ink.body/40",
       pointerEvents: "none",
     },
   }),
@@ -995,7 +995,7 @@ const editorSubheadingCaptionStyle = cx(
     minHeight: "1.5em",
     "&:empty::before, &[data-empty]::before": {
       content: "attr(data-placeholder)",
-      color: "text.default/40",
+      color: "ink.body/40",
       pointerEvents: "none",
     },
   }),
@@ -1018,7 +1018,7 @@ const editorMetricCaptionStyle = cx(
     minHeight: "1.5em",
     "&:empty::before, &[data-empty]::before": {
       content: "attr(data-placeholder)",
-      color: "text.default/40",
+      color: "ink.body/40",
       pointerEvents: "none",
     },
   }),
@@ -1031,7 +1031,7 @@ const editorMetricLabelStyle = cx(
     minHeight: "1.5em",
     "&:empty::before, &[data-empty]::before": {
       content: "attr(data-placeholder)",
-      color: "text.default/40",
+      color: "ink.body/40",
       pointerEvents: "none",
     },
   }),
@@ -1044,7 +1044,7 @@ const editorFurnitureWrapperStyle = css({
   _focusVisible: {
     outlineWidth: "token(spacing.xs)",
     outlineStyle: "solid",
-    outlineColor: "field.border.active",
+    outlineColor: "border.field.focus",
     outlineOffset: "token(spacing.sm)",
   },
 });
@@ -2540,7 +2540,7 @@ function EditableBlock({
         editableBaseStyle,
         // `wrap` must come through the recipe: a base-layer `data-align` rule loses to the atomic `text-wrap`.
         typographyStyles({
-          type: "bodyLarge",
+          type: "paragraph",
           wrap: align === "center" ? "balance" : undefined,
         }),
       )}

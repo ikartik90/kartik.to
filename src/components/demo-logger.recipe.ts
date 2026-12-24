@@ -7,9 +7,8 @@ export const demoLoggerPanel = defineRecipe({
   base: {
     width: "token(spacing.full)",
     borderRadius: "md",
-    backgroundColor: "bg.surface",
-    "--colors-field-bg-default":
-      "var(--colors-field-bg-default-on-surface)",
+    backgroundColor: "bg.sheet",
+    level: "1",
     overflow: "hidden",
     display: "flex",
     flexDirection: "column",
@@ -48,7 +47,7 @@ export const demoLoggerHeader = defineRecipe({
   variants: {
     expanded: {
       true: {
-        borderBottomWidth: "token(spacing.3xs)",
+        borderBottomWidth: "token(borderWidths.divider)",
         borderBottomStyle: "solid",
         borderBottomColor: "border.divider",
       },
@@ -113,10 +112,10 @@ export const demoLoggerLine = defineRecipe({
   },
   variants: {
     level: {
-      log: { color: "text.body" },
-      info: { color: "text.body" },
-      warn: { color: "bg.brandedEmphasis" },
-      error: { color: "bg.brandedEmphasis" },
+      log: { color: "ink.paragraph" },
+      info: { color: "ink.paragraph" },
+      warn: { color: "bg.emphasis" },
+      error: { color: "bg.emphasis" },
     },
   },
   defaultVariants: {

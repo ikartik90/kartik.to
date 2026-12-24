@@ -49,7 +49,7 @@ const dividerStyle = css({
   flexShrink: 0,
   width: 0,
   height: "token(spacing.xl)",
-  borderLeftWidth: "token(spacing.3xs)",
+  borderLeftWidth: "token(borderWidths.divider)",
   borderLeftStyle: "solid",
   borderLeftColor: "border.divider",
 });

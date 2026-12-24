@@ -16,25 +16,25 @@ export const switchField = defineSlotRecipe({
       appearance: "none",
       // At least half of every track height, so each size stays a pill.
       borderRadius: "lg",
-      backgroundColor: "field.bg.default",
+      backgroundColor: "bg.field.default",
       // Inset box-shadow, not a border: a border shrinks the interior and off-centres the thumb.
       boxShadow:
-        "inset 0 0 0 token(spacing.3xs) var(--colors-field-border-default)",
+        "inset 0 0 0 token(borderWidths.divider) var(--colors-border-field-default)",
       transition: "background-color 150ms ease, box-shadow 150ms ease",
       "&[aria-checked='true']": {
-        backgroundColor: "field.bg.active",
+        backgroundColor: "bg.field.selected",
         boxShadow:
-          "inset 0 0 0 token(spacing.3xs) var(--colors-field-border-active)",
+          "inset 0 0 0 token(borderWidths.divider) var(--colors-border-field-selected)",
       },
       _disabled: { opacity: 0.5 },
     },
     thumb: {
       position: "absolute",
       borderRadius: "token(spacing.half)",
-      backgroundColor: "field.text.default",
+      backgroundColor: "ink.field.default",
       transition: "transform 150ms ease, background-color 150ms ease",
       "[aria-checked='true'] &": {
-        backgroundColor: "field.text.active",
+        backgroundColor: "ink.field.selected",
       },
     },
   },

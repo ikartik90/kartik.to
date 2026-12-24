@@ -26,7 +26,7 @@ const progressBarFillStyle = css({
   height: "token(spacing.full)",
   borderRadius: "xs",
   transition: "width linear 100ms",
-  backgroundColor: { base: "brand.pink", _dark: "brand.orange" },
+  backgroundColor: "border.progress",
 });
 
 export function ProgressBar({ value, label }: ProgressBarProps) {

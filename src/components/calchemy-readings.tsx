@@ -12,19 +12,19 @@ const readingsStyle = css({
   flexShrink: 0,
   paddingBlock: "md",
   paddingInline: "sm",
-  borderTopWidth: "token(spacing.3xs)",
+  borderTopWidth: "token(borderWidths.divider)",
   borderTopStyle: "solid",
-  borderTopColor: "field.border.default",
+  borderTopColor: "border.field.default",
 });
 
 const readingStyle = css({
   cursor: "pointer",
   border: "none",
   textAlign: "left",
-  "&[data-state='active']": { backgroundColor: "field.bg.hover" },
+  "&[data-state='active']": { backgroundColor: "bg.field.hover" },
   "&[data-state='committed']": {
-    backgroundColor: "field.bg.active",
-    color: "field.text.active",
+    backgroundColor: "bg.field.selected",
+    color: "ink.field.selected",
   },
 });
 

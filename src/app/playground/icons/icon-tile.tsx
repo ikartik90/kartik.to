@@ -20,16 +20,16 @@ const tileStyle = css({
   borderColor: "transparent",
   backgroundColor: "transparent",
   cursor: "pointer",
-  color: "text.default",
+  color: "ink.body",
   focusVisibleRing: "outside",
   transition: "background-color 120ms ease-out, color 120ms ease-out",
 
   // Scoped: a bare `_hover` ties with the selected rule and would win by emit order.
-  "&[aria-pressed='false']:hover": { backgroundColor: "bg.itemHover" },
+  "&[aria-pressed='false']:hover": { backgroundColor: "bg.field.hover" },
 
   "&[aria-pressed='true']": {
-    backgroundColor: "bg.highlight",
-    color: "text.highlight",
+    backgroundColor: "bg.mark.default",
+    color: "ink.accent.default",
   },
 
   "&[data-held]": {

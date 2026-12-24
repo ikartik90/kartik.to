@@ -189,7 +189,7 @@ const inlineCodeStyle = css({
   paddingInline: "var(--sw-padding-xxs)",
   borderRadius: "var(--sw-radius-xxs)",
   backgroundColor: "var(--sw-surface-subdued)",
-  fontFamily: "jetbrainsMono",
+  fontFamily: "mono",
   color: "var(--sw-glyph-default)",
 });
 

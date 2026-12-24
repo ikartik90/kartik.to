@@ -14,11 +14,10 @@ export const mediaObjectToolbar = defineRecipe({
     transform: "translate(-50%, -50%)",
     // Rung 3 of the cell's paint ladder (see `carousel`'s `backgroundEffect`).
     zIndex: 3,
-    borderWidth: "token(spacing.3xs)",
+    borderWidth: "token(borderWidths.divider)",
     borderStyle: "solid",
     borderColor: "border.divider",
-    boxShadow:
-      "0 4px 16px color-mix(in srgb, var(--colors-neutral-900) 12%, transparent)",
+    boxShadow: "0 4px 16px var(--colors-shadow-sheet)",
     overflow: "hidden",
     maxWidth: "calc(100% - token(spacing.lg) * 2)",
     opacity: 0,

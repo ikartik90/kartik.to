@@ -27,7 +27,7 @@ export const testimonialCard = defineSlotRecipe({
     root: {
       position: "relative",
       // The mesh's colour; `tint` sets it.
-      "--tint-ink": "token(colors.text.highlight)",
+      "--tint-ink": "token(colors.ink.accent.default)",
 
       display: "flex",
       flexDirection: "column",
@@ -42,9 +42,10 @@ export const testimonialCard = defineSlotRecipe({
       borderWidth: "token(spacing.xxs)",
       borderStyle: "solid",
       borderColor: "border.divider/50",
-      backgroundColor: "bg.surface",
+      backgroundColor: "bg.sheet",
+      level: "1",
       transition: "background-color 150ms ease, border-color 150ms ease",
-      _hover: { backgroundColor: "bg.itemHover" },
+      _hover: { backgroundColor: "bg.field.hover" },
     },
     // Covers the card, under the profile link.
     select: {
@@ -63,7 +64,7 @@ export const testimonialCard = defineSlotRecipe({
     },
     quote: {
       textStyle: "sidenote",
-      color: "text.body",
+      color: "ink.paragraph",
       margin: "none",
       // Not clamped: a quote is capped at 280 characters, so it always fits.
     },
@@ -84,10 +85,10 @@ export const testimonialCard = defineSlotRecipe({
       borderRadius: "full",
       overflow: "hidden",
       boxShadow: "inset 0 0 0 token(spacing.xxs) token(colors.border.imageOutline)",
-      backgroundColor: "bg.surfaceRaised",
+      backgroundColor: "bg.shell.default",
       // The initial, shown while there is no picture.
       textStyle: "bodySmall",
-      color: "text.body/50",
+      color: "ink.paragraph/50",
       textTransform: "uppercase",
       "& img": {
         width: "token(spacing.full)",
@@ -105,13 +106,13 @@ export const testimonialCard = defineSlotRecipe({
     },
     name: {
       textStyle: "bodySmall",
-      color: "text.default",
+      color: "ink.body",
       margin: "none",
       wordBreak: "break-word",
     },
     tagline: {
       textStyle: "fineprint",
-      color: "text.body/50",
+      color: "ink.paragraph/50",
       margin: "none",
       minWidth: 0,
       wordBreak: "break-word",
@@ -163,8 +164,8 @@ export const testimonialCard = defineSlotRecipe({
     selected: {
       true: {
         root: {
-          borderColor: "border.focusRing",
-          backgroundColor: "bg.itemHover",
+          borderColor: "outline.focus",
+          backgroundColor: "bg.field.hover",
         },
       },
     },
@@ -187,7 +188,7 @@ export const testimonialCard = defineSlotRecipe({
           overflow: "hidden",
           clipPath: "inset(0 round token(radii.xxl))",
           // Undoes the base hover wash, which means "about to be edited".
-          _hover: { backgroundColor: "bg.surface" },
+          _hover: { backgroundColor: "bg.sheet" },
         },
         quote: { textStyle: "bodyLarge" },
         byline: {

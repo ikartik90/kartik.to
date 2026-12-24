@@ -17,7 +17,7 @@ const labelEditStyle = css({
   outline: "none",
   "&[data-empty]::before": {
     content: "attr(data-placeholder)",
-    color: "text.body/40",
+    color: "ink.paragraph/40",
     pointerEvents: "none",
   },
 });

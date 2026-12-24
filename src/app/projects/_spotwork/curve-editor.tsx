@@ -13,10 +13,10 @@ const boxStyle = css({
   position: "relative",
   aspectRatio: "2",
   borderRadius: "sm",
-  borderWidth: "token(spacing.3xs)",
+  borderWidth: "token(borderWidths.divider)",
   borderStyle: "solid",
-  borderColor: "field.border.default",
-  backgroundColor: "field.bg.default",
+  borderColor: "border.field.default",
+  backgroundColor: "bg.field.default",
 });
 
 // Inset, so a handle at an end of the curve isn't clipped.
@@ -32,12 +32,12 @@ const svgStyle = css({
   "& path": { vectorEffect: "non-scaling-stroke" },
 });
 const linearStroke = css({
-  stroke: "field.border.default",
+  stroke: "border.field.default",
   strokeWidth: "token(spacing.xxs)",
   strokeDasharray: "token(spacing.xs) token(spacing.xs)",
 });
-const tangentStroke = css({ stroke: "text.body", strokeWidth: "token(spacing.xxs)", opacity: 0.5 });
-const curveStroke = css({ stroke: "text.default", strokeWidth: "token(spacing.xs)", strokeLinecap: "round" });
+const tangentStroke = css({ stroke: "ink.paragraph", strokeWidth: "token(spacing.xxs)", opacity: 0.5 });
+const curveStroke = css({ stroke: "ink.body", strokeWidth: "token(spacing.xs)", strokeLinecap: "round" });
 
 const handleStyle = css({
   position: "absolute",
@@ -48,17 +48,17 @@ const handleStyle = css({
   borderRadius: "full",
   borderWidth: "token(spacing.xs)",
   borderStyle: "solid",
-  borderColor: "text.default",
+  borderColor: "ink.body",
   backgroundColor: "bg.canvas",
   cursor: "grab",
   touchAction: "none",
   transition: "border-color 150ms ease",
-  _hover: { borderColor: "text.highlight" },
-  _active: { cursor: "grabbing", borderColor: "text.highlight" },
-  _focusVisible: { outline: "none", borderColor: "text.highlight" },
+  _hover: { borderColor: "ink.accent.default" },
+  _active: { cursor: "grabbing", borderColor: "ink.accent.default" },
+  _focusVisible: { outline: "none", borderColor: "ink.accent.default" },
 });
 
-const readoutStyle = css({ textStyle: "code", color: "text.body" });
+const readoutStyle = css({ textStyle: "code", color: "ink.paragraph" });
 
 const W = 100;
 const H = 100;

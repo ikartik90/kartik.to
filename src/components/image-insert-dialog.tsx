@@ -63,7 +63,7 @@ const illustrationForLightUiStyle = css({
 
 const hintStyle = css({
   textStyle: "bodySmall",
-  color: "text.body",
+  color: "ink.paragraph",
   textWrap: "pretty",
   lineHeight: "1.5rem",
   margin: "none",
@@ -71,7 +71,7 @@ const hintStyle = css({
 
 const formatsStyle = css({
   textStyle: "caption",
-  color: "text.body/50",
+  color: "ink.paragraph/50",
   lineHeight: "1.25rem",
   margin: "none",
 });
@@ -84,17 +84,17 @@ const filenameFieldStyle = css({
   border: "none",
   padding: "none",
   font: "inherit",
-  color: "text.body",
+  color: "ink.paragraph",
   textOverflow: "ellipsis",
   whiteSpace: "nowrap",
-  _placeholder: { color: "text.body/50" },
+  _placeholder: { color: "ink.paragraph/50" },
 });
 
 const fileMetaStyle = css({
   flexShrink: 0,
   width: "120px",
   textAlign: "right",
-  color: "text.body/50",
+  color: "ink.paragraph/50",
   fontVariantNumeric: "tabular-nums",
   overflow: "hidden",
   textOverflow: "ellipsis",
@@ -108,14 +108,14 @@ const altFieldStyle = css({
   border: "none",
   padding: "none",
   textStyle: "caption",
-  color: "text.body",
+  color: "ink.paragraph",
   lineHeight: "1.25rem",
   resize: "none",
   overflow: "hidden",
   whiteSpace: "pre-wrap",
   overflowWrap: "break-word",
   _placeholder: {
-    color: "text.body/50",
+    color: "ink.paragraph/50",
   },
 });
 
@@ -136,14 +136,14 @@ const libraryListStyle = css({
 
 const selectionCountStyle = css({
   textStyle: "caption",
-  color: "text.body/50",
+  color: "ink.paragraph/50",
   margin: "none",
   fontVariantNumeric: "tabular-nums",
 });
 
 const errorStyle = css({
   textStyle: "caption",
-  color: "brand.pink",
+  color: "ink.error",
   textAlign: "center",
 });
 
@@ -163,7 +163,7 @@ const FORMAT_NAMES = {
 const documentGlyphStyle = css({
   width: "40px",
   height: "40px",
-  color: "text.body/50",
+  color: "ink.paragraph/50",
 });
 
 export type ImageDialogMode = "insert" | "change";
@@ -258,7 +258,7 @@ const mediaThumbnailStyle = css({
   width: "token(spacing.xxl)",
   height: "token(spacing.xxl)",
   borderRadius: "xs",
-  borderWidth: "token(spacing.3xs)",
+  borderWidth: "token(borderWidths.divider)",
   borderStyle: "solid",
   borderColor: "border.divider",
   overflow: "hidden",

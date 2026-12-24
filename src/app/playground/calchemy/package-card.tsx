@@ -21,7 +21,7 @@ const cardStyle = css({
   padding: "md",
   borderRadius: "md",
   backgroundColor: "bg.button.secondary.default",
-  color: "text.body",
+  color: "ink.paragraph",
 });
 
 const rowStyle = css({
@@ -44,7 +44,7 @@ const docsLabelStyle = css({
 
 const installStyle = css({
   backgroundColor:
-    "color-mix(in srgb, token(colors.text.body) 5%, transparent)",
+    "color-mix(in srgb, token(colors.ink.paragraph) 5%, transparent)",
 });
 
 const commandStyle = css({
@@ -60,7 +60,7 @@ const dividerStyle = css({
   flexShrink: 0,
   width: 0,
   marginBlock: "calc(-1 * token(spacing.xs))",
-  borderLeftWidth: "token(spacing.3xs)",
+  borderLeftWidth: "token(borderWidths.divider)",
   borderLeftStyle: "solid",
   borderLeftColor: "border.divider",
 });

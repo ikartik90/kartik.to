@@ -115,10 +115,10 @@ export function WeatherGraphic({
         <defs>
           {/* Inline styles, not attributes, so the stops can read tokens and transition. */}
           <linearGradient id={id("sun")} x1="0" y1="0" x2="0.5" y2="1">
-            <stop style={{ stopColor: "var(--colors-brand-pink)" }} />
+            <stop style={{ stopColor: "var(--colors-weather-sun-pink)" }} />
             <stop
               offset="1"
-              style={{ stopColor: "var(--colors-brand-orange)" }}
+              style={{ stopColor: "var(--colors-weather-sun-orange)" }}
             />
           </linearGradient>
           <radialGradient
@@ -130,47 +130,47 @@ export function WeatherGraphic({
           >
             <stop
               offset="0.6"
-              style={{ stopColor: "var(--colors-sky-moon-core)" }}
+              style={{ stopColor: "var(--colors-weather-moon-core)" }}
             />
             <stop
               offset="1"
-              style={{ stopColor: "var(--colors-sky-moon-rim)" }}
+              style={{ stopColor: "var(--colors-weather-moon-rim)" }}
             />
           </radialGradient>
           {/* Across the whole frame: it paints a full-frame rect the star is masked out of. */}
           <linearGradient id={id("plasma")} x1="0.2" y1="0.2" x2="0.5" y2="0.8">
-            <stop style={{ stopColor: "var(--colors-brand-pink)" }} />
+            <stop style={{ stopColor: "var(--colors-weather-sun-pink)" }} />
             <stop
               offset="1"
-              style={{ stopColor: "var(--colors-brand-orange)" }}
+              style={{ stopColor: "var(--colors-weather-sun-orange)" }}
             />
           </linearGradient>
           <linearGradient id={id("cloud-big")} x1="0" y1="0" x2="0.5" y2="1">
             <stop style={{ stopColor: "var(--wx-cloud-top)" }} />
             <stop
               offset="1"
-              style={{ stopColor: "var(--colors-sky-cloud-deep)" }}
+              style={{ stopColor: "var(--colors-weather-cloud-deep)" }}
             />
           </linearGradient>
           <linearGradient id={id("cloud-small")} x1="1" y1="0" x2="0.5" y2="1">
-            <stop style={{ stopColor: "var(--colors-sky-cloud-light)" }} />
+            <stop style={{ stopColor: "var(--colors-weather-cloud-light)" }} />
             <stop
               offset="1"
-              style={{ stopColor: "var(--colors-sky-cloud-deep)" }}
+              style={{ stopColor: "var(--colors-weather-cloud-deep)" }}
             />
           </linearGradient>
           <linearGradient id={id("drop")} x1="0.69" y1="0" x2="0.37" y2="0.94">
-            <stop style={{ stopColor: "var(--colors-sky-drop-light)" }} />
+            <stop style={{ stopColor: "var(--colors-weather-drop-light)" }} />
             <stop
               offset="1"
-              style={{ stopColor: "var(--colors-sky-drop-deep)" }}
+              style={{ stopColor: "var(--colors-weather-drop-deep)" }}
             />
           </linearGradient>
           <linearGradient id={id("flake")} x1="0.5" y1="0" x2="0.5" y2="1">
-            <stop style={{ stopColor: "var(--colors-sky-drop-light)" }} />
+            <stop style={{ stopColor: "var(--colors-weather-drop-light)" }} />
             <stop
               offset="1"
-              style={{ stopColor: "var(--colors-sky-flake-deep)" }}
+              style={{ stopColor: "var(--colors-weather-flake-deep)" }}
             />
           </linearGradient>
           <linearGradient
@@ -182,11 +182,11 @@ export function WeatherGraphic({
           >
             <stop
               offset="0.245"
-              style={{ stopColor: "var(--colors-sky-bolt-core)" }}
+              style={{ stopColor: "var(--colors-weather-bolt-core)" }}
             />
             <stop
               offset="1"
-              style={{ stopColor: "var(--colors-sky-bolt-edge)" }}
+              style={{ stopColor: "var(--colors-weather-bolt-edge)" }}
             />
           </linearGradient>
         </defs>
@@ -320,7 +320,7 @@ export function WeatherGraphic({
       <div className={slot.drift} data-wx-ambient="">
         <div className={slot.cloudBig} data-layer="cloud-big">
           <Layer base={slot.layer} className={slot.cloudShadow}>
-            <path d={CLOUD_BIG_PATH} fill="var(--colors-sky-cloud-shade)" />
+            <path d={CLOUD_BIG_PATH} fill="var(--colors-weather-cloud-shade)" />
           </Layer>
           <div className={slot.cloudBigStack}>
             {/* Four blur depths masked into bands that add up to one continuous ramp. */}

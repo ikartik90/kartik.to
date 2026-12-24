@@ -19,7 +19,7 @@ export const mediaLibrarySidebar = defineRecipe({
     width: "token(sizes.librarySidebar)",
     flexShrink: 0,
     alignSelf: "stretch",
-    borderRightWidth: "token(spacing.3xs)",
+    borderRightWidth: "token(borderWidths.divider)",
     borderRightStyle: "solid",
     borderColor: "border.divider",
     paddingBlock: "md",

@@ -4523,7 +4523,7 @@ describe("ArticleEditor carousel toolbar", () => {
       "[data-carousel-slide] > figcaption",
     )!;
     expect(caption.textContent).toBe("A note");
-    expect(caption.classList.contains("textStyle_bodyLarge")).toBe(true);
+    expect(caption.classList.contains("textStyle_paragraph")).toBe(true);
   });
 });
 

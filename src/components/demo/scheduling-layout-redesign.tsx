@@ -73,7 +73,7 @@ const monthNavStyle = css({
   alignItems: "center",
   gap: "sm",
   marginInlineStart: "auto",
-  color: "field.text.default",
+  color: "ink.field.default",
   "& svg": {
     display: "block",
     width: "token(spacing.xxl)",
@@ -109,9 +109,9 @@ const stepStyle = css({
   transitionDuration: "260ms",
   transitionTimingFunction: "ease-out",
   "&[data-state=done], &[data-state=current]": {
-    borderBottomColor: "field.text.active",
+    borderBottomColor: "ink.accent.default",
   },
-  "&[data-state=pending]": { borderBottomColor: "field.text.muted" },
+  "&[data-state=pending]": { borderBottomColor: "ink.field.muted" },
   "[data-presented=false] &": { opacity: 0, transform: "translateY(-12px)" },
   "&:nth-child(2)": { transitionDelay: "60ms" },
   "&:nth-child(3)": { transitionDelay: "120ms" },
@@ -119,17 +119,17 @@ const stepStyle = css({
 
 const stepEyebrowStyle = css({
   textStyle: "sidenote",
-  color: "text.body",
+  color: "ink.paragraph",
   whiteSpace: "nowrap",
-  "[data-state=current] &": { color: "field.text.active" },
-  "[data-state=pending] &": { color: "field.text.muted" },
+  "[data-state=current] &": { color: "ink.accent.default" },
+  "[data-state=pending] &": { color: "ink.field.muted" },
 });
 
 const stepNameStyle = css({
   textStyle: "bodySmall",
-  color: "field.text.default",
-  "[data-state=current] &": { color: "field.text.active" },
-  "[data-state=pending] &": { color: "field.text.muted" },
+  color: "ink.field.default",
+  "[data-state=current] &": { color: "ink.accent.default" },
+  "[data-state=pending] &": { color: "ink.field.muted" },
 });
 
 const monthStripStyle = css({
@@ -161,7 +161,7 @@ const monthStyle = css({
 const stripNavStyle = css({
   position: "absolute",
   top: "58px",
-  color: "field.text.default",
+  color: "ink.field.default",
   "&[data-side=start]": { insetInlineStart: "xl" },
   "&[data-side=end]": { insetInlineEnd: "xl" },
   "& svg": {

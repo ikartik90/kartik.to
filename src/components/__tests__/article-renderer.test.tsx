@@ -542,7 +542,7 @@ describe("ArticleRenderer", () => {
 
     it.each([
       [undefined, "textStyle_caption"],
-      ["paragraph", "textStyle_bodyLarge"],
+      ["paragraph", "textStyle_paragraph"],
       ["subheading", "textStyle_subheading"],
     ] as const)(
       "draws a %s caption in the type it names",

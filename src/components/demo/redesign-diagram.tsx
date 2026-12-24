@@ -162,7 +162,7 @@ const cardStyle = css({
 
 const redlinesStyle = css({
   pointerEvents: "none",
-  color: "field.text.active",
+  color: "ink.accent.default",
   transitionProperty: "opacity",
   transitionDuration: "200ms",
   transitionTimingFunction: "ease-out",
@@ -195,7 +195,7 @@ const redlineLabelStyle = css({
   transform: "translateY(-50%)",
   width: `${LABEL_WIDTH}px`,
   textStyle: "bodySmall",
-  color: "field.text.active",
+  color: "ink.accent.default",
   "[data-side=start] &": {
     insetInlineEnd: "calc(100% + token(spacing.sm))",
     textAlign: "end",
@@ -216,12 +216,12 @@ const badgeStyle = css({
   borderRadius: "token(radii.full)",
   borderWidth: "token(spacing.xxs)",
   borderStyle: "solid",
-  borderColor: "field.text.active",
+  borderColor: "ink.accent.default",
   textStyle: "bodySmall",
   lineHeight: "1",
   // Lifts the digit to optical centre; `text-box: trim-both` is not cross-browser yet.
   paddingBlockEnd: "token(spacing.xxs)",
-  color: "field.text.active",
+  color: "ink.accent.default",
 });
 
 const redlineBadgeStyle = css({
@@ -253,7 +253,7 @@ const legendEntryStyle = css({
   alignItems: "center",
   gap: "md",
   textStyle: "bodySmall",
-  color: "field.text.active",
+  color: "ink.accent.default",
   whiteSpace: "nowrap",
 });
 
@@ -331,12 +331,12 @@ const cropFadeStyle = css({
   },
   backgroundImage: [
     "linear-gradient(to top",
-    "var(--colors-bg-surface) 0%",
-    "color-mix(in srgb, var(--colors-bg-surface) 88%, transparent) 20%",
-    "color-mix(in srgb, var(--colors-bg-surface) 66%, transparent) 40%",
-    "color-mix(in srgb, var(--colors-bg-surface) 40%, transparent) 60%",
-    "color-mix(in srgb, var(--colors-bg-surface) 17%, transparent) 80%",
-    "color-mix(in srgb, var(--colors-bg-surface) 0%, transparent) 100%)",
+    "var(--colors-bg-sheet) 0%",
+    "color-mix(in srgb, var(--colors-bg-sheet) 88%, transparent) 20%",
+    "color-mix(in srgb, var(--colors-bg-sheet) 66%, transparent) 40%",
+    "color-mix(in srgb, var(--colors-bg-sheet) 40%, transparent) 60%",
+    "color-mix(in srgb, var(--colors-bg-sheet) 17%, transparent) 80%",
+    "color-mix(in srgb, var(--colors-bg-sheet) 0%, transparent) 100%)",
   ].join(", "),
 });
 

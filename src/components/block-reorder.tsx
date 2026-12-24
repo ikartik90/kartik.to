@@ -59,7 +59,7 @@ const handleStyle = css({
     "calc(-1 * (token(sizes.toolbarButton) + token(spacing.lg)))",
   pointerEvents: "auto",
   touchAction: "none",
-  color: "text.body",
+  color: "ink.paragraph",
   cursor: "grab",
   opacity: 0.5,
   transition: "opacity 150ms ease",
@@ -73,7 +73,7 @@ const lineStyle = css({
   height: "token(spacing.xs)",
   marginBlockStart: "calc(-1 * token(spacing.xxs))",
   borderRadius: "full",
-  backgroundColor: "border.focusRing",
+  backgroundColor: "outline.focus",
 });
 
 const iconStyle = menuIcon();

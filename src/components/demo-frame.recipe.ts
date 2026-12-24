@@ -33,7 +33,7 @@ export const demoFrame = defineRecipe({
     position: "relative",
     borderRadius: "xl",
     backgroundColor: "bg.canvas",
-    borderWidth: "token(spacing.3xs)",
+    borderWidth: "token(borderWidths.divider)",
     borderStyle: "solid",
     borderColor: "border.divider",
     containerType: "inline-size",

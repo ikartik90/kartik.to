@@ -5,7 +5,7 @@ import type { MediaCaptionStyle, MediaNode } from "@/domain/nodes";
 /** The type a picture's caption is drawn in, on the page and in the editor. */
 export const CAPTION_TYPE: Record<MediaCaptionStyle, TypographyType> = {
   caption: "caption",
-  paragraph: "bodyLarge",
+  paragraph: "paragraph",
   subheading: "subheading",
 };
 

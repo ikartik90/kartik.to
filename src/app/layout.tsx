@@ -29,6 +29,33 @@ const jetbrainsMono = localFont({
   display: "swap",
 });
 
+// Newline's typefaces, not preloaded: only its look asks for them.
+const overusedGrotesk = localFont({
+  src: "../../public/fonts/OverusedGrotesk-Variable.woff2",
+  variable: "--font-overused-grotesk",
+  weight: "200 900",
+  display: "swap",
+  preload: false,
+});
+
+const ebGaramond = localFont({
+  src: [
+    {
+      path: "../../public/fonts/EBGaramond-Variable.woff2",
+      weight: "400 800",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/EBGaramond-Italic-Variable.woff2",
+      weight: "400 800",
+      style: "italic",
+    },
+  ],
+  variable: "--font-eb-garamond",
+  display: "swap",
+  preload: false,
+});
+
 export const metadata: Metadata = {
   // Without a base, Next drops relative og:image / og:url entirely.
   metadataBase: new URL(SITE_URL),
@@ -47,6 +74,9 @@ export const metadata: Metadata = {
 // Sets data-theme from the persisted mode before first paint.
 const themeScript = `(function(){try{var s=localStorage.getItem('theme');var m=s?JSON.parse(s).state?.mode:'system';var t=m==='dark'?'dark':m==='light'?'light':window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}})()`;
 
+// Puts Newline's look on from `?look=newline` before first paint, kept for the tab until `?look=current`.
+const lookScript = `(function(){try{var l=new URLSearchParams(location.search).get('look');if(l)sessionStorage.setItem('look',l);if((l||sessionStorage.getItem('look'))==='newline')document.documentElement.setAttribute('data-look','newline')}catch(e){}})()`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -55,7 +85,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${switzer.variable} ${jetbrainsMono.variable}`}
+      className={`${switzer.variable} ${jetbrainsMono.variable} ${overusedGrotesk.variable} ${ebGaramond.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -63,6 +93,10 @@ export default function RootLayout({
         <script
           suppressHydrationWarning
           dangerouslySetInnerHTML={{ __html: themeScript }}
+        />
+        <script
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: lookScript }}
         />
         {/* Records a ⌘K pressed before hydration; the palette collects it on mount. */}
         <script

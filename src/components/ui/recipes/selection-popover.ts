@@ -12,12 +12,11 @@ export const selectionPopover = defineRecipe({
     marginBottom: "sm",
     positionTryFallbacks: "flip-block",
     maxWidth: "min(100vw, token(sizes.articleContent))",
-    borderWidth: "token(spacing.3xs)",
+    borderWidth: "token(borderWidths.divider)",
     borderStyle: "solid",
     borderColor: "border.divider",
     overflow: "hidden",
-    boxShadow:
-      "0 4px 16px color-mix(in srgb, var(--colors-neutral-900) 12%, transparent)",
+    boxShadow: "0 4px 16px var(--colors-shadow-sheet)",
   },
   variants: {
     align: {

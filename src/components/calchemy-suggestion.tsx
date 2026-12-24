@@ -12,9 +12,9 @@ const suggestionStyle = css({
   paddingBlock: "md",
   paddingInline: "sm",
   "&:not(:first-child)": {
-    borderTopWidth: "token(spacing.3xs)",
+    borderTopWidth: "token(borderWidths.divider)",
     borderTopStyle: "solid",
-    borderTopColor: "field.border.default",
+    borderTopColor: "border.field.default",
   },
 });
 
@@ -22,10 +22,10 @@ const offerStyle = css({
   cursor: "pointer",
   border: "none",
   textAlign: "left",
-  _hover: { backgroundColor: "field.bg.hover" },
+  _hover: { backgroundColor: "bg.field.hover" },
 });
 
-const leadStyle = css({ color: "field.text.placeholder" });
+const leadStyle = css({ color: "ink.field.placeholder" });
 
 const iconStyle = menuIcon();
 const offerItemStyle = menuItem();

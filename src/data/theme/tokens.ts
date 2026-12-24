@@ -75,33 +75,78 @@ export const tokens = defineTokens({
   },
 
   colors: {
-    neutral: {
-      100: { value: "#EEF2F6" },
-      200: { value: "#D8DDE3" },
-      300: { value: "#C3CDD7" },
+    // Palettes: ten shades a hue, 50 lightest to 900 darkest. Components never use one; `semantic-tokens.ts` builds the
+    // primitives on them.
+    // Newline's grey, hue 0.
+    base: {
+      50: { value: "oklch(95% 0.001 0)" },
+      100: { value: "oklch(90.59% 0.001 0)" },
+      200: { value: "oklch(81.76% 0.001 0)" },
+      300: { value: "oklch(72.94% 0.001 0)" },
+      400: { value: "oklch(64.12% 0.001 0)" },
+      500: { value: "oklch(55.29% 0.001 0)" },
+      600: { value: "oklch(46.47% 0.001 0)" },
+      700: { value: "oklch(37.65% 0.001 0)" },
+      800: { value: "oklch(28.82% 0.001 0)" },
+      900: { value: "oklch(20% 0.001 0)" },
+    },
+    // Newline's highlight, hue 264, chroma peaking at 400.
+    sky: {
+      50: { value: "oklch(95% 0.04 264)" },
+      100: { value: "oklch(90.59% 0.07 264)" },
+      200: { value: "oklch(81.76% 0.13 264)" },
+      300: { value: "oklch(72.94% 0.19 264)" },
+      400: { value: "oklch(64.12% 0.25 264)" },
+      500: { value: "oklch(55.29% 0.208 264)" },
+      600: { value: "oklch(46.47% 0.166 264)" },
+      700: { value: "oklch(37.65% 0.124 264)" },
+      800: { value: "oklch(28.82% 0.082 264)" },
+      900: { value: "oklch(20% 0.04 264)" },
+    },
+    // This site's blue-grey.
+    slate: {
+      50: { value: "#EEF2F6" },
+      100: { value: "#D8DDE3" },
+      200: { value: "#C8CFD6" },
+      300: { value: "#B8BFC8" },
       400: { value: "#A9BFD6" },
       500: { value: "#576675" },
-      600: { value: "#414244" },
-      700: { value: "#384047" },
+      600: { value: "#434D57" },
+      700: { value: "#3B444C" },
       800: { value: "#2E3338" },
       900: { value: "#1F2123" },
     },
-    // `rust` and `rosemilk` are each theme's bright hue at 15% over its canvas neutral.
-    brand: {
-      rust: {
-        value:
-          "color-mix(in srgb, var(--colors-brand-orange) 15%, var(--colors-neutral-900))",
-      },
-      orange: { value: "#FFAB6F" },
-      rosemilk: {
-        value:
-          "color-mix(in srgb, var(--colors-brand-pink) 15%, var(--colors-neutral-100))",
-      },
-      pink: { value: "#FF4D97" },
+    // 400 is the brand pink; 100 is it at 15% over slate 50.
+    pink: {
+      50: { value: "oklch(95% 0.02 359.4)" },
+      100: { value: "#F1D9E8" },
+      200: { value: "oklch(81.76% 0.1204 359.4)" },
+      300: { value: "oklch(72.94% 0.1706 359.4)" },
+      400: { value: "#FF4D97" },
+      500: { value: "oklch(55.29% 0.1806 359.4)" },
+      600: { value: "oklch(46.47% 0.1405 359.4)" },
+      700: { value: "oklch(37.65% 0.1003 359.4)" },
+      800: { value: "oklch(28.82% 0.0602 359.4)" },
+      900: { value: "oklch(20% 0.02 359.4)" },
+    },
+    // 200 is the brand orange; 800 is it at 15% over slate 900.
+    orange: {
+      50: { value: "oklch(95% 0.02 55.5)" },
+      100: { value: "oklch(90.59% 0.0725 55.5)" },
+      200: { value: "#FFAB6F" },
+      300: { value: "oklch(72.94% 0.1099 55.5)" },
+      400: { value: "oklch(64.12% 0.0949 55.5)" },
+      500: { value: "oklch(55.29% 0.0799 55.5)" },
+      600: { value: "oklch(46.47% 0.065 55.5)" },
+      700: { value: "oklch(37.65% 0.05 55.5)" },
+      800: { value: "#41362E" },
+      900: { value: "oklch(20% 0.02 55.5)" },
     },
 
     // Illustration colours for `weatherGraphic` only, kept apart so retuning interface tokens never shifts them.
-    sky: {
+    weather: {
+      sunPink: { value: "#FF4D97" },
+      sunOrange: { value: "#FFAB6F" },
       moonCore: { value: "#F5E7A3" },
       moonRim: { value: "#A7A6F2" },
       moonGlow: { value: "#F4E59A" },
@@ -117,7 +162,7 @@ export const tokens = defineTokens({
       boltGlow: { value: "#FAEB9E" },
     },
 
-    // Illustration colours: the published Cosmic Track preset's palette, beside `brand.pink` and `brand.orange`.
+    // Illustration colours: the published Cosmic Track preset's palette, beside `pink.400` and `orange.200`.
     cosmic: {
       cyan: { value: "#4DE1FF" },
       yellow: { value: "#FFEE4D" },
@@ -130,7 +175,13 @@ export const tokens = defineTokens({
     switzer: {
       value: "var(--font-switzer), Helvetica, sans-serif",
     },
-    jetbrainsMono: {
+    overusedGrotesk: {
+      value: "var(--font-overused-grotesk), Helvetica, sans-serif",
+    },
+    ebGaramond: {
+      value: "var(--font-eb-garamond), Georgia, serif",
+    },
+    mono: {
       value: "var(--font-jetbrains-mono), ui-monospace, monospace",
     },
   },
