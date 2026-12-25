@@ -284,7 +284,7 @@ const barStyle = css({
   display: "flex",
   flexDirection: "column",
   width: BAR_WIDTH,
-  borderRadius: "md",
+  borderRadius: "popover",
   borderWidth: "token(borderWidths.divider)",
   borderStyle: "solid",
   borderColor: "border.field.default",

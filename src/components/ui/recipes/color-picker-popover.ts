@@ -18,7 +18,7 @@ export const colorPickerPopover = defineRecipe({
     backgroundColor: "bg.sheet",
     level: "1",
     color: "ink.paragraph",
-    borderRadius: "md",
+    borderRadius: "popover",
     borderWidth: "token(borderWidths.divider)",
     borderStyle: "solid",
     borderColor: "border.divider",

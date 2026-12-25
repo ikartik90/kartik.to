@@ -14,7 +14,7 @@ export const comboboxPopover = defineRecipe({
     width: "token(sizes.optionListWidth)",
     minWidth: "anchor-size(width)",
     backgroundColor: "bg.field.focus",
-    borderRadius: "sm",
+    borderRadius: "field",
     overflow: "hidden",
     display: "flex",
     flexDirection: "column",

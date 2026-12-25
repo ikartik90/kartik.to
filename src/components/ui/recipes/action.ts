@@ -12,7 +12,7 @@ const circle = {
   width: "token(spacing.4xl)",
   height: "token(spacing.4xl)",
   padding: "none",
-  borderRadius: "full",
+  borderRadius: "roundButton",
 };
 
 export const action = defineRecipe({
@@ -58,7 +58,7 @@ export const action = defineRecipe({
         height: "token(spacing.4xl)",
         minWidth: "token(spacing.5xl)",
         paddingInline: "lg",
-        borderRadius: "md",
+        borderRadius: "button",
         backgroundColor: "bg.button.secondary.default",
         color: "ink.button.secondary.default",
         textStyle: "bodyLarge",
@@ -71,7 +71,7 @@ export const action = defineRecipe({
         justifyContent: "center",
         gap: "sm",
         padding: "sm",
-        borderRadius: "sm",
+        borderRadius: "iconButton",
         color: "inherit",
         textStyle: "bodySmall",
         backgroundColor: "transparent",

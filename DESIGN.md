@@ -38,6 +38,6 @@ The canvas is `bg.0` and a sheet (dialog, popover, toolbar, panel) is `bg.1`. Wh
 
 ## Spacing, borders and layout
 
-- Padding, margin and gap take `spacing` tokens; corners take `radii`, which mirror them.
+- Padding, margin and gap take `spacing` tokens; corners take `radii`. A part with a corner of its own in each look has a token named for it (`button`, `field`, `popover`, `dialog`); anything else takes a step.
 - A divider is `token(borderWidths.divider)` wide.
 - An article is `sizes.articleShowcase` wide and its text `sizes.articleContent`.

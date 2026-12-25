@@ -1,6 +1,6 @@
-const STEP = /^var\(--radii-(?:xs|sm|md|lg|xl|xxl)\)$/;
+const STEP = /^var\(--radii-(?!full\))[\w-]+\)$/;
 
-/** Every radius step takes the look's corner (`--corner-shape`); a pill stays round, a value written by hand as written. */
+/** Every radius token takes the look's corner (`--corner-shape`); a pill stays round, a value written by hand as written. */
 export function roundedCorner(value: string) {
   if (STEP.test(value))
     return { borderRadius: value, cornerShape: "var(--corner-shape)" };

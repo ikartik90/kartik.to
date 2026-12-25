@@ -218,9 +218,18 @@ export const semanticTokens = defineSemanticTokens({
 
     // Cosmic Track's three colours in its order, each theme's own, as the published preset pairs them.
     cosmic: {
-      1: { value: { base: "{colors.pink.400}", _dark: "{colors.cosmic.green}" } },
-      2: { value: { base: "{colors.cosmic.cyan}", _dark: "{colors.cosmic.violet}" } },
-      3: { value: { base: "{colors.cosmic.yellow}", _dark: "{colors.orange.200}" } },
+      1: {
+        value: { base: "{colors.pink.400}", _dark: "{colors.cosmic.green}" },
+      },
+      2: {
+        value: {
+          base: "{colors.cosmic.cyan}",
+          _dark: "{colors.cosmic.violet}",
+        },
+      },
+      3: {
+        value: { base: "{colors.cosmic.yellow}", _dark: "{colors.orange.200}" },
+      },
     },
   },
 
@@ -228,6 +237,20 @@ export const semanticTokens = defineSemanticTokens({
     sans: byLookOnly("{fonts.switzer}", "{fonts.overusedGrotesk}"),
     // An article's prose.
     serif: byLookOnly("{fonts.switzer}", "{fonts.ebGaramond}"),
+  },
+
+  // Each part's corner. A part named here takes its own, and anything else a step.
+  radii: {
+    button: byLookOnly("{radii.md}", "{radii.lg}"),
+    iconButton: byLookOnly("{radii.sm}", "{radii.xl}"),
+    // Half the 40px button: a circle, or a squircle as round.
+    roundButton: byLookOnly("{radii.full}", "{radii.xxl}"),
+    field: byLookOnly("{radii.sm}", "{radii.lg}"),
+    row: byLookOnly("{radii.sm}", "{radii.lg}"),
+    card: byLookOnly("{radii.md}", "{radii.lg}"),
+    toolbar: byLookOnly("{radii.md}", "{radii.lg}"),
+    popover: byLookOnly("{radii.md}", "{radii.xl}"),
+    dialog: byLookOnly("{radii.md}", "{radii.3xl}"),
   },
 
   borderWidths: {

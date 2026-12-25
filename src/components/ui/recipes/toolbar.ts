@@ -34,13 +34,13 @@ export const toolbar = defineRecipe({
         height: "token(spacing.4xl)",
         // 6px: the scale has no step between 4 and 8.
         paddingInline: "calc(token(spacing.sm) + token(spacing.xs))",
-        borderRadius: "md",
+        borderRadius: "toolbar",
       },
       sm: {
         gap: "none",
         height: "token(sizes.toolbarButton)",
         paddingInline: "none",
-        borderRadius: "sm",
+        borderRadius: "field",
         // Also zeroes the gap of a nested `OptionList` row. Not `:where()`, which would tie with
         // the option list's own rule.
         "& :is([role='toolbar'], [role='listbox'])": { gap: "none" },

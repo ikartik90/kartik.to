@@ -83,6 +83,7 @@ export default defineConfig({
         "--radii-lg": "7px",
         "--radii-xl": "10px",
         "--radii-xxl": "12px",
+        "--radii-3xl": "17px",
       },
     },
     // Stops iOS anchoring a text selection on a dragged sheet's header.

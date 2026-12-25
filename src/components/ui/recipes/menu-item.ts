@@ -10,7 +10,7 @@ export const menuItem = defineRecipe({
     gap: "md",
     height: "token(spacing.3xl)",
     paddingInline: "md",
-    borderRadius: "sm",
+    borderRadius: "row",
     cursor: "default",
     textStyle: "bodySmall",
     color: "ink.paragraph",

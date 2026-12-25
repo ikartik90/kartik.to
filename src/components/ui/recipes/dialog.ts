@@ -8,7 +8,7 @@ export const dialogPanel = defineRecipe({
     level: "1",
     // Owns the glyph hue: the dialog's icon buttons are `color: inherit`.
     color: "ink.paragraph",
-    borderRadius: "md",
+    borderRadius: "dialog",
     borderWidth: "token(borderWidths.divider)",
     borderStyle: "solid",
     borderColor: "border.divider",

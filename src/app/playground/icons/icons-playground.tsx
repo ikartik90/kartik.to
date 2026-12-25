@@ -115,7 +115,7 @@ const barStyle = css({
 const barFieldStyle = css({
   display: "flex",
   flexDirection: "column",
-  borderRadius: "md",
+  borderRadius: "popover",
   borderWidth: "token(borderWidths.divider)",
   borderStyle: "solid",
   borderColor: "border.field.default",
@@ -142,7 +142,7 @@ const barLedgeStyle = css({
   minWidth: 0,
   height: BAR_LEDGE,
   paddingInline: "md",
-  borderTopRadius: "sm",
+  borderTopRadius: "field",
   // Opaque: the ledge has no surface under it, and the grid would show through.
   backgroundColor: "bg.shell.default",
   // An inset ring, not a border, which would eat into the 28px.

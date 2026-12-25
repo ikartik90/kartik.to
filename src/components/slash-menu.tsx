@@ -102,7 +102,7 @@ const slashMenuPopoverStyle = css({
   positionTryFallbacks: "flip-block",
   backgroundColor: "bg.sheet",
   level: "1",
-  borderRadius: "md",
+  borderRadius: "popover",
   borderWidth: "token(borderWidths.divider)",
   borderStyle: "solid",
   borderColor: "border.divider",

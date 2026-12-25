@@ -50,7 +50,7 @@ const datePopoverStyle = css({
   left: "anchor(left)",
   minWidth: "anchor-size(width)",
   backgroundColor: "bg.field.focus",
-  borderRadius: "sm",
+  borderRadius: "field",
   overflow: "hidden",
   display: "flex",
   flexDirection: "column",

@@ -123,3 +123,33 @@ describe("roundedCorner", () => {
     expect(roundedCorner("8px")).toEqual({ borderRadius: "8px" });
   });
 });
+
+describe("the corners", () => {
+  // Newline's own, part for part (its `rounded-*` classes); the current look keeps the site's.
+  it.each([
+    ["button", "md", "lg"],
+    ["iconButton", "sm", "xl"],
+    ["roundButton", "full", "xxl"],
+    ["field", "sm", "lg"],
+    ["row", "sm", "lg"],
+    ["card", "md", "lg"],
+    ["toolbar", "md", "lg"],
+    ["popover", "md", "xl"],
+    ["dialog", "md", "3xl"],
+  ] as const)(
+    "cuts a %s at %s, and at %s in Newline's look",
+    (part, current, newline) => {
+      const { value } = semanticTokens.radii[part];
+      expect(value.base).toBe(`{radii.${current}}`);
+      expect(value._newline).toBe(`{radii.${newline}}`);
+      expect(roundedCorner(`var(--radii-${part})`)).toHaveProperty(
+        "cornerShape",
+        "var(--corner-shape)",
+      );
+    },
+  );
+
+  it("holds Newline's largest step", () => {
+    expect(tokens.radii["3xl"].value).toBe("28px");
+  });
+});

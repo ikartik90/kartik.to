@@ -202,7 +202,7 @@ export const optionList = defineSlotRecipe({
           width: "max-content",
           padding: "none",
         },
-        option: { width: "auto" },
+        option: { width: "auto", borderRadius: "iconButton" },
         divider: {
           width: "token(spacing.xxs)",
           height: "auto",

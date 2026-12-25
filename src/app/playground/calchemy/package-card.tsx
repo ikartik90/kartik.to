@@ -19,7 +19,7 @@ const cardStyle = css({
   alignItems: "flex-start",
   gap: "md",
   padding: "md",
-  borderRadius: "md",
+  borderRadius: "card",
   backgroundColor: "bg.button.secondary.default",
   color: "ink.paragraph",
 });

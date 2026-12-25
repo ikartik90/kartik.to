@@ -12,7 +12,9 @@ export const tokens = defineTokens({
     // The homepage's showcase and listings, wider than an article's.
     homeShowcase: { value: "1200px" },
     // The carousel's slide height: a 16:10 slide spans the text column; a phone keeps the next one in view.
-    carouselSlide: { value: "min(calc({sizes.articleContent} * 10 / 16), 50vw)" },
+    carouselSlide: {
+      value: "min(calc({sizes.articleContent} * 10 / 16), 50vw)",
+    },
     // The small and large carousels, at 0.7 and 1.4 of it, the phone cap scaled alike.
     carouselSlideSmall: {
       value: "min(calc({sizes.articleContent} * 7 / 16), 35vw)",
@@ -217,6 +219,7 @@ export const tokens = defineTokens({
     lg: { value: "{spacing.lg}" },
     xl: { value: "{spacing.xl}" },
     xxl: { value: "{spacing.xxl}" },
+    "3xl": { value: "28px" },
     // Pill: `spacing.half` (50%) draws an ellipse on an oblong box.
     full: { value: "9999px" },
   },

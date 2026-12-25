@@ -64,7 +64,7 @@ export const field = defineSlotRecipe({
       gap: "md",
       width: "token(spacing.full)",
       paddingInline: "md",
-      borderRadius: "sm",
+      borderRadius: "field",
       borderWidth: "token(borderWidths.divider)",
       borderStyle: "solid",
       overflow: "hidden",
