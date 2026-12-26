@@ -22,8 +22,12 @@ const wordsStyle = css({
   display: "flex",
   flexDirection: "column",
   alignItems: "flex-end",
-  textStyle: "sidenote",
 });
+
+// Both leadings are cut to the letters, so the two lines read as one reading.
+const placeStyle = css({ textStyle: "sidenote", lineHeight: "1.2" });
+// A playground card's heading (`LinkCard`).
+const temperatureStyle = css({ textStyle: "bodyLarge", lineHeight: "1.2" });
 
 // The page's own colour, feathered: what scrolls under a fixed bar would show through the words.
 const backedStyle = css({
@@ -56,8 +60,8 @@ interface WeatherBadgeProps {
 
 export function WeatherBadge({ className, backed = false }: WeatherBadgeProps) {
   const reading = useCurrentWeather();
-  const degrees = reading && `${formatDegrees(reading.temperatureC)}${DEGREE_RING}`;
-  const sky = reading && `${degrees}C, ${weatherLabel(reading.condition).toLowerCase()}`;
+  const degrees = reading && `${formatDegrees(reading.temperatureC)}${DEGREE_RING}C`;
+  const sky = reading && `${degrees}, ${weatherLabel(reading.condition).toLowerCase()}`;
   const { tooltipNode, show, hide } = useActionTooltip(
     reading && (
       <Tooltip>
@@ -78,8 +82,8 @@ export function WeatherBadge({ className, backed = false }: WeatherBadgeProps) {
         onPointerLeave={hide}
       >
         <span className={wordsStyle}>
-          <span>{reading.place}</span>
-          <span>{degrees}</span>
+          <span className={placeStyle}>{reading.place}</span>
+          <span className={temperatureStyle}>{degrees}</span>
         </span>
         <span className={drawingFrameStyle}>
           <span className={drawingStyle}>

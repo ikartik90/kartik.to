@@ -38,10 +38,10 @@ describe("WeatherBadge", () => {
   it("names the place, then its temperature, then draws its sky", async () => {
     const { container } = await mount();
     const badge = screen.getByRole("img", { name: "Weather in Toronto: 3°C, cloudy" });
-    expect(badge.textContent).toBe("Toronto3°");
+    expect(badge.textContent).toBe("Toronto3°C");
     const drawing = container.querySelector("[data-variant]")!;
     expect(
-      screen.getByText("3°").compareDocumentPosition(drawing) & Node.DOCUMENT_POSITION_FOLLOWING,
+      screen.getByText("3°C").compareDocumentPosition(drawing) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
     expect(drawing.getAttribute("data-variant")).toBe(
       "Weather=Cloudy, Time=Night",
