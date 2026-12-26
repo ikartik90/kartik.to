@@ -169,7 +169,7 @@ export function turnedMask({ width, fade, easing, curve }: Pick<LayerTuning, "wi
 const backdrop = ({ blur, saturation, brightness }: { blur: number; saturation: number; brightness: number }) =>
   `blur(${blur}px) saturate(${saturation}%) brightness(${brightness}%)`;
 
-const shade = (percent: number) => `color-mix(in srgb, var(--colors-shadow-ink) ${percent}%, transparent)`;
+const shade = (percent: number) => `color-mix(in var(--mix-space), var(--colors-shadow-ink) ${percent}%, transparent)`;
 
 /** The cards' CSS variables, which `cardGroundStyle`, `FROSTED` and the About sheet's cards read. */
 export const cardVars = (cards: SheetTuning["cards"]): Record<`--${string}`, string> => ({
@@ -185,7 +185,7 @@ export const cardVars = (cards: SheetTuning["cards"]): Record<`--${string}`, str
 export const cardGroundStyle = css({
   borderRadius: "calc(var(--sheet-card-radius) * var(--corner-grow))",
   cornerShape: "var(--corner-shape)",
-  backgroundColor: "color-mix(in srgb, token(colors.bg.canvas) var(--sheet-card-opacity), transparent)",
+  backgroundColor: "color-mix(in var(--mix-space), token(colors.bg.canvas) var(--sheet-card-opacity), transparent)",
   boxShadow: "var(--sheet-card-shadow)",
 });
 

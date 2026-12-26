@@ -332,11 +332,11 @@ const cropFadeStyle = css({
   backgroundImage: [
     "linear-gradient(to top",
     "var(--colors-bg-sheet) 0%",
-    "color-mix(in srgb, var(--colors-bg-sheet) 88%, transparent) 20%",
-    "color-mix(in srgb, var(--colors-bg-sheet) 66%, transparent) 40%",
-    "color-mix(in srgb, var(--colors-bg-sheet) 40%, transparent) 60%",
-    "color-mix(in srgb, var(--colors-bg-sheet) 17%, transparent) 80%",
-    "color-mix(in srgb, var(--colors-bg-sheet) 0%, transparent) 100%)",
+    "color-mix(in var(--mix-space), var(--colors-bg-sheet) 88%, transparent) 20%",
+    "color-mix(in var(--mix-space), var(--colors-bg-sheet) 66%, transparent) 40%",
+    "color-mix(in var(--mix-space), var(--colors-bg-sheet) 40%, transparent) 60%",
+    "color-mix(in var(--mix-space), var(--colors-bg-sheet) 17%, transparent) 80%",
+    "color-mix(in var(--mix-space), var(--colors-bg-sheet) 0%, transparent) 100%)",
   ].join(", "),
 });
 

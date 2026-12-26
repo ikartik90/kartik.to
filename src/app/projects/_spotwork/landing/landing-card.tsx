@@ -104,7 +104,7 @@ const frameStyle = css({
   zIndex: 3,
   inset: 0,
   pointerEvents: "none",
-  color: "color-mix(in srgb, token(colors.border.divider) 50%, transparent)",
+  color: "color-mix(in var(--mix-space), token(colors.border.divider) 50%, transparent)",
   ...frameAt("0px", "0px"),
   _hasCursor: { ...frameAt(INSET_X, INSET_Y), "& rect": frameSize(INSET_X, INSET_Y) },
   "& > svg": { display: "block", width: "token(spacing.full)", height: "token(spacing.full)", overflow: "visible" },

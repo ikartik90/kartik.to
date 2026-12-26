@@ -117,7 +117,7 @@ const pillStyle = css({
     boxShadow: "inset 0 0 0 token(spacing.xxs) token(colors.ink.accent.default)",
     color: "ink.accent.default",
   },
-  "[data-landscape] &": { backgroundColor: "color-mix(in srgb, token(colors.ink.accent.default) 5%, transparent)" },
+  "[data-landscape] &": { backgroundColor: "color-mix(in var(--mix-space), token(colors.ink.accent.default) 5%, transparent)" },
 });
 const labelStyle = css({ textStyle: "bodyLarge", color: "ink.title", textWrap: "pretty" });
 // What the number means, said once: the part between `*`s brighter than the rest.

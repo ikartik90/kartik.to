@@ -56,7 +56,7 @@ export const articleLink = defineRecipe({
     color: "ink.body",
     paddingBottom: "xs",
     backgroundImage:
-      "token(colors.bg.emphasis), linear-gradient(color-mix(in srgb, var(--colors-ink-paragraph) 50%, transparent), color-mix(in srgb, var(--colors-ink-paragraph) 50%, transparent))",
+      "token(colors.bg.emphasis), linear-gradient(color-mix(in var(--mix-space), var(--colors-ink-paragraph) 50%, transparent), color-mix(in var(--mix-space), var(--colors-ink-paragraph) 50%, transparent))",
     backgroundRepeat: "no-repeat",
     backgroundPosition: "0 100%",
     backgroundSize: "100% 0, 100% token(spacing.xxs)",
@@ -120,7 +120,7 @@ export const articleSidenoteText = defineRecipe({
     textDecorationLine: "underline",
     textDecorationStyle: "dotted",
     textDecorationColor:
-      "color-mix(in srgb, var(--colors-ink-paragraph) 50%, transparent)",
+      "color-mix(in var(--mix-space), var(--colors-ink-paragraph) 50%, transparent)",
     textDecorationThickness: "token(spacing.xxs)",
     textUnderlineOffset: "token(spacing.xs)",
   },

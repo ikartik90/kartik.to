@@ -225,7 +225,7 @@ export const carousel = defineSlotRecipe({
       "& [data-checkered]": transparencyCheckerboard,
       willChange: "translate, scale, rotate",
       boxShadow:
-        "0 4px 16px color-mix(in srgb, var(--colors-shadow-ink) 24%, transparent)",
+        "0 4px 16px color-mix(in var(--mix-space), var(--colors-shadow-ink) 24%, transparent)",
     },
     add: {
       display: "flex",

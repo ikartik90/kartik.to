@@ -532,7 +532,7 @@ export const weatherGraphic = defineSlotRecipe({
           "--wx-day": "1",
           "--wx-night": "0",
           "--wx-halo-color":
-            "color-mix(in srgb, token(colors.weather.sunOrange) 15%, transparent)",
+            "color-mix(in var(--mix-space), token(colors.weather.sunOrange) 15%, transparent)",
         },
       },
       night: {
@@ -540,7 +540,7 @@ export const weatherGraphic = defineSlotRecipe({
           "--wx-day": "0",
           "--wx-night": "1",
           "--wx-halo-color":
-            "color-mix(in srgb, token(colors.weather.moonGlow) 25%, transparent)",
+            "color-mix(in var(--mix-space), token(colors.weather.moonGlow) 25%, transparent)",
         },
       },
     },

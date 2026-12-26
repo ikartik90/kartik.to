@@ -5,6 +5,7 @@ import {
   NARROW_RAIL_QUERY,
 } from "./src/data/media-queries";
 import { recipes, slotRecipes } from "./src/components/ui/recipes";
+import { COLOR_UTILITIES, MIX_SPACES } from "./src/data/theme/color-mix";
 import { keyframes } from "./src/data/theme/keyframes";
 import { LEVELS } from "./src/data/theme/levels";
 import { LOOK_CONDITIONS } from "./src/data/theme/looks";
@@ -63,6 +64,7 @@ export default defineConfig({
         transform: (value: keyof typeof LEVELS) => LEVELS[value],
       },
       ...RADIUS_UTILITIES,
+      ...COLOR_UTILITIES,
     },
   },
 
@@ -72,8 +74,10 @@ export default defineConfig({
     html: { colorScheme: "only light" },
     ":root": {
       ...ROUND_CORNERS,
+      "--mix-space": MIX_SPACES.current,
       "--global-color-focus-ring": "var(--colors-outline-focus)",
     },
+    '[data-look="newline"]': { "--mix-space": MIX_SPACES.newline },
     [SQUIRCLE_SUPPORT]: {
       ":root": SQUIRCLE_CORNERS,
       '[data-look="newline"]': { "--round-button-shape": "var(--corner-shape)" },
@@ -89,7 +93,7 @@ export default defineConfig({
     "[data-media-pending]": {
       backgroundColor: "var(--colors-bg-sheet)",
       backgroundImage:
-        "linear-gradient(90deg, transparent 0%, transparent 35%, color-mix(in srgb, var(--colors-bg-canvas) 70%, transparent) 50%, transparent 65%, transparent 100%)",
+        "linear-gradient(90deg, transparent 0%, transparent 35%, color-mix(in var(--mix-space), var(--colors-bg-canvas) 70%, transparent) 50%, transparent 65%, transparent 100%)",
       backgroundSize: "200% 100%",
       animation: "wireframeShimmer 1.6s ease-in-out infinite",
     },

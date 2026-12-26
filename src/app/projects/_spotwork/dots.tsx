@@ -8,7 +8,7 @@ const dotsStyle = css({
   // In a metric card, a feature's icon box or a graphic's card, the project cards' own dots (`figure.tsx`): text.default
   // at 10%, unblended.
   ":is([data-metric-card], [data-feature-icon], [data-take-card]) > &": {
-    "--grid-ink": "color-mix(in srgb, token(colors.ink.body) 10%, transparent)",
+    "--grid-ink": "color-mix(in var(--mix-space), token(colors.ink.body) 10%, transparent)",
     mixBlendMode: "normal",
   },
   position: "absolute",

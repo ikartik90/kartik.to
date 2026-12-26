@@ -44,7 +44,7 @@ const docsLabelStyle = css({
 
 const installStyle = css({
   backgroundColor:
-    "color-mix(in srgb, token(colors.ink.paragraph) 5%, transparent)",
+    "color-mix(in var(--mix-space), token(colors.ink.paragraph) 5%, transparent)",
 });
 
 const commandStyle = css({

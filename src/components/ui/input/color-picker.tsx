@@ -135,7 +135,7 @@ const pickerMapThumbStyle = css({
   borderRadius: "full",
   transform: "translate(-50%, -50%)",
   boxShadow:
-    "inset 0 0 0 2px token(colors.pinned.dark.ink), 0 0 0 0.5px color-mix(in srgb, var(--colors-pinned-light-ink) 40%, transparent), inset 0 0 0 2.5px color-mix(in srgb, var(--colors-pinned-light-ink) 40%, transparent)",
+    "inset 0 0 0 2px token(colors.pinned.dark.ink), 0 0 0 0.5px color-mix(in var(--mix-space), var(--colors-pinned-light-ink) 40%, transparent), inset 0 0 0 2.5px color-mix(in var(--mix-space), var(--colors-pinned-light-ink) 40%, transparent)",
   pointerEvents: "none",
 });
 

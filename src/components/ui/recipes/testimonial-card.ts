@@ -144,8 +144,8 @@ export const testimonialCard = defineSlotRecipe({
         height: "calc(100% + token(spacing.4xl))",
         filter: "blur(token(spacing.xxl))",
       },
-      "& [data-wave=back]": { fill: "color-mix(in srgb, var(--tint-ink) 20%, transparent)" },
-      "& [data-wave=front]": { fill: "color-mix(in srgb, var(--tint-ink) 32%, transparent)" },
+      "& [data-wave=back]": { fill: "color-mix(in var(--mix-space), var(--tint-ink) 20%, transparent)" },
+      "& [data-wave=front]": { fill: "color-mix(in var(--mix-space), var(--tint-ink) 32%, transparent)" },
     },
     // Over the card's ground and its mesh, under its words.
     grain: {

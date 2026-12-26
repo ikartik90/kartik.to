@@ -13,7 +13,7 @@ const CARD_SCRIM_MIN_HEIGHT = `${CARD_SCRIM_MIN_SHARE * 100}%`;
 
 const CARD_WASH = cardWashGradient(
   (alpha) =>
-    `color-mix(in srgb, token(colors.bg.sheet) ${(alpha * 100).toFixed(1)}%, transparent)`,
+    `color-mix(in var(--mix-space), token(colors.bg.sheet) ${(alpha * 100).toFixed(1)}%, transparent)`,
 );
 
 export const linkCard = defineSlotRecipe({

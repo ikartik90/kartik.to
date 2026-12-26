@@ -29,6 +29,38 @@ function resolve(
     : resolve(reference, look);
 }
 
+describe("Newline's look", () => {
+  const leaves = (tree: Tree, path: string[] = []): string[] =>
+    Object.entries(tree).flatMap(([key, node]) =>
+      key === "value" ? [path.join(".")] : leaves(node as Tree, [...path, key]),
+    );
+  const palette = (path: string) =>
+    (path.split(".").reduce<Tree>((node, key) => node?.[key] as Tree, tokens.colors as unknown as Tree))
+      ?.value as string | undefined;
+
+  /** The value a token has in the look, every reference in it followed to a literal. */
+  const literal = (value: string): string =>
+    value.replace(/\{colors\.([\w.]+)\}/g, (_, path: string) => palette(path) ?? literal(own(path)));
+  const own = (path: string) => {
+    const value = at(path) as string | Record<string, string>;
+    return typeof value === "string" ? value : value._newline;
+  };
+
+  it("draws every colour in oklch", () => {
+    const found = [
+      ...leaves(semanticTokens.colors as unknown as Tree).map((path) => [path, literal(own(path))]),
+      ...["base", "sky", "weather", "cosmic"].flatMap((name) =>
+        leaves(tokens.colors[name as keyof typeof tokens.colors] as unknown as Tree).map((step) => [
+          `${name}.${step}`,
+          palette(`${name}.${step}`)!,
+        ]),
+      ),
+    ];
+    expect(found.length).toBeGreaterThan(80);
+    expect(found.filter(([, value]) => /#[0-9a-f]{3}|rgb|hsl/i.test(value))).toEqual([]);
+  });
+});
+
 describe("the palettes", () => {
   it("hold ten steps each", () => {
     const steps = [

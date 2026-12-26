@@ -124,7 +124,7 @@ export const calendar = defineSlotRecipe({
       borderWidth: "1px",
       borderStyle: "solid",
       borderColor:
-        "color-mix(in srgb, var(--colors-ink-field-selected) 50%, transparent)",
+        "color-mix(in var(--mix-space), var(--colors-ink-field-selected) 50%, transparent)",
       backgroundColor: "bg.calendar.marquee",
     },
     date: {

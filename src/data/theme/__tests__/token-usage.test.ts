@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
+import { COLOR_UTILITIES } from "../color-mix";
 import { semanticTokens } from "../semantic-tokens";
 import { tokens } from "../tokens";
 
@@ -91,5 +92,20 @@ describe("token usage", () => {
     expect(
       uses(/(border\w*Width: "[^"]*token\(spacing\.3xs\)[^"]*")/g),
     ).toEqual([]);
+  });
+
+  it("mixes the site's colours in the look's own space, never one written out", () => {
+    const site = FILES.flatMap(({ file, source }) =>
+      [...source.matchAll(/color-mix\(in (?:srgb|oklab|oklch), *([^ ]+)/g)].map((match) => `${file}: ${match[1]}`),
+    );
+    // The case study prototypes keep their product's own colours.
+    expect(site.filter((use) => !/--sw-|browser-bar/.test(use))).toEqual([]);
+  });
+
+  it("gives a `color/50` only to a property that mixes it so", () => {
+    const properties = uses(new RegExp(`(\\w+): ["']${ROLE}/\\d+["']`, "g"))
+      .map(({ name }) => name)
+      .filter((name) => name !== "DIMMED_INK");
+    expect(properties.filter((name) => !(name in COLOR_UTILITIES))).toEqual([]);
   });
 });

@@ -80,7 +80,7 @@ export const skeleton = defineSlotRecipe({
             // The flat fill must go, or it would back the translucent dip and hide it.
             backgroundColor: "transparent",
             backgroundImage:
-              "linear-gradient(90deg, currentColor 0%, currentColor 35%, color-mix(in srgb, currentColor 30%, transparent) 50%, currentColor 65%, currentColor 100%)",
+              "linear-gradient(90deg, currentColor 0%, currentColor 35%, color-mix(in var(--mix-space), currentColor 30%, transparent) 50%, currentColor 65%, currentColor 100%)",
             backgroundSize: "200% 100%",
             animation: "wireframeShimmer 1.6s ease-in-out infinite",
           },

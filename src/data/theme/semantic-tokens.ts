@@ -1,4 +1,5 @@
 import { defineSemanticTokens } from "@pandacss/dev";
+import { MIX_SPACE } from "./color-mix";
 import { byLook } from "./looks";
 
 // Two layers. Primitives are numbered scales, or `highlight`, and are all that changes with the look.
@@ -12,7 +13,7 @@ const base = (step: Step) => `{colors.base.${step}}`;
 const step = (shade: Step) => byLook(slate(shade), base(shade));
 
 const alpha = (color: string, percent: number) =>
-  `color-mix(in srgb, var(--colors-${color}) ${percent}%, transparent)`;
+  `color-mix(in ${MIX_SPACE}, var(--colors-${color}) ${percent}%, transparent)`;
 
 const HAIRLINE = alpha("slate-500", 25);
 
@@ -145,7 +146,7 @@ export const semanticTokens = defineSemanticTokens({
       progress: system("{colors.divider.highlight}"),
       // Newline outlines no picture.
       imageOutline: byLook(
-        "color-mix(in srgb, {colors.slate.900} 10%, transparent)",
+        "color-mix(in var(--mix-space), {colors.slate.900} 10%, transparent)",
         "transparent",
       ),
       field: {
@@ -177,7 +178,7 @@ export const semanticTokens = defineSemanticTokens({
 
     // Cosmic Track's three colours, in its order.
     cosmic: {
-      1: system("{colors.pink.400}"),
+      1: system("{colors.cosmic.pink}"),
       2: system("{colors.cosmic.cyan}"),
       3: system("{colors.cosmic.yellow}"),
     },

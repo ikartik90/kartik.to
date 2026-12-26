@@ -19,6 +19,7 @@ Three layers, each built only on the one before it:
 2. **Primitives**: `bg.0`–`4`, `ink.0`–`4`, `divider.0`–`2`, and a `highlight` in each. Looks change these.
 3. **System tokens**: named for role, component, variant and state, as in `bg.field.pressed` or `ink.button.secondary.default`. Components use only these.
 
+- **Newline's look is oklch throughout.** A new palette is written in oklch, and a translucent tint is `color/50` or `color-mix(in var(--mix-space), …)`, never a space written out: the current look's greys mix in sRGB.
 - **Roles** are `bg` (what things stand on), `ink` (text and icons), `border` and `outline`.
 - **States** are `default`, `hover`, `pressed`, `selected` (a picked option, a pressed toggle) and `focus` (a field the keys are in).
 - `ink.title` is for titles, `ink.paragraph` for running prose, `ink.body` for other text.
