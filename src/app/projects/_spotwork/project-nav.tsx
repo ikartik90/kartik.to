@@ -22,7 +22,8 @@ const MOTION: KeyframeAnimationOptions = { duration: 200, easing: "ease-out" };
 const rowStyle = css({ display: "flex", flexShrink: 0, alignItems: "center", gap: "xxl" });
 
 const stateStyle = css({
-  "&:not([aria-current=true]):hover": { backgroundColor: "bg.sheet" },
+  // Not on touch, where what was tapped stays hovered.
+  "&:not([aria-current=true]):hover": { "@media (hover: hover)": { backgroundColor: "bg.sheet" } },
   "&[aria-current=true]": { backgroundColor: "bg.field.selected", color: "ink.field.selected" },
 });
 

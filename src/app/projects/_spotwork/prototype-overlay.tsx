@@ -139,6 +139,8 @@ const topRowStyle = css({
     marginInline: "3xl",
     zIndex: 12,
   },
+  // Over the docked sheet as it slides away, whose buttons it stands in for.
+  "&[data-stowable]": { zIndex: 12 },
   // As tall as the open menu, which grows from its centre.
   "&[data-below]": {
     insetBlockStart: "auto",
@@ -540,6 +542,7 @@ function OverlayContent({
       data-centred=""
       data-sides={sides ? "" : undefined}
       data-upright={upright ? "" : undefined}
+      data-stowable={stowable ? "" : undefined}
       data-overlay-motion="controls"
     >
       {inRow &&

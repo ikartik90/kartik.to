@@ -186,7 +186,8 @@ export const action = defineRecipe({
         backgroundColor: "bg.glass.default",
         ...frosted,
         color: "ink.button.secondary.default",
-        _hover: { backgroundColor: "bg.sheet" },
+        // Not on touch, where a tapped button, or one put in its place, stays hovered.
+        _hover: { "@media (hover: hover)": { backgroundColor: "bg.sheet" } },
       },
     },
     {

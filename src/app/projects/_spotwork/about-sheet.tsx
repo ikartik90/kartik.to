@@ -210,6 +210,19 @@ export function SheetHood() {
   );
 }
 
+// What slides in and out with the sheet; its buttons stay put.
+const slideStyle = css({
+  translate: "calc(100% + var(--sheet-column-inset) * 2) 0",
+  transitionProperty: "translate",
+  transitionDuration: "var(--sheet-duration)",
+  transitionTimingFunction: "cubic-bezier(0.2, 0, 0, 1)",
+  "[data-open] &": { translate: "none" },
+  "[data-dockable] &": { "@media screen and (min-width: 90rem), screen and (orientation: landscape) and (any-pointer: coarse) and (min-width: 64rem)": { translate: "none" } },
+  // Put there, not slid in: the page coming live lays it out upright, under the overlay's opening.
+  "[data-upright] &": { translate: "none", transitionDuration: "0s" },
+  _motionReduce: { transitionDuration: "0s" },
+});
+
 const columnStyle = css({
   position: "relative",
   display: "flex",
@@ -217,17 +230,12 @@ const columnStyle = css({
   gap: "var(--sheet-card-gap)",
   width: "min(var(--sheet-column-width), 100%)",
   padding: "var(--sheet-column-inset)",
+  overflowX: "hidden",
   overflowY: "auto",
-  translate: "100% 0",
-  transitionProperty: "translate",
-  transitionDuration: "var(--sheet-duration)",
-  transitionTimingFunction: "cubic-bezier(0.2, 0, 0, 1)",
-  "[data-open] > &": { translate: "none" },
   "[data-dockable] > &": {
     "@media screen and (min-width: 90rem), screen and (orientation: landscape) and (any-pointer: coarse) and (min-width: 64rem)": {
       width: "min(calc(var(--sheet-column-width) - var(--sheet-column-inset) + var(--sheet-reach)), 100%)",
       paddingInlineStart: "var(--sheet-reach)",
-      translate: "none",
       pointerEvents: "auto",
     },
   },
@@ -237,12 +245,8 @@ const columnStyle = css({
     width: "100%",
     paddingInline: "max(var(--window-inset), calc((100% - token(sizes.articleContent)) / 2))",
     paddingBlockStart: "4xl",
-    overflowY: "visible",
-    translate: "none",
-    // Put there, not slid in: the page coming live lays it out upright, under the overlay's opening.
-    transitionDuration: "0s",
+    overflow: "visible",
   },
-  _motionReduce: { transitionDuration: "0s" },
 });
 
 // Its Close where the overlay's own is, at the column's default inset, staying there over the cards as they scroll;
@@ -256,7 +260,16 @@ const headStyle = css({
   justifyContent: "flex-end",
   paddingBlockEnd: "calc(var(--sheet-column-inset) - var(--sheet-card-gap))",
   pointerEvents: "none",
-  "& button": { pointerEvents: "auto" },
+  // On a phone on its side, where the overlay's controls stand closer to the corner.
+  "@media screen and (height < 31.25rem)": {
+    translate:
+      "calc(var(--sheet-column-inset) - token(spacing.lg)) calc(token(spacing.lg) - var(--sheet-column-inset))",
+  },
+  "& button": {
+    pointerEvents: "auto",
+    // The docked sheet, hiding, hands over to the overlay's own at once, in the same places.
+    "[data-stowable]:not([data-dockable]) &": { visibility: "hidden" },
+  },
 });
 
 // Its buttons' bar, a tab from the right edge, its padding outside them so they stand where they would without it.
@@ -290,6 +303,7 @@ const barGroundStyle = css({
 
 const cardStyle = cx(
   cardGroundStyle,
+  slideStyle,
   css({
     display: "flex",
     flexDirection: "column",
@@ -591,6 +605,7 @@ export function AboutSheet({
       data-open={floating ? "" : undefined}
       data-dockable={dockable ? "" : undefined}
       data-upright={upright ? "" : undefined}
+      data-stowable={onStow ? "" : undefined}
       data-escape-layer={floating ? "" : undefined}
       inert={!floating && !docked && !upright}
       onClick={(event) => {
@@ -617,7 +632,7 @@ export function AboutSheet({
         {!upright && (
           <div className={headStyle}>
             <div ref={bar} className={barStyle}>
-              <div className={barGroundStyle} style={FROSTED} aria-hidden />
+              <div className={cx(barGroundStyle, slideStyle)} style={FROSTED} aria-hidden />
               <TuneGroundToggle tuning={tuningGround && !editing} onTuning={setTuningGround} />
               <EditCommentsToggle />
               {docked && onStow && (
