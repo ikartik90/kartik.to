@@ -116,9 +116,6 @@ const barFieldStyle = css({
   display: "flex",
   flexDirection: "column",
   borderRadius: "popover",
-  borderWidth: "token(borderWidths.divider)",
-  borderStyle: "solid",
-  borderColor: "border.field.default",
   backgroundColor: "bg.sheet",
   level: "1",
   boxShadow:
@@ -145,9 +142,6 @@ const barLedgeStyle = css({
   borderTopRadius: "field",
   // Opaque: the ledge has no surface under it, and the grid would show through.
   backgroundColor: "bg.shell.default",
-  // An inset ring, not a border, which would eat into the 28px.
-  boxShadow:
-    "inset 0 0 0 token(borderWidths.divider) var(--colors-border-field-default)",
   overflow: "hidden",
   // An alpha, not `ink.field.muted`, which is pre-mixed against `bg.sheet`.
   color: "ink.field.default/50",

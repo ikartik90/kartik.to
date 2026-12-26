@@ -280,7 +280,6 @@ export function IconsPanel({
             onValueChange={(zoom) => onChange({ ...settings, zoom })}
           >
             <Slider.Track />
-            <Slider.Separator />
             <Slider.Output format={(zoom) => `${zoom}x`} />
           </Slider>
         </PropertiesPanel.Control>

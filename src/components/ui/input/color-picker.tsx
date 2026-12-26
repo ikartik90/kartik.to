@@ -466,7 +466,6 @@ function Ramp({
           aria-label={label}
           className={cx(trackClass, pickerRampTrackStyle)}
         />
-        <Slider.Separator />
         <Slider.Output aria-label={label} />
       </Slider>
     </Field>

@@ -64,7 +64,7 @@ export interface SliderProps {
   disabled?: boolean;
   /** Applied to the field frame. */
   className?: string;
-  /** Defaults to `<Slider.Track /><Slider.Separator /><Slider.Output />`. */
+  /** Defaults to `<Slider.Track /><Slider.Output />`. */
   children?: ReactNode;
 }
 
@@ -111,7 +111,6 @@ function SliderRoot({
         {children ?? (
           <>
             <SliderTrack />
-            <SliderSeparator />
             <SliderOutput />
           </>
         )}
@@ -274,18 +273,6 @@ const KEY_DELTA: Record<string, number | "min" | "max" | undefined> = {
   End: "max",
 };
 
-export type SliderSeparatorProps = Omit<
-  HTMLAttributes<HTMLSpanElement>,
-  "children"
->;
-
-function SliderSeparator({ className, ...rest }: SliderSeparatorProps) {
-  const { styles } = useField("Slider.Separator");
-  return (
-    <span aria-hidden className={cx(styles.separator, className)} {...rest} />
-  );
-}
-
 export type SliderOutputProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,
   "children" | "type" | "value" | "defaultValue"
@@ -359,6 +346,5 @@ function SliderOutput({
 
 export const Slider = Object.assign(SliderRoot, {
   Track: SliderTrack,
-  Separator: SliderSeparator,
   Output: SliderOutput,
 });
