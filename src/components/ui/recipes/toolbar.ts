@@ -14,12 +14,7 @@ export const toolbar = defineRecipe({
         backgroundColor: "bg.sheet",
         level: "1",
       },
-      field: {
-        backgroundColor: "bg.field.default",
-        // An inset ring, not a border: a border would leave the rail a pixel shorter than its neighbours.
-        boxShadow:
-          "inset 0 0 0 token(borderWidths.divider) var(--colors-border-field-default)",
-      },
+      field: { backgroundColor: "bg.field.default" },
     },
     fit: {
       hug: {
@@ -46,21 +41,19 @@ export const toolbar = defineRecipe({
         "& :is([role='toolbar'], [role='listbox'])": { gap: "none" },
         "& :is(button, [role='button'])": { borderRadius: 0 },
         // The rail's corner, whatever a caller makes it, down a nested `OptionList` to the outer corners of
-        // its end segments (over the squared buttons above), so their rings curve where the rail clips them
-        // (`segmentedControl`).
-        "& > :has(> [role='listbox']), & [role='listbox']": {
+        // its end segments (over the squared buttons above). Nothing is clipped to it: a clip would shave the
+        // selected segment's border (`segmentedControl`).
+        "& > :has(> :is([role='toolbar'], [role='listbox'])), & :is([role='toolbar'], [role='listbox'])": {
           borderRadius: "inherit",
         },
-        "& [role='listbox'] > :first-child": {
+        "& :is([role='toolbar'], [role='listbox']) > :first-child": {
           borderStartStartRadius: "inherit",
           borderEndStartRadius: "inherit",
         },
-        "& [role='listbox'] > :last-child": {
+        "& :is([role='toolbar'], [role='listbox']) > :last-child": {
           borderStartEndRadius: "inherit",
           borderEndEndRadius: "inherit",
         },
-        // Load-bearing: the square end chips would otherwise square off the rail's corner.
-        overflow: "hidden",
       },
     },
   },

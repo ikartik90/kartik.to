@@ -13,9 +13,6 @@ const boxStyle = css({
   position: "relative",
   aspectRatio: "2",
   borderRadius: "sm",
-  borderWidth: "token(borderWidths.divider)",
-  borderStyle: "solid",
-  borderColor: "border.field.default",
   backgroundColor: "bg.field.default",
 });
 

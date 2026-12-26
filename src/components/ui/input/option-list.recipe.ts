@@ -124,12 +124,7 @@ export const optionList = defineSlotRecipe({
   variants: {
     tone: {
       default: {
-        // Edge as box-shadow, so it takes no layout.
-        root: {
-          backgroundColor: "bg.field.default",
-          boxShadow:
-            "inset 0 0 0 token(borderWidths.divider) var(--colors-border-field-default)",
-        },
+        root: { backgroundColor: "bg.field.default" },
       },
       onBrand: {
         root: { width: "token(spacing.full)" },

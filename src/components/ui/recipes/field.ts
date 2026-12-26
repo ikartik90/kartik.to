@@ -76,7 +76,8 @@ export const field = defineSlotRecipe({
         paddingBlock: "sm",
       },
       backgroundColor: "bg.field.default",
-      borderColor: "border.field.default",
+      // Unseen at rest, its width kept so the focused edge moves nothing.
+      borderColor: "transparent",
       // The single colour source for the leading icon and the control (both `color: inherit`).
       color: "ink.field.default",
       transition:
