@@ -11,8 +11,8 @@ export const PAGE_OPENING = {
   stepEase: "cubic-bezier(0.2, 0, 0, 1)",
 } as const;
 
-/** The hero's pills, then its heading. */
-export const HERO_OPENING_LINES = 2;
+/** The hero's heading. */
+export const HERO_OPENING_LINES = 1;
 
 /** The hero's lede. */
 export const HERO_OPENING_STEPS = 1;

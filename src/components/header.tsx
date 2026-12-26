@@ -15,7 +15,7 @@ const headerStyle = css({ zIndex: 1 });
 
 // Fades in with the hero's heading. On the controls themselves: opacity on a wrapper would cut off their frost's blur.
 const fadeOpening = pageOpening({ part: "fade" });
-const headingDelay = { "--opening-delay": `${openingLineDelay(1)}ms` } as CSSProperties;
+const headingDelay = { "--opening-delay": `${openingLineDelay(0)}ms` } as CSSProperties;
 
 export function Header() {
   const pathname = usePathname();

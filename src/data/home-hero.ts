@@ -11,5 +11,4 @@ export const HOME_HERO = {
     "I'm Kartik Iyer, a Toronto-based designer and builder.",
     "I thrive in environments of high agency, urgency, and uncertainty. I invest care into the details that make software feel considered.",
   ],
-  status: "Available for work",
 } as const;

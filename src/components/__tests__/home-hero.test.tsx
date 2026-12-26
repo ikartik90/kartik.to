@@ -30,10 +30,11 @@ describe("HomeHero", () => {
     ]);
   });
 
-  it("says he's available for work, and leaves the place to the weather badge", () => {
+  it("opens on the heading, with no badge over it", () => {
     render(<HomeHero />);
-    expect(screen.getByText("Available for work")).toBeDefined();
-    expect(screen.queryByText("Toronto, ON")).toBeNull();
+    expect(screen.queryByText("Available for work")).toBeNull();
+    const words = screen.getByRole("heading", { level: 1 }).parentElement!;
+    expect(words.firstElementChild).toBe(screen.getByRole("heading", { level: 1 }));
   });
 
   it("offers no buttons, the work following straight after it", () => {
@@ -48,16 +49,16 @@ describe("HomeHero", () => {
     expect(section.firstElementChild?.querySelector("h1")).not.toBeNull();
   });
 
-  it("opens the page: the pill and the heading a line apart, then the lede", () => {
+  it("opens the page: the heading at once, then the lede", () => {
     const { container } = render(<HomeHero />);
     const delay = (el: Element) => (el as HTMLElement).style.getPropertyValue("--opening-delay");
     const lines = [...container.querySelectorAll("[data-opening-line]")];
-    expect(lines.map((line) => line.textContent?.slice(0, 24))).toEqual(["Available for work", "12 years of design craft"]);
-    expect(lines.map((line) => delay(line))).toEqual(["0ms", "100ms"]);
+    expect(lines.map((line) => line.textContent?.slice(0, 24))).toEqual(["12 years of design craft"]);
+    expect(lines.map((line) => delay(line))).toEqual(["0ms"]);
     const steps = [...container.querySelectorAll("[data-opening-step]")];
     const lede = screen.getByText("I'm Kartik Iyer, a Toronto-based designer and builder.").closest("[data-opening-step]")!;
     expect(steps).toEqual([lede]);
-    expect(delay(lede)).toBe("250ms");
+    expect(delay(lede)).toBe("150ms");
   });
 
   it("keeps the line the lede measures against out of the accessibility tree", () => {
