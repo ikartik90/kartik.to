@@ -643,29 +643,20 @@ describe("postCardMedia", () => {
   const dark = { type: "media", kind: "image", src: "/dark.png" } as const;
 
   it("shows the document's first picture when nobody has chosen one", () => {
-    expect(postCardMedia({}, derived)).toEqual({ light: derived, dark: null });
+    expect(postCardMedia({}, derived)).toEqual(derived);
   });
 
   it("shows nothing when the document has none either", () => {
-    expect(postCardMedia({}, null)).toEqual({ light: null, dark: null });
+    expect(postCardMedia({}, null)).toBeNull();
   });
 
   it("shows what the author chose once the media has been taken over", () => {
-    expect(postCardMedia({ media: { light, dark } }, derived)).toEqual({
-      light,
-      dark,
-    });
+    expect(postCardMedia({ media: { light, dark } }, derived)).toEqual(light);
   });
 
-  it("leaves an emptied slot empty rather than falling back to the document", () => {
-    expect(postCardMedia({ media: { dark } }, derived)).toEqual({
-      light: null,
-      dark,
-    });
-    expect(postCardMedia({ media: {} }, derived)).toEqual({
-      light: null,
-      dark: null,
-    });
+  it("shows a dark picture stored alone, and never falls back to the document", () => {
+    expect(postCardMedia({ media: { dark } }, derived)).toEqual(dark);
+    expect(postCardMedia({ media: {} }, derived)).toBeNull();
   });
 });
 

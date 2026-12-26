@@ -140,7 +140,7 @@ describe("CardPropertiesPanel — link card", () => {
   });
 
   describe("media", () => {
-    it("offers a picture per theme", async () => {
+    it("offers one picture", async () => {
       const user = userEvent.setup();
       const props = linkCardProps();
       render(<CardPropertiesPanel linkCard={props} onDismiss={vi.fn()} />);
@@ -150,18 +150,18 @@ describe("CardPropertiesPanel — link card", () => {
         within(section("Media")!)
           .getAllByRole("button")
           .map((b) => b.getAttribute("aria-label")),
-      ).toEqual(["Add light media", "Add dark media"]);
+      ).toEqual(["Add media"]);
     });
 
     it("asks for the library rather than opening it", async () => {
       const user = userEvent.setup();
       const props = linkCardProps({ media: {} });
       render(<CardPropertiesPanel linkCard={props} onDismiss={vi.fn()} />);
-      await user.click(screen.getByRole("button", { name: "Add dark media" }));
-      expect(props.onPickMedia).toHaveBeenCalledWith("dark");
+      await user.click(screen.getByRole("button", { name: "Add media" }));
+      expect(props.onPickMedia).toHaveBeenCalledOnce();
     });
 
-    it("names the file each slot is holding", () => {
+    it("names the file it is holding", () => {
       render(
         <CardPropertiesPanel
           linkCard={linkCardProps({
@@ -171,11 +171,11 @@ describe("CardPropertiesPanel — link card", () => {
         />,
       );
       expect(
-        screen.getByRole("button", { name: "Change light media" }).textContent,
+        screen.getByRole("button", { name: "Change media" }).textContent,
       ).toContain("shader.png");
     });
 
-    it("offers to replace a filled slot, never to clear it", async () => {
+    it("offers to replace the picture, never to clear it", async () => {
       const user = userEvent.setup();
       const props = linkCardProps({
         media: { light: image("/light.png"), dark: image("/dark.png") },
@@ -187,16 +187,14 @@ describe("CardPropertiesPanel — link card", () => {
           .getAllByRole("button")
           .map((b) => b.getAttribute("aria-label")),
       ).toEqual([
-        "Change light media",
-        "Replace light media",
-        "Change dark media",
-        "Replace dark media",
+        "Change media",
+        "Replace media",
       ]);
 
       await user.click(
-        screen.getByRole("button", { name: "Replace dark media" }),
+        screen.getByRole("button", { name: "Replace media" }),
       );
-      expect(props.onPickMedia).toHaveBeenCalledWith("dark");
+      expect(props.onPickMedia).toHaveBeenCalledOnce();
     });
 
 
@@ -270,7 +268,7 @@ describe("CardPropertiesPanel — link card", () => {
       expect(props.onChange).toHaveBeenCalledWith({
         media: { light: image("/light.png"), icons: true },
       });
-      expect(screen.queryByRole("button", { name: "Replace light media" })).toBeNull();
+      expect(screen.queryByRole("button", { name: "Replace media" })).toBeNull();
     });
 
     it("opens on the icons a card already plays", () => {
@@ -360,13 +358,13 @@ describe("CardPropertiesPanel — link card", () => {
       });
     });
 
-    it("offers the reader's theme as well as the two pinned ones", () => {
+    it("offers light words and dark", () => {
       open();
       expect(
         within(screen.getByRole("group", { name: "Content" }))
           .getAllByRole("option")
           .map((o) => o.textContent),
-      ).toEqual(["Auto", "Light", "Dark"]);
+      ).toEqual(["Light", "Dark"]);
     });
 
     it("pins the tone to the picture under it", async () => {
@@ -376,11 +374,11 @@ describe("CardPropertiesPanel — link card", () => {
       expect(props.onChange).toHaveBeenCalledWith({ content: { tone: "dark" } });
     });
 
-    it("hands the words back to the reader's theme", async () => {
+    it("takes the words back to light", async () => {
       const user = userEvent.setup();
       const props = open({ content: { tone: "dark" } });
-      await user.click(screen.getByRole("option", { name: "Auto" }));
-      expect(props.onChange).toHaveBeenCalledWith({ content: {} });
+      await user.click(screen.getByRole("option", { name: "Light" }));
+      expect(props.onChange).toHaveBeenCalledWith({ content: { tone: "light" } });
     });
   });
 
@@ -605,7 +603,7 @@ describe("CardPropertiesPanel — post card", () => {
     expect(props.onChange).toHaveBeenCalledWith({ media: {} });
   });
 
-  it("names the file each slot is holding", () => {
+  it("names the file it is holding", () => {
     render(
       <CardPropertiesPanel
         postCard={postCardProps({ media: { light: first } })}
@@ -613,32 +611,30 @@ describe("CardPropertiesPanel — post card", () => {
       />,
     );
     expect(
-      screen.getByRole("button", { name: "Change light media" }).textContent,
+      screen.getByRole("button", { name: "Change media" }).textContent,
     ).toContain("first.png");
   });
 
-  it("asks for the library for the slot pressed", async () => {
+  it("asks for the library when pressed", async () => {
     const user = userEvent.setup();
     const props = postCardProps({ media: {} });
     render(<CardPropertiesPanel postCard={props} onDismiss={vi.fn()} />);
-    await user.click(screen.getByRole("button", { name: "Add dark media" }));
-    expect(props.onPickMedia).toHaveBeenCalledWith("dark");
+    await user.click(screen.getByRole("button", { name: "Add media" }));
+    expect(props.onPickMedia).toHaveBeenCalledOnce();
   });
 
-  it("offers to replace a filled slot, never to clear it", async () => {
+  it("offers to replace the picture", async () => {
     const user = userEvent.setup();
     const props = postCardProps({
       media: { light: first, dark: image("/dark.png") },
     });
     render(<CardPropertiesPanel postCard={props} onDismiss={vi.fn()} />);
 
-    expect(
-      screen.queryByRole("button", { name: "Remove light media" }),
-    ).toBeNull();
+    expect(screen.queryByRole("button", { name: "Add media" })).toBeNull();
     await user.click(
-      screen.getByRole("button", { name: "Replace light media" }),
+      screen.getByRole("button", { name: "Replace media" }),
     );
-    expect(props.onPickMedia).toHaveBeenCalledWith("light");
+    expect(props.onPickMedia).toHaveBeenCalledOnce();
   });
 
 
@@ -670,11 +666,11 @@ describe("CardPropertiesPanel — post card", () => {
     expect(props.onChange).toHaveBeenCalledWith({ scrim: false });
   });
 
-  it("offers the reader's theme as well as the two pinned ones", () => {
+  it("offers light words and dark", () => {
     render(<CardPropertiesPanel postCard={postCardProps()} onDismiss={vi.fn()} />);
     expect(
       screen.getAllByRole("option").map((o) => o.textContent),
-    ).toEqual(["Auto", "Light", "Dark"]);
+    ).toEqual(["Light", "Dark"]);
   });
 
   it("pins the tone to the picture under it", async () => {

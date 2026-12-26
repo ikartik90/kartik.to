@@ -65,12 +65,12 @@ describe("ogCard", () => {
     expect(authored.cover?.src).toBe("/a-dark.png");
   });
 
-  it("shows the picture that matches the band it is drawn in", () => {
+  it("shows the light picture, or a dark one stored alone", () => {
     const content = { type: "doc" as const, content: [] as BlockNode[] };
     const pinnedDark = ogCard(
       post({ content, card: { tone: "dark", media: { light: picture, dark: darkPicture } } }),
     );
-    expect(pinnedDark.cover?.src).toBe("/a-dark.png");
+    expect(pinnedDark.cover?.src).toBe("/a.png");
 
     const onlyDark = ogCard(
       post({ content, card: { tone: "light", media: { dark: darkPicture } } }),

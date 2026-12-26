@@ -1,7 +1,7 @@
 "use client";
 
 import { MenuButton } from "./menu-button";
-import { ThemeToggle } from "./theme-toggle";
+import { WeatherBadge } from "./weather-badge";
 import { Typography } from "./ui/typography";
 
 // Client component: MenuButton's Object.assign'd sub-parts don't survive the RSC boundary.
@@ -16,7 +16,9 @@ export function ArticleIntro({ title }: ArticleIntroProps) {
       <div data-site-menu>
         <MenuButton />
       </div>
-      <ThemeToggle />
+      <div data-site-weather>
+        <WeatherBadge />
+      </div>
       {title && (
         <Typography tag="h1" type="title">
           {title}

@@ -5,12 +5,6 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { ArticleIntro } from "../article-intro";
 import { subscribeCommandPalette } from "@/utils/command-palette-channel";
 
-// jsdom has no matchMedia; the theme toggle resolves `system` mode through it.
-Object.defineProperty(window, "matchMedia", {
-  writable: true,
-  value: vi.fn().mockReturnValue({ matches: false }),
-});
-
 describe("ArticleIntro", () => {
   afterEach(() => {
     cleanup();

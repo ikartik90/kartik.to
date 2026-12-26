@@ -75,7 +75,7 @@ Project Root
 
 - **Server-First Data**: Fetch data in Server Components. Do not lift server-side data into Zustand unless it requires complex client-side manipulation.
 - **Prefer Local State**: Use `useState` for component-level UI logic.
-- **Judicious Zustand**: Use global state only for cross-cutting concerns (e.g., Theme, Auth status, Toast notifications, or Admin Draft persistence).
+- **Judicious Zustand**: Use global state only for cross-cutting concerns (e.g., Auth status, Toast notifications, or Admin Draft persistence).
 - **Client Boundaries**: Keep `'use client'` components at the leaves of the component tree to maximize the use of Server Components.
 
 ## Component Hierarchy

@@ -50,8 +50,8 @@ import SliderIcon from "@/assets/icons/slider.svg";
 import AddIcon from "@/assets/icons/add.svg";
 import EditIcon from "@/assets/icons/edit.svg";
 import { MenuButton } from "@/components/menu-button";
+import { WeatherBadge } from "@/components/weather-badge";
 import { ScrimBlur } from "@/components/scrim-blur";
-import { ThemeToggleButton } from "@/components/theme-toggle";
 import { PackageCard } from "./package-card";
 
 const DATE_ORDERS = [
@@ -234,23 +234,13 @@ const chromeRowStyle = css({
   "& > *": { pointerEvents: "auto" },
 });
 
-const chromeEndStyle = css({
-  display: "flex",
-  alignItems: "center",
-  gap: "md",
-  justifySelf: "end",
-});
-
 function PlaygroundChrome() {
   return (
     <div className={chromeStyle}>
       <ScrimBlur towards="bottom" />
       <div className={chromeRowStyle}>
         <MenuButton />
-
-        <div className={chromeEndStyle}>
-          <ThemeToggleButton />
-        </div>
+        <WeatherBadge backed />
       </div>
     </div>
   );

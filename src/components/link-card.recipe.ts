@@ -105,7 +105,7 @@ export const linkCard = defineSlotRecipe({
   },
   variants: {
     aspect: linkCardAspectVariants,
-    // Pins the band to the picture's theme, not the page's, via the tokens it resolves through.
+    // Sets the band light or dark to suit the picture, via the tokens it resolves through.
     tone: {
       light: {
         scrim: {

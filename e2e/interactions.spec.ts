@@ -29,14 +29,13 @@ test.describe("command palette", () => {
     await page.goto("/");
     await page.keyboard.press("ControlOrMeta+k");
 
-    // Scoped to the dialog: the gutter's theme tooltip has the same text.
     const palette = page.getByRole("dialog", { name: "Command palette" });
 
-    await page.getByPlaceholder("Search…").fill("theme");
-    await expect(palette.getByText("Dark theme")).toBeVisible();
+    await page.getByPlaceholder("Search…").fill("resume");
+    await expect(palette.getByText("Resume")).toBeVisible();
 
     await page.getByPlaceholder("Search…").fill("zzzzz");
-    await expect(palette.getByText("Dark theme")).toBeHidden();
+    await expect(palette.getByText("Resume")).toBeHidden();
   });
 
   test("does not expose admin commands to an anonymous visitor", async ({
@@ -51,47 +50,23 @@ test.describe("command palette", () => {
   });
 });
 
-test.describe("theme", () => {
-  test("toggling from the palette flips the theme and survives a reload", async ({
+test.describe("on a device set to dark", () => {
+  test.use({ colorScheme: "dark" });
+
+  test("the site stays light, with no theme to switch", async ({
     page,
     pageFailures,
   }) => {
     await page.goto("/");
 
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-
-    await page.keyboard.press("ControlOrMeta+k");
-    await page
-      .getByRole("dialog", { name: "Command palette" })
-      .getByText("Dark theme")
-      .click();
-
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-
-    await page.reload();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-
-    expect(pageFailures).toEqual([]);
-  });
-
-  test("the gutter control flips the theme and renames itself", async ({
-    page,
-    pageFailures,
-  }) => {
-    await page.goto("/");
-
-    // Scoped to the banner: the palette offers the same command text.
-    const gutter = page.getByRole("banner");
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-
-    await gutter
-      .getByRole("button", { name: "Dark theme" })
-      .click();
-
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    await expect(
-      gutter.getByRole("button", { name: "Light theme" }),
-    ).toBeVisible();
+    const lightness = await page.evaluate(() => {
+      const context = document.createElement("canvas").getContext("2d")!;
+      context.fillStyle = getComputedStyle(document.body).backgroundColor;
+      context.fillRect(0, 0, 1, 1);
+      return context.getImageData(0, 0, 1, 1).data[0];
+    });
+    expect(lightness).toBeGreaterThan(200);
+    await expect(page.getByRole("button", { name: /theme/i })).toHaveCount(0);
 
     expect(pageFailures).toEqual([]);
   });

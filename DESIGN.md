@@ -16,7 +16,7 @@ The values live in `src/data/theme/`; this file explains how they fit together. 
 Three layers, each built only on the one before it:
 
 1. **Palettes**: ten shades a hue, `50` lightest to `900` darkest. `slate`, `pink` and `orange` are this site's; `base` and `sky` are Newline's.
-2. **Primitives**: `bg.0`–`4`, `ink.0`–`4`, `divider.0`–`2`, and a `highlight` in each. Themes and looks change these.
+2. **Primitives**: `bg.0`–`4`, `ink.0`–`4`, `divider.0`–`2`, and a `highlight` in each. Looks change these.
 3. **System tokens**: named for role, component, variant and state, as in `bg.field.pressed` or `ink.button.secondary.default`. Components use only these.
 
 - **Roles** are `bg` (what things stand on), `ink` (text and icons), `border` and `outline`.
@@ -30,7 +30,9 @@ The canvas is `bg.0` and a sheet (dialog, popover, toolbar, panel) is `bg.1`. Wh
 
 ## Looks
 
-`current` is slate greys, pink in light and orange in dark, Switzer and hairline dividers. `newline` is neutral greys, a blue highlight, Overused Grotesk with EB Garamond for prose, 1px dividers and squircle corners. `<html data-look="newline">` picks the second; `?look=newline` sets it for the tab and `?look=current` takes it off.
+The site is light only: it has no dark theme, and `color-scheme` keeps a browser from making one.
+
+`current` is slate greys, a pink highlight, Switzer and hairline dividers. `newline` is neutral greys, a blue highlight, Overused Grotesk with EB Garamond for prose, 1px dividers and squircle corners. `<html data-look="newline">` picks the second; `?look=newline` sets it for the tab and `?look=current` takes it off.
 
 ## Type
 

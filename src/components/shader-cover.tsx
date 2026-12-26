@@ -12,16 +12,14 @@ import { MAX_PIXELS, ShaderStage } from "@/components/shaders/shader-stage";
 import { useReducedMotion } from "@/components/shaders/use-shader-policy";
 import { useFirstFoldSettled } from "@/hooks/use-first-fold-settled";
 import { useNearView } from "@/hooks/use-near-view";
-import { useThemeToggle } from "@/hooks/use-theme-toggle";
 import { shaderZoom } from "@/utils/shader-zoom";
 import type { DemoFrameAspectRatio } from "@/utils/demo-frame-sizing";
 
-// The preset's ground per theme in CSS: `isDark` is false until mounted, and this shows before the first frame.
+// The preset's ground, which shows before the first frame.
 const groundStyle = css({
   position: "absolute",
   inset: 0,
-  backgroundColor: "var(--shader-ground-light)",
-  _dark: { backgroundColor: "var(--shader-ground-dark)" },
+  backgroundColor: "var(--shader-ground)",
 });
 
 const zoomedStyle = css({
@@ -50,10 +48,9 @@ export function ShaderCover({ preset, aspect }: ShaderCoverProps) {
   const near = useNearView(groundRef);
   const settled = useFirstFoldSettled();
   const [size, setSize] = useState<{ width: number; height: number } | null>(null);
-  const { isDark } = useThemeToggle();
   const reducedMotion = useReducedMotion();
   const { settings } = preset;
-  const palette = paletteFor(settings, isDark ? "dark" : "light");
+  const palette = paletteFor(settings);
   const params = shaderParamsFor(settings, aspect);
 
   useEffect(() => {
@@ -75,8 +72,7 @@ export function ShaderCover({ preset, aspect }: ShaderCoverProps) {
       className={groundStyle}
       style={
         {
-          "--shader-ground-light": settings.colorBack?.light,
-          "--shader-ground-dark": settings.colorBack?.dark,
+          "--shader-ground": palette.colorBack,
         } as CSSProperties
       }
     >

@@ -10,7 +10,6 @@ import { IosFocusZoomGuard } from "@/components/ios-focus-zoom-guard";
 import { SiteStyles } from "@/components/site-styles";
 import { AdminLoginBootstrap } from "@/components/admin-login-bootstrap";
 import { CommandPalette } from "@/components/command-palette";
-import { ThemeProvider } from "@/components/theme-provider";
 import { AUTHOR, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "@/data/site";
 import { siteCard } from "@/lib/post-metadata";
 import { SITE_URL } from "@/lib/site-url";
@@ -71,9 +70,6 @@ export const metadata: Metadata = {
   ...siteCard(SITE_DESCRIPTION),
 };
 
-// Sets data-theme from the persisted mode before first paint.
-const themeScript = `(function(){try{var s=localStorage.getItem('theme');var m=s?JSON.parse(s).state?.mode:'system';var t=m==='dark'?'dark':m==='light'?'light':window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}})()`;
-
 // Puts Newline's look on from `?look=newline` before first paint, kept for the tab until `?look=current`.
 const lookScript = `(function(){try{var l=new URLSearchParams(location.search).get('look');if(l)sessionStorage.setItem('look',l);if((l||sessionStorage.getItem('look'))==='newline')document.documentElement.setAttribute('data-look','newline')}catch(e){}})()`;
 
@@ -89,11 +85,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        {/* Raw inline script: next/script's beforeInteractive runs too late to prevent a theme flash. */}
-        <script
-          suppressHydrationWarning
-          dangerouslySetInnerHTML={{ __html: themeScript }}
-        />
+        {/* Raw inline script: next/script's beforeInteractive runs too late to prevent a flash of the other look. */}
         <script
           suppressHydrationWarning
           dangerouslySetInnerHTML={{ __html: lookScript }}
@@ -110,7 +102,6 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <ThemeProvider />
         <ContentSyncProvider />
         <KeyboardFocusProvider />
         <IosFocusZoomGuard />

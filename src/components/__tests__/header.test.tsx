@@ -10,12 +10,6 @@ vi.mock("next/navigation", () => ({
   usePathname: () => mockPathname(),
 }));
 
-// jsdom has no matchMedia; the theme toggle resolves `system` mode through it.
-Object.defineProperty(window, "matchMedia", {
-  writable: true,
-  value: vi.fn().mockReturnValue({ matches: false }),
-});
-
 /** Claim the field the shortcut's platform detection reads first. */
 function stubPlatform(platform: string) {
   Object.defineProperty(navigator, "userAgentData", {
@@ -34,21 +28,21 @@ describe("Header", () => {
     delete (navigator as { userAgentData?: unknown }).userAgentData;
   });
 
-  it("holds only the menu and the theme toggle on the home page, no logo", () => {
+  it("holds only the menu on the home page, no logo", () => {
     render(<Header />);
     expect(screen.getByRole("banner")).toBeDefined();
-    expect(screen.getByRole("button", { name: "Menu" })).toBeDefined();
+    expect(screen.getAllByRole("button")).toEqual([
+      screen.getByRole("button", { name: "Menu" }),
+    ]);
     expect(document.querySelector("img")).toBeNull();
     expect(screen.queryByText("DESIGNER • BUILDER • ENGINEER •")).toBeNull();
   });
 
-  it("draws the menu and the theme toggle as tertiary circles", () => {
+  it("draws the menu as a tertiary circle", () => {
     render(<Header />);
-    for (const name of ["Menu", "Dark theme"]) {
-      const cls = screen.getByRole("button", { name }).className;
-      expect(cls).toContain("shape_circle");
-      expect(cls).toContain("emphasis_tertiary");
-    }
+    const cls = screen.getByRole("button", { name: "Menu" }).className;
+    expect(cls).toContain("shape_circle");
+    expect(cls).toContain("emphasis_tertiary");
   });
 
   it("asks for the command palette when the menu button is pressed", () => {

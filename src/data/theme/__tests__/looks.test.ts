@@ -15,10 +15,10 @@ const at = (path: string) =>
       semanticTokens.colors as unknown as Tree,
     ).value;
 
-/** Follows a token to the palette step it lands on in one look and theme. */
+/** Follows a token to the palette step it lands on in one look. */
 function resolve(
   path: string,
-  look: "base" | "_dark" | "_newline" | "_newlineDark",
+  look: "base" | "_newline",
 ): string {
   const value = at(path) as string | Record<string, string>;
   const own = typeof value === "string" ? value : value[look];
@@ -28,11 +28,6 @@ function resolve(
     ? reference
     : resolve(reference, look);
 }
-
-const LOOKS = {
-  current: ["base", "_dark"],
-  newline: ["_newline", "_newlineDark"],
-} as const;
 
 describe("the palettes", () => {
   it("hold ten steps each", () => {
@@ -56,39 +51,37 @@ describe("the palettes", () => {
 
 describe("the looks", () => {
   it("draws Newline's in its greys and blue alone", () => {
-    for (const look of LOOKS.newline) {
-      for (const name of [
-        "bg.0",
-        "bg.1",
-        "bg.2",
-        "bg.3",
-        "bg.4",
-        "ink.0",
-        "ink.1",
-        "ink.2",
-        "ink.3",
-        "ink.4",
-      ]) {
-        expect(resolve(name, look)).toMatch(/^base\./);
-      }
-      for (const name of [
-        "bg.highlight",
-        "ink.highlight",
-        "divider.highlight",
-      ]) {
-        expect(resolve(name, look)).toMatch(/^sky\./);
-      }
-      expect(at("bg.emphasis")[look as never]).not.toMatch(/pink|orange/);
+    const look = "_newline";
+    for (const name of [
+      "bg.0",
+      "bg.1",
+      "bg.2",
+      "bg.3",
+      "bg.4",
+      "ink.0",
+      "ink.1",
+      "ink.2",
+      "ink.3",
+      "ink.4",
+    ]) {
+      expect(resolve(name, look)).toMatch(/^base\./);
     }
+    for (const name of [
+      "bg.highlight",
+      "ink.highlight",
+      "divider.highlight",
+    ]) {
+      expect(resolve(name, look)).toMatch(/^sky\./);
+    }
+    expect(at("bg.emphasis")[look as never]).not.toMatch(/pink|orange/);
   });
 
-  it("keeps the current look's pink in light and orange in dark", () => {
+  it("keeps the current look's pink", () => {
     expect(resolve("ink.accent.default", "base")).toBe("pink.400");
-    expect(resolve("ink.accent.default", "_dark")).toBe("orange.200");
     expect(resolve("outline.focus", "base")).toBe("pink.400");
   });
 
-  it.each(Object.values(LOOKS).flat())(
+  it.each(["base", "_newline"] as const)(
     "steps the surfaces apart in %s",
     (look) => {
       const steps = ["bg.0", "bg.1", "bg.2", "bg.3", "bg.4"].map((name) =>

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { MediaNodeSchema } from "@/domain/nodes";
+import { MediaNodeSchema, type MediaNode } from "@/domain/nodes";
 import { sitePathTitle } from "@/data/site-paths";
 
 // Validates a link card's `Component.props`. Every field is optional: a placed,
@@ -22,13 +22,17 @@ export const LinkCardToneSchema = z.enum(["light", "dark"]);
 
 export type LinkCardTone = z.infer<typeof LinkCardToneSchema>;
 
-/** `dark` falls back to `light` when absent. */
+/** `light` is the picture; `dark` is one stored for the dark theme the site had, shown only where it is alone. */
 export const LinkCardMediaSchema = z.object({
   light: MediaNodeSchema.optional(),
   dark: MediaNodeSchema.optional(),
 });
 
 export type LinkCardMedia = z.infer<typeof LinkCardMediaSchema>;
+
+export function cardPicture(media: LinkCardMedia | undefined): MediaNode | null {
+  return media?.light ?? media?.dark ?? null;
+}
 
 /**
  * `shader` is a published shader preset's id; it plays in place of the pictures, which are kept. `icons` plays the
@@ -41,7 +45,7 @@ export const LinkCardCoverSchema = LinkCardMediaSchema.extend({
 
 export type LinkCardCover = z.infer<typeof LinkCardCoverSchema>;
 
-/** `tone` pins the caption to one theme: the picture under it doesn't follow the page's. */
+/** `tone` sets the caption light or dark, to suit the picture under it. */
 export const LinkCardContentSchema = z.object({
   title: z.string().optional(),
   /** The line above the title. */

@@ -22,8 +22,7 @@ import { PresetsPane } from "./presets-pane";
 import { ShaderStage } from "@/components/shaders/shader-stage";
 import { useDraftHistory } from "./use-draft-history";
 import { MenuButton } from "@/components/menu-button";
-import { ThemeToggleButton } from "@/components/theme-toggle";
-import { useThemeToggle } from "@/hooks/use-theme-toggle";
+import { WeatherBadge } from "@/components/weather-badge";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/input/field";
 import { Slider } from "@/components/ui/input/slider";
@@ -39,8 +38,6 @@ import RightSidebarIcon from "@/assets/icons/right-sidebar.svg";
 import PublishIcon from "@/assets/icons/publish.svg";
 import ResetIcon from "@/assets/icons/reset.svg";
 import TrashIcon from "@/assets/icons/trash.svg";
-import DarkIcon from "@/assets/icons/dark.svg";
-import LightIcon from "@/assets/icons/light.svg";
 import UnpublishIcon from "@/assets/icons/unpublish.svg";
 import {
   SHADER_IDS,
@@ -59,7 +56,6 @@ import {
   SHADER_PRESET_PREVIEW_PX,
   shaderParamsFor,
   type ShaderPresetSettings,
-  type ShaderPresetTheme,
   type ThemedColor,
 } from "@/domain/shader-preset";
 import { ASPECT_RATIOS } from "@/utils/demo-frame-sizing";
@@ -185,13 +181,6 @@ const shaderPresetStyle = css({
   // No ground of its own: a transparent `colorBack` must show the page.
 });
 
-const chromeEndStyle = css({
-  display: "flex",
-  alignItems: "center",
-  gap: "md",
-  justifySelf: "end",
-});
-
 const sheetOnlyIconStyle = css({
   display: "none",
   _bottomSheet: { display: "block" },
@@ -269,20 +258,6 @@ export function ShaderPlayground({ preset }: { preset?: OpenedShaderPreset }) {
   const savedShaderPresetId = useShaderPresetDraftStore((draft) => draft.shaderPresetId);
   const publishedAt = useShaderPresetDraftStore((draft) => draft.publishedAt);
   const isDirty = useShaderPresetDraftStore((draft) => draft.isDirty);
-
-  // `null` follows the site: `useThemeToggle` reports light until hydrated, so seeding from it would latch that.
-  const { isDark } = useThemeToggle();
-  const pageTheme: ShaderPresetTheme = isDark ? "dark" : "light";
-  const [groundOverride, setGroundOverride] = useState<ShaderPresetTheme | null>(null);
-
-  // Released during render when the site's theme moves; an effect would flash the stale ground.
-  const [lastPageTheme, setLastPageTheme] = useState(pageTheme);
-  if (lastPageTheme !== pageTheme) {
-    setLastPageTheme(pageTheme);
-    setGroundOverride(null);
-  }
-
-  const ground = groundOverride ?? pageTheme;
 
   // Asked of the draft, never the route: the server render has the route's preset but an unseeded draft.
   const [settled, setSettled] = useState(false);
@@ -410,16 +385,16 @@ export function ShaderPlayground({ preset }: { preset?: OpenedShaderPreset }) {
     setParamInStore(key, value);
   }
 
-  // Each colour is a light/dark pair; an edit writes only the half on screen.
-  const onGround = (color: ThemedColor, value: string): ThemedColor => ({
+  // Each colour is stored as a light and dark pair, and only the light half is drawn. An edit leaves the other alone.
+  const withLight = (color: ThemedColor, light: string): ThemedColor => ({
     ...color,
-    [ground]: value,
+    light,
   });
 
   const setRampColor = (index: number, value: string) =>
     setColorsInStore(
       state.colors.map((color, i) =>
-        i === index ? onGround(color, value) : color,
+        i === index ? withLight(color, value) : color,
       ),
     );
 
@@ -436,7 +411,7 @@ export function ShaderPlayground({ preset }: { preset?: OpenedShaderPreset }) {
   const removeRampColor = (index: number) =>
     setColorsInStore(state.colors.filter((_, i) => i !== index));
 
-  const palette = paletteFor(state, ground);
+  const palette = paletteFor(state);
 
   function renderControl(control: ControlSpec) {
     if (control.kind === "toggle") {
@@ -528,10 +503,7 @@ export function ShaderPlayground({ preset }: { preset?: OpenedShaderPreset }) {
 
         <div className={canvasChromeStyle}>
           <MenuButton />
-
-          <div className={chromeEndStyle}>
-            <ThemeToggleButton />
-          </div>
+          <WeatherBadge />
         </div>
 
         {dismissed && (
@@ -662,24 +634,6 @@ export function ShaderPlayground({ preset }: { preset?: OpenedShaderPreset }) {
                 onAdd={addRampColor}
                 onRemove={removeRampColor}
               />
-              <Button
-                variant="icon"
-                aria-label={
-                  ground === "dark"
-                    ? "Show the light colours"
-                    : "Show the dark colours"
-                }
-                onClick={() =>
-                  setGroundOverride(ground === "dark" ? "light" : "dark")
-                }
-              >
-                {ground === "dark" ? <LightIcon /> : <DarkIcon />}
-                <Button.Tooltip>
-                  <Tooltip.Text>
-                    {ground === "dark" ? "Light colours" : "Dark colours"}
-                  </Tooltip.Text>
-                </Button.Tooltip>
-              </Button>
             </Field>
 
             {extraColorRows(spec).map((row) => (
@@ -696,7 +650,7 @@ export function ShaderPlayground({ preset }: { preset?: OpenedShaderPreset }) {
                     const { key } = row.colors[index];
                     setExtraColorInStore(
                       key,
-                      onGround(state.extraColors[key], value),
+                      withLight(state.extraColors[key], value),
                     );
                   }}
                 />
@@ -712,7 +666,7 @@ export function ShaderPlayground({ preset }: { preset?: OpenedShaderPreset }) {
                   values={[palette.colorBack ?? "#000000FF"]}
                   onValueChange={(_, value) =>
                     setColorBackInStore(
-                      onGround(state.colorBack ?? { light: value, dark: value }, value),
+                      withLight(state.colorBack ?? { light: value, dark: value }, value),
                     )
                   }
                 />

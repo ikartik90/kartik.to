@@ -924,10 +924,10 @@ describe("HomeGrid — link cards", () => {
       await user.click(screen.getByRole("button", { name: `Add ${section}` }));
     };
 
-    it("asks for pictures when a theme slot is being filled", async () => {
+    it("asks for pictures when the picture is being filled", async () => {
       const user = userEvent.setup();
       await openSection(user, "media");
-      await user.click(screen.getByRole("button", { name: "Add light media" }));
+      await user.click(screen.getByRole("button", { name: "Add media" }));
       expect(screen.getByTestId("library:media")).toBeTruthy();
       expect(screen.queryByTestId("library:document")).toBeNull();
     });
@@ -941,16 +941,16 @@ describe("HomeGrid — link cards", () => {
       expect(screen.queryByTestId("library:media")).toBeNull();
     });
 
-    it("puts the picked file in the slot that asked for it", async () => {
+    it("puts the picked file in the card", async () => {
       const user = userEvent.setup();
       await openSection(user, "media");
-      await user.click(screen.getByRole("button", { name: "Add dark media" }));
+      await user.click(screen.getByRole("button", { name: "Add media" }));
       await user.click(screen.getByTestId("library:media"));
 
       expect(
         useGridDraftStore.getState().props["component:c1"]?.media,
       ).toEqual({
-        dark: {
+        light: {
           type: "media",
           kind: "image",
           src: "https://cdn.test/media/uuid-picked.png",
@@ -1066,17 +1066,16 @@ describe("HomeGrid — a post's card", () => {
     expect(actions.saveGridLayout).not.toHaveBeenCalled();
   });
 
-  it("puts the picked file in the slot that asked for it", async () => {
+  it("puts the picked file in the card", async () => {
     const user = userEvent.setup();
     render(<HomeGrid cards={[pictured("a")]} editable />);
     await user.click(customize()[0]);
     await user.click(screen.getByRole("button", { name: "Add media" }));
-    await user.click(screen.getByRole("button", { name: "Add dark media" }));
+    await user.click(screen.getByRole("button", { name: "Change media" }));
     await user.click(screen.getByTestId("library:media"));
 
     expect(useGridDraftStore.getState().cards["post:a"]?.media).toEqual({
-      light: first,
-      dark: {
+      light: {
         type: "media",
         kind: "image",
         src: "https://cdn.test/media/uuid-picked.png",

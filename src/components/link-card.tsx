@@ -1,4 +1,3 @@
-import { css } from "../../styled-system/css";
 import { linkCard } from "../../styled-system/recipes";
 import { Typography } from "./ui/typography";
 import { BackgroundEffectLayer } from "@/components/background-effect";
@@ -13,10 +12,6 @@ import type { LinkCardTone } from "@/domain/link-card";
 import type { MediaNode } from "@/domain/nodes";
 import type { ShaderPresetContent } from "@/domain/shader-preset";
 
-// CSS, not a JS theme read: the card renders on the server, where the theme is unknown.
-const lightOnlyStyle = css({ _dark: { display: "none" } });
-const darkOnlyStyle = css({ display: "none", _dark: { display: "block" } });
-
 export interface LinkCardProps {
   /** Absent renders a plain box, not an anchor with an empty href. */
   href?: string;
@@ -29,15 +24,13 @@ export interface LinkCardProps {
   /** Accessible name for a card with no title; ignored when there is one. */
   label?: string;
   cover?: MediaNode | null;
-  /** The picture shown instead in the dark theme. */
-  coverDark?: MediaNode | null;
   /** Plays in place of the pictures. */
   shader?: ShaderPresetContent | null;
   /** Played on cubes in place of the pictures, when there are any. */
   icons?: CoverIcon[];
   /** Defaults to whether there is a picture. */
   scrim?: boolean;
-  /** Pins the band's theme; absent follows the reader's. */
+  /** Light or dark words and band; absent is light. */
   tone?: LinkCardTone;
   newTab?: boolean;
   /** False also takes the link out of the tab order. */
@@ -56,7 +49,6 @@ export function LinkCard({
   meta,
   label,
   cover,
-  coverDark,
   shader,
   icons,
   scrim,
@@ -69,7 +61,7 @@ export function LinkCard({
   const styles = linkCard({ aspect, tone, stretch, tiled });
 
   const playsIcons = Boolean(icons?.length);
-  const covered = Boolean(cover || coverDark || shader || playsIcons);
+  const covered = Boolean(cover || shader || playsIcons);
   const captioned = Boolean(title || meta);
   const grounded = scrim ?? covered;
 
@@ -92,20 +84,7 @@ export function LinkCard({
         ) : shader ? (
           <ShaderCover preset={shader} aspect={aspect} />
         ) : (
-          <>
-            <CardCover
-              media={cover}
-              styles={styles}
-              className={coverDark ? lightOnlyStyle : undefined}
-            />
-            {coverDark && (
-              <CardCover
-                media={coverDark}
-                styles={styles}
-                className={cover ? darkOnlyStyle : undefined}
-              />
-            )}
-          </>
+          <CardCover media={cover} styles={styles} />
         )}
       </div>
       {/* Frosting before wash: a backdrop filter only blurs what has painted beneath it. */}
@@ -140,11 +119,9 @@ export function LinkCard({
 function CardCover({
   media,
   styles,
-  className,
 }: {
   media: MediaNode | null | undefined;
   styles: ReturnType<typeof linkCard>;
-  className?: string;
 }) {
   if (!media) return null;
   return (
@@ -153,12 +130,10 @@ function CardCover({
         <BackgroundEffectLayer
           lazy
           effect={media.backgroundEffect}
-          className={`${styles.backgroundEffect}${className ? ` ${className}` : ""}`}
+          className={styles.backgroundEffect}
         />
       )}
-      <div
-        className={`${styles.mediaFrame}${className ? ` ${className}` : ""}`}
-      >
+      <div className={styles.mediaFrame}>
         <LazyMedia
           src={media.src}
           alt=""

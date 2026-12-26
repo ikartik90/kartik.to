@@ -30,14 +30,12 @@ const ShaderPresetColorSchema = z
     (value.length === 7 ? `${value}FF` : value).toUpperCase(),
   );
 
-/** A bare string becomes the same colour on both themes. */
+/** A bare string becomes the same colour in both halves. */
 const ThemedColorSchema = z.preprocess(
   (value) =>
     typeof value === "string" ? { light: value, dark: value } : value,
   z.object({ light: ShaderPresetColorSchema, dark: ShaderPresetColorSchema }),
 );
-
-export type ShaderPresetTheme = "light" | "dark";
 
 export interface ThemedColor {
   light: string;
@@ -326,18 +324,15 @@ export interface ShaderPresetPalette {
   extraColors: Record<string, string>;
 }
 
-/** `colorBack` stays absent (not undefined) so the result spreads onto optional props. */
-export function paletteFor(
-  settings: ShaderPresetSettings,
-  theme: ShaderPresetTheme,
-): ShaderPresetPalette {
+/** The light half of each colour. `colorBack` stays absent (not undefined) so the result spreads onto optional props. */
+export function paletteFor(settings: ShaderPresetSettings): ShaderPresetPalette {
   return {
-    colors: settings.colors.map((color) => color[theme]),
-    ...(settings.colorBack ? { colorBack: settings.colorBack[theme] } : {}),
+    colors: settings.colors.map((color) => color.light),
+    ...(settings.colorBack ? { colorBack: settings.colorBack.light } : {}),
     extraColors: Object.fromEntries(
       Object.entries(settings.extraColors).map(([key, color]) => [
         key,
-        color[theme],
+        color.light,
       ]),
     ),
   };

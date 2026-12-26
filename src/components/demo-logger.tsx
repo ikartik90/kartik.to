@@ -84,16 +84,6 @@ const illustrationImageStyle = css({
   outlineWidth: "0",
 });
 
-const illustrationForDarkUiStyle = css({
-  display: "none",
-  _dark: { display: "block" },
-});
-
-const illustrationForLightUiStyle = css({
-  display: "block",
-  _dark: { display: "none" },
-});
-
 const emptyMessageStyle = css({
   textStyle: "bodySmall",
   color: "ink.paragraph",
@@ -175,20 +165,7 @@ export function DemoLogger({
                   alt=""
                   fill
                   sizes="125px"
-                  className={cx(
-                    illustrationForLightUiStyle,
-                    illustrationImageStyle,
-                  )}
-                />
-                <Image
-                  src="/assets/terminal-light.png"
-                  alt=""
-                  fill
-                  sizes="125px"
-                  className={cx(
-                    illustrationForDarkUiStyle,
-                    illustrationImageStyle,
-                  )}
+                  className={illustrationImageStyle}
                 />
               </div>
               <p className={emptyMessageStyle}>{emptyMessage}</p>

@@ -4,22 +4,9 @@
  */
 export const LOOK_CONDITIONS = {
   newline: '[data-look="newline"] &',
-  // Two attributes, so it outranks both `_dark` and `_newline`.
-  newlineDark: '[data-look="newline"][data-theme="dark"] &',
 };
 
-type LightDark = readonly [light: string, dark: string];
-
-/** A value for each look, in light and in dark. */
-export const byLook = (current: LightDark, newline: LightDark) => ({
-  value: {
-    base: current[0],
-    _dark: current[1],
-    _newline: newline[0],
-    _newlineDark: newline[1],
-  },
+/** A value for each look. */
+export const byLook = (current: string, newline: string) => ({
+  value: { base: current, _newline: newline },
 });
-
-/** A value for each look, the same in light and dark. */
-export const byLookOnly = (current: string, newline: string) =>
-  byLook([current, current], [newline, newline]);

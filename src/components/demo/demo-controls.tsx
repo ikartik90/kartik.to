@@ -42,7 +42,7 @@ const demoFrameControlsStyle = css({
   display: "flex",
   alignItems: "center",
   gap: "sm",
-  // `icon` buttons inherit colour; this is the calendar chevrons' pair, right in both themes.
+  // `icon` buttons inherit colour; this is the calendar chevrons' pair.
   color: "ink.field.default",
   opacity: 0,
   transition: "opacity 150ms ease",

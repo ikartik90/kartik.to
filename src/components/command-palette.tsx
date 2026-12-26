@@ -22,7 +22,6 @@ import {
 import { useCommandPalette } from "@/hooks/use-command-palette";
 import { useHasCursor } from "@/hooks/use-has-cursor";
 import { useShortcutLabel } from "@/hooks/use-shortcut-label";
-import { OFFER } from "@/components/theme-toggle";
 import { subscribeCommandPalette } from "@/utils/command-palette-channel";
 import { takePaletteIntent } from "@/utils/palette-intent";
 import { parseCommandLine } from "@/utils/palette-command";
@@ -34,8 +33,6 @@ import type { PostCategory } from "@/domain/post";
 import { hasShortcutModifier } from "@/utils/keyboard-shortcut";
 import SearchIcon from "@/assets/icons/search.svg";
 import CrossIcon from "@/assets/icons/cross.svg";
-import DarkIcon from "@/assets/icons/dark.svg";
-import LightIcon from "@/assets/icons/light.svg";
 import EditIcon from "@/assets/icons/edit.svg";
 import MetadataIcon from "@/assets/icons/metadata.svg";
 import WriteIcon from "@/assets/icons/write.svg";
@@ -177,7 +174,6 @@ export function CommandPalette() {
 
   const {
     isAdmin,
-    isDark,
     handleNewWidget,
     handleUnpublish,
     isPublished,
@@ -187,7 +183,6 @@ export function CommandPalette() {
     currentDraft,
     backTarget,
     handleBack,
-    handleThemeToggle,
     shaders,
     handleOpenShader,
     handleIconsPlayground,
@@ -549,21 +544,6 @@ export function CommandPalette() {
                     ))}
                   </Command.Group>
                 )}
-
-                <Command.Group className={groupStyle}>
-                  <div className={groupHeadingStyle}>Settings</div>
-                  <Command.Item
-                    className={itemStyle}
-                    onSelect={handleThemeToggle}
-                  >
-                    {isDark ? (
-                      <LightIcon className={iconStyle} />
-                    ) : (
-                      <DarkIcon className={iconStyle} />
-                    )}
-                    {isDark ? OFFER.light : OFFER.dark}
-                  </Command.Item>
-                </Command.Group>
               </>
             )}
           </Command.List>

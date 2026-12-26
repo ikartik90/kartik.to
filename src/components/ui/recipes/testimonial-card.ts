@@ -156,7 +156,6 @@ export const testimonialCard = defineSlotRecipe({
       backgroundImage: GRAIN,
       mixBlendMode: "soft-light",
       opacity: 0.6,
-      _dark: { opacity: 0.3 },
     },
   },
   variants: {

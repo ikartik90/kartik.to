@@ -13,7 +13,6 @@ import { useReducedMotion } from "@/components/shaders/use-shader-policy";
 import type { ReelPreset } from "@/components/shader-preset-reel-presets";
 import { useFirstFoldSettled } from "@/hooks/use-first-fold-settled";
 import { useNearView } from "@/hooks/use-near-view";
-import { useThemeToggle } from "@/hooks/use-theme-toggle";
 import type { DemoFrameAspectRatio } from "@/utils/demo-frame-sizing";
 
 // One layer per distinct shader, mounted for the reel's life: re-keying one mount would spend a
@@ -107,8 +106,6 @@ export function ShaderPresetReelPlayer({
   presets,
   aspect = DEFAULT_SHADER_PRESET_ASPECT,
 }: ShaderPresetReelPlayerProps) {
-  const { isDark } = useThemeToggle();
-  const theme = isDark ? "dark" : "light";
   const reducedMotion = useReducedMotion();
   const [state, setState] = useState<ReelState>(REEL_START);
   // Each layer is a WebGL context, so none is made until the reel comes near the screen, after the first fold.
@@ -131,7 +128,7 @@ export function ShaderPresetReelPlayer({
     <div ref={reel} className={reelStyle} aria-hidden>
       {due && reelLayers(presets, state).map((layer) => {
         const preset = presets[layer.presetIndex];
-        const palette = paletteFor(preset.settings, theme);
+        const palette = paletteFor(preset.settings);
         return (
           <div
             key={layer.shaderId}

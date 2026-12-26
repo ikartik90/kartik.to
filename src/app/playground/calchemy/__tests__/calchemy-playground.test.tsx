@@ -76,13 +76,10 @@ describe("CalchemyPlayground", () => {
     expect(months.slice(3, 6)).toEqual(quarter);
   });
 
-  it("carries the site's menu and theme controls", async () => {
+  it("carries the site's menu", async () => {
     await renderPlayground();
 
     expect(screen.getByRole("button", { name: "Menu" })).toBeTruthy();
-    expect(
-      screen.getByRole("button", { name: /^(Light|Dark) theme$/ }),
-    ).toBeTruthy();
   });
 
   it("offers no chevrons — scrolling is how the months move", async () => {

@@ -38,13 +38,13 @@ const preset = (id: string, shaderId = "cosmicTrack", updatedAt = "2026-01-01") 
 describe("thumbnailKey", () => {
   it("changes when the preset is edited", () => {
     expect(
-      thumbnailKey(preset("a", "cosmicTrack", "2026-01-01"), "light"),
-    ).not.toBe(thumbnailKey(preset("a", "cosmicTrack", "2026-02-02"), "light"));
+      thumbnailKey(preset("a", "cosmicTrack", "2026-01-01")),
+    ).not.toBe(thumbnailKey(preset("a", "cosmicTrack", "2026-02-02")));
   });
 
   it("is stable for the same preset at the same edit", () => {
-    expect(thumbnailKey(preset("a", "cosmicTrack"), "light")).toBe(
-      thumbnailKey(preset("a", "cosmicTrack"), "light"),
+    expect(thumbnailKey(preset("a", "cosmicTrack"))).toBe(
+      thumbnailKey(preset("a", "cosmicTrack")),
     );
   });
 });
@@ -59,7 +59,6 @@ describe("captureOrder", () => {
         preset("d", "otherShader"),
       ],
       new Set(),
-      "light",
     );
     expect(order.map((p) => p.shaderId)).toEqual([
       "cosmicTrack",
@@ -73,8 +72,7 @@ describe("captureOrder", () => {
     const done = preset("a", "cosmicTrack");
     const order = captureOrder(
       [done, preset("b", "otherShader")],
-      new Set([thumbnailKey(done, "light")]),
-      "light",
+      new Set([thumbnailKey(done)]),
     );
     expect(order.map((p) => p.id)).toEqual(["b"]);
   });
@@ -84,8 +82,7 @@ describe("captureOrder", () => {
     expect(
       captureOrder(
         presets,
-        new Set(presets.map((preset) => thumbnailKey(preset, "light"))),
-        "light",
+        new Set(presets.map((preset) => thumbnailKey(preset))),
       ),
     ).toEqual([]);
   });
@@ -110,7 +107,7 @@ describe("ShaderPresetThumbnails", () => {
     render(
       <ShaderPresetThumbnails
         presets={presets}
-        theme="light"
+       
         onCaptured={(key, url) => {
           captured[key] = url;
         }}
@@ -120,39 +117,17 @@ describe("ShaderPresetThumbnails", () => {
     await waitFor(() => expect(Object.keys(captured)).toHaveLength(2), {
       timeout: 3000,
     });
-    expect(captured[thumbnailKey(presets[0], "light")]).toContain("cosmicTrack");
-    expect(captured[thumbnailKey(presets[1], "light")]).toContain("cosmicTrack");
-    expect(thumbnailKey(presets[0], "light")).not.toBe(
-      thumbnailKey(presets[1], "light"),
+    expect(captured[thumbnailKey(presets[0])]).toContain("cosmicTrack");
+    expect(captured[thumbnailKey(presets[1])]).toContain("cosmicTrack");
+    expect(thumbnailKey(presets[0])).not.toBe(
+      thumbnailKey(presets[1]),
     );
-  });
-
-  // Asserts both keys: a capture writing both would hide the fault.
-  it("files a picture under the ground it was drawn on", async () => {
-    const captured: Record<string, string> = {};
-    const presets = [preset("a")];
-
-    render(
-      <ShaderPresetThumbnails
-        presets={presets}
-        theme="dark"
-        onCaptured={(key, url) => {
-          captured[key] = url;
-        }}
-      />,
-    );
-
-    await waitFor(() => expect(Object.keys(captured)).toHaveLength(1), {
-      timeout: 3000,
-    });
-    expect(captured[thumbnailKey(presets[0], "dark")]).toContain("cosmicTrack");
-    expect(captured[thumbnailKey(presets[0], "light")]).toBeUndefined();
   });
 
   it("unmounts itself once there is nothing left to capture", async () => {
     const presets = [preset("a", "cosmicTrack")];
     const { container } = render(
-      <ShaderPresetThumbnails presets={presets} theme="light" onCaptured={() => {}} />,
+      <ShaderPresetThumbnails presets={presets} onCaptured={() => {}} />,
     );
 
     expect(container.querySelector("canvas")).not.toBeNull();
@@ -166,13 +141,13 @@ describe("ShaderPresetThumbnails", () => {
     const onCaptured = vi.fn();
 
     const first = render(
-      <ShaderPresetThumbnails presets={presets} theme="light" onCaptured={onCaptured} />,
+      <ShaderPresetThumbnails presets={presets} onCaptured={onCaptured} />,
     );
     await waitFor(() => expect(onCaptured).toHaveBeenCalledOnce());
     first.unmount();
 
     const { container } = render(
-      <ShaderPresetThumbnails presets={presets} theme="light" onCaptured={vi.fn()} />,
+      <ShaderPresetThumbnails presets={presets} onCaptured={vi.fn()} />,
     );
     expect(container.querySelector("canvas")).toBeNull();
   });

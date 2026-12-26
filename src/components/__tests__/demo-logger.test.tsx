@@ -59,9 +59,6 @@ describe("DemoLogger", () => {
     expect(
       document.querySelector('img[src="/assets/terminal-dark.png"]'),
     ).toBeDefined();
-    expect(
-      document.querySelector('img[src="/assets/terminal-light.png"]'),
-    ).toBeDefined();
   });
 
   it("renders custom empty copy from props", () => {

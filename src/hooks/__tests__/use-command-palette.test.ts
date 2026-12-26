@@ -17,11 +17,6 @@ vi.mock("@/lib/auth/client", () => ({
   authClient: { useSession: () => mockUseSession() },
 }));
 
-const mockSetMode = vi.fn();
-vi.mock("@/store/theme", () => ({
-  useThemeStore: () => ({ mode: "light", setMode: mockSetMode }),
-}));
-
 const mockPathname = vi.fn<() => string>().mockReturnValue("/");
 const mockPush = vi.fn<() => void>();
 const mockReplace = vi.fn<() => void>();
@@ -105,7 +100,6 @@ describe("useCommandPalette", () => {
 
   beforeEach(() => {
     close = vi.fn<() => void>();
-    mockSetMode.mockClear();
     mockPush.mockClear();
     mockReplace.mockClear();
     mockRefresh.mockClear();
@@ -1117,20 +1111,6 @@ describe("useCommandPalette", () => {
       const { saveGridLayout } = await import("@/app/actions/grid");
       expect(useGridDraftStore.getState().inserts).toEqual([]);
       expect(saveGridLayout).not.toHaveBeenCalled();
-    });
-  });
-
-  describe("handleThemeToggle", () => {
-    it("calls setMode('dark') when currently in light mode", () => {
-      const { result } = renderHook(() => useCommandPalette(close));
-      act(() => result.current.handleThemeToggle());
-      expect(mockSetMode).toHaveBeenCalledWith("dark");
-    });
-
-    it("calls close after toggling", () => {
-      const { result } = renderHook(() => useCommandPalette(close));
-      act(() => result.current.handleThemeToggle());
-      expect(close).toHaveBeenCalledOnce();
     });
   });
 

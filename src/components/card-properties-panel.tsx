@@ -14,11 +14,12 @@ import { ImageInput } from "@/components/ui/input/image-input";
 import { Typography } from "@/components/ui/typography";
 import { SHADER_SPECS } from "@/data/shader-specs";
 import { SITE_PATHS, shaderPresetPath } from "@/data/site-paths";
-import type {
-  LinkCardConfig,
-  LinkCardMedia,
-  LinkCardTone,
-  LinkTargetKind,
+import {
+  cardPicture,
+  type LinkCardConfig,
+  type LinkCardMedia,
+  type LinkCardTone,
+  type LinkTargetKind,
 } from "@/domain/link-card";
 import type { MediaNode } from "@/domain/nodes";
 import { postCardMedia, type PostCardConfig } from "@/domain/post";
@@ -32,9 +33,7 @@ const LOG_VISIBILITY = [
   { value: "hide", label: "Hide" },
 ];
 
-/** "Auto" follows the reader's theme; the other two pin the band. */
 const TONES = [
-  { value: "auto", label: "Auto" },
   { value: "light", label: "Light" },
   { value: "dark", label: "Dark" },
 ];
@@ -66,14 +65,12 @@ export interface CardLoggerProperty {
   onShownChange: (shown: boolean) => void;
 }
 
-export type CardMediaSlot = "light" | "dark";
-
 export interface CardLinkCardProperty {
   config: LinkCardConfig;
   /** The whole configuration, not a patch: a closed section must arrive as an absent key. */
   onChange: (config: LinkCardConfig) => void;
   /** The grid owns the dialog: a modal opened inside this portalled panel would fight it for presses. */
-  onPickMedia: (slot: CardMediaSlot) => void;
+  onPickMedia: () => void;
   onPickDocument: () => void;
   /** Published presets, offered as the cover and as destinations. */
   shaderPresets?: ShownShaderPreset[];
@@ -87,7 +84,7 @@ export interface CardPostCardProperty {
   meta: string | null;
   /** The whole configuration, not a patch. */
   onChange: (config: PostCardConfig) => void;
-  onPickMedia: (slot: CardMediaSlot) => void;
+  onPickMedia: () => void;
 }
 
 export interface CardPropertiesPanelProps {
@@ -104,7 +101,7 @@ const emptyNoteStyle = css({
   color: "ink.paragraph",
 });
 
-function slotFile(node: MediaNode | undefined) {
+function pictureFile(node: MediaNode | null) {
   if (!node) return {};
   return {
     src: node.src,
@@ -220,7 +217,7 @@ function LinkCardSections({
         <PropertiesPanel.ControlPanel>
           <ContentControls
             content={content ?? {}}
-            pictured={Boolean(media?.light || media?.dark || media?.shader)}
+            pictured={Boolean(cardPicture(media) || media?.shader)}
             onChange={(next) => set({ content: next })}
           />
         </PropertiesPanel.ControlPanel>
@@ -351,12 +348,8 @@ function GroundControls({
       <PropertiesPanel.Control label="Mode">
         <SegmentedControl
           options={TONES}
-          value={value.tone ?? "auto"}
-          onValueChange={(tone) =>
-            onChange({
-              tone: tone === "auto" ? undefined : (tone as LinkCardTone),
-            })
-          }
+          value={value.tone ?? "light"}
+          onValueChange={(tone) => onChange({ tone: tone as LinkCardTone })}
         />
       </PropertiesPanel.Control>
     </>
@@ -381,9 +374,9 @@ function MediaSection({
   cover,
 }: {
   media: LinkCardMedia | undefined;
-  /** Closing the section is also what removes a picture; the slots only swap files. */
+  /** Closing the section is also what removes a picture; the picture control only swaps files. */
   onEnabledChange: (enabled: boolean) => void;
-  onPickMedia: (slot: CardMediaSlot) => void;
+  onPickMedia: () => void;
   /** Absent offers the pictures alone. */
   cover?: CoverControl;
 }) {
@@ -409,7 +402,7 @@ function MediaControls({
   cover,
 }: {
   media: LinkCardMedia | undefined;
-  onPickMedia: (slot: CardMediaSlot) => void;
+  onPickMedia: () => void;
   cover?: CoverControl;
 }) {
   // Local: "Shader" with no preset picked yet stores nothing.
@@ -440,18 +433,9 @@ function MediaControls({
           onChange={(shader) => cover.onChange(shader ? { shader } : {})}
         />
       ) : cover && source === "icons" ? null : (
-        (["light", "dark"] as const).map((slot) => (
-          <PropertiesPanel.Control
-            key={slot}
-            label={slot === "light" ? "Light" : "Dark"}
-          >
-            <ImageInput
-              noun={`${slot} media`}
-              {...slotFile(media?.[slot])}
-              onPick={() => onPickMedia(slot)}
-            />
-          </PropertiesPanel.Control>
-        ))
+        <PropertiesPanel.Control label="Picture">
+          <ImageInput noun="media" {...pictureFile(cardPicture(media))} onPick={onPickMedia} />
+        </PropertiesPanel.Control>
       )}
     </>
   );
@@ -472,8 +456,6 @@ function PostCardSections({
     if (!next.meta) delete next.meta;
     onChange(next);
   };
-
-  const shown = postCardMedia(config, cover);
 
   return (
     <>
@@ -504,7 +486,7 @@ function PostCardSections({
 
           <GroundControls
             value={config}
-            pictured={Boolean(shown.light || shown.dark)}
+            pictured={Boolean(postCardMedia(config, cover))}
             onChange={set}
           />
         </PropertiesPanel.ControlPanel>

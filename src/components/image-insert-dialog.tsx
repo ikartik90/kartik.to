@@ -51,16 +51,6 @@ const illustrationImageStyle = css({
   outlineWidth: "0",
 });
 
-const illustrationForDarkUiStyle = css({
-  display: "none",
-  _dark: { display: "block" },
-});
-
-const illustrationForLightUiStyle = css({
-  display: "block",
-  _dark: { display: "none" },
-});
-
 const hintStyle = css({
   textStyle: "bodySmall",
   color: "ink.paragraph",
@@ -547,21 +537,7 @@ export function ImageInsertDialog(props: ImageInsertDialogProps) {
                 alt=""
                 fill
                 sizes="125px"
-                className={cx(
-                  illustrationForLightUiStyle,
-                  illustrationImageStyle,
-                )}
-                priority
-              />
-              <Image
-                src="/assets/image-light.png"
-                alt=""
-                fill
-                sizes="125px"
-                className={cx(
-                  illustrationForDarkUiStyle,
-                  illustrationImageStyle,
-                )}
+                className={illustrationImageStyle}
                 priority
               />
             </div>

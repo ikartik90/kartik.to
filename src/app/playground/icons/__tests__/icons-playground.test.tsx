@@ -166,7 +166,7 @@ describe("the grid", () => {
     ).toBe("1");
   });
 
-  it("hands the icons' colour to the page, so both themes can draw them", async () => {
+  it("hands the icons' colour to the page, so the page can tint them", async () => {
     await open();
     expect(
       drawing("check.svg").querySelector("path")?.getAttribute("stroke"),

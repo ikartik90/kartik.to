@@ -8,7 +8,7 @@ import { openingLineDelay } from "@/data/page-opening";
 import { PROJECT_CARDS, projectPath } from "@/data/project-cards";
 import { REVIEW_BASE, reviewBase } from "@/utils/review-path";
 import { MenuButton } from "./menu-button";
-import { ThemeToggle } from "./theme-toggle";
+import { WeatherBadge } from "./weather-badge";
 
 // Over the homepage hero's dithering, which runs up behind it to the page top.
 const headerStyle = css({ zIndex: 1 });
@@ -34,7 +34,9 @@ export function Header() {
       <div data-site-menu>
         <MenuButton shape="circle" className={fadeOpening} />
       </div>
-      <ThemeToggle shape="circle" className={fadeOpening} />
+      <div data-site-weather>
+        <WeatherBadge className={fadeOpening} />
+      </div>
     </header>
   );
 }

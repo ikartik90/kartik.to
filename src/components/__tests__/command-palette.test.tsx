@@ -22,11 +22,6 @@ vi.mock("@/lib/auth/client", () => ({
   authClient: { useSession: () => mockUseSession() },
 }));
 
-const mockSetMode = vi.fn();
-vi.mock("@/store/theme", () => ({
-  useThemeStore: () => ({ mode: "light", setMode: mockSetMode }),
-}));
-
 // `push` is one stable spy, so a test can assert where a command sent the router.
 const mockPathname = vi.fn().mockReturnValue("/");
 const mockPush = vi.fn();
@@ -63,7 +58,7 @@ vi.mock("@/app/actions/post", () => ({
   deleteDraft: vi.fn(),
 }));
 
-// Query-aware: the palette asks both whether the theme is dark and whether the device has a cursor.
+// Query-aware: the palette asks whether the device has a cursor.
 let hasCursor = true;
 Object.defineProperty(window, "matchMedia", {
   writable: true,
@@ -102,7 +97,6 @@ beforeEach(() => {
   mockUseSession.mockReturnValue({ data: null });
   mockPathname.mockReturnValue("/");
   mockPush.mockClear();
-  mockSetMode.mockClear();
   mockPush.mockClear();
   mockAdminLogin.mockClear();
 
@@ -119,19 +113,10 @@ beforeEach(() => {
 
 describe("CommandPalette", () => {
   describe("always-visible content", () => {
-    it("renders the Settings group", () => {
+    it("offers no theme to switch to", () => {
       render(<CommandPalette />);
-      expect(screen.getByText("Settings")).toBeDefined();
-    });
-
-    it("renders the theme toggle item", () => {
-      render(<CommandPalette />);
-      expect(screen.getByText("Dark theme")).toBeDefined();
-    });
-
-    it("shows 'Dark theme' when in light mode (default)", () => {
-      render(<CommandPalette />);
-      expect(screen.getByText("Dark theme")).toBeDefined();
+      expect(screen.queryByText("Settings")).toBeNull();
+      expect(screen.queryByText(/(Dark|Light) theme/)).toBeNull();
     });
 
     it("renders the Playgrounds group", () => {
@@ -178,14 +163,6 @@ describe("CommandPalette", () => {
       expect(html).not.toContain("This Page");
       expect(html).not.toContain("Edit page");
       expect(html).not.toContain("New blog article");
-    });
-
-    it("still renders the always-visible Settings group in the server render", () => {
-      mockUseSession.mockReturnValue({
-        data: { user: { id: "admin-id", email: "admin@example.com" } },
-      });
-      const html = renderToString(<CommandPalette />);
-      expect(html).toContain("Settings");
     });
 
     it("renders the Playgrounds group in the server render too", () => {
@@ -280,7 +257,7 @@ describe("CommandPalette", () => {
       });
 
       expect(list().getByText(CREST_ICONS)).toBeDefined();
-      expect(list().queryByText("Dark theme")).toBeNull();
+      expect(list().queryByText("Resume")).toBeNull();
     });
   });
 
@@ -432,7 +409,6 @@ describe("CommandPalette", () => {
     it("renders only the This Article actions relevant to editing", () => {
       render(<CommandPalette />);
       expect(list().getByText("This Article")).toBeDefined();
-      expect(list().getByText("Dark theme")).toBeDefined();
       expect(list().getByText("Publish article")).toBeDefined();
       expect(list().getByText("Save changes")).toBeDefined();
       expect(list().getByText("Discard changes and exit")).toBeDefined();
@@ -727,7 +703,7 @@ describe("CommandPalette", () => {
   });
 
   describe("Links", () => {
-    it("lists the resume and profiles under their own heading, after the playgrounds and before the settings", async () => {
+    it("lists the resume and profiles under their own heading, after the playgrounds", async () => {
       render(<CommandPalette />);
       fireEvent.keyDown(window, { key: "k", metaKey: true });
       await act(async () => {});
@@ -738,9 +714,9 @@ describe("CommandPalette", () => {
           .map((row) => row.textContent),
       ).toEqual(["Resume", "X", "GitHub", "LinkedIn"]);
       const headings = list()
-        .getAllByText(/^(Projects|Playgrounds|Links|Settings)$/)
+        .getAllByText(/^(Projects|Playgrounds|Links)$/)
         .map((element) => element.textContent);
-      expect(headings).toEqual(["Projects", "Playgrounds", "Links", "Settings"]);
+      expect(headings).toEqual(["Projects", "Playgrounds", "Links"]);
     });
 
     it.each([
@@ -801,12 +777,6 @@ describe("CommandPalette", () => {
 
       expect(list().queryByText("Playgrounds")).toBeNull();
       expect(list().queryByText(CREST_ICONS)).toBeNull();
-    });
-
-    it("keeps the settings group, which goes nowhere", () => {
-      mockPathname.mockReturnValue("/edit/new");
-      render(<CommandPalette />);
-      expect(list().getByText("Settings")).toBeDefined();
     });
   });
 
@@ -898,12 +868,12 @@ describe("CommandPalette", () => {
   });
 
   describe("closing on item select", () => {
-    it("closes the dialog when the theme toggle item is selected", () => {
+    it("closes the dialog when an item is selected", () => {
       render(<CommandPalette />);
       const dialog = document.querySelector("dialog") as HTMLDialogElement;
       fireEvent.keyDown(window, { key: "k", metaKey: true });
 
-      const item = screen.getByText("Dark theme");
+      const item = screen.getByText("Resume");
       fireEvent.click(item);
 
       expect(dialog.close).toHaveBeenCalledOnce();
@@ -1017,35 +987,16 @@ describe("CommandPalette — Navigate", () => {
     expect(list().getByText("Back to index")).toBeDefined();
   });
 
-  it("leads the palette, and leaves Settings to close it", () => {
+  it("leads the palette", () => {
     mockPathname.mockReturnValue("/writing/my-post");
     render(<CommandPalette />);
 
     const navigate = screen.getByText("Navigate");
-    const settings = screen.getByText("Settings");
+    const links = screen.getByText("Links");
     expect(
-      navigate.compareDocumentPosition(settings) &
+      navigate.compareDocumentPosition(links) &
         Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
-  });
-
-  it("puts Settings last, after the admin groups", () => {
-    mockUseSession.mockReturnValue({
-      data: {
-        user: { id: "admin-id", email: "admin@example.com" },
-        session: { id: "session-id", userId: "admin-id" },
-      },
-    });
-    mockPathname.mockReturnValue("/writing/my-post");
-    render(<CommandPalette />);
-
-    const settings = screen.getByText("Settings");
-    for (const heading of ["Navigate", "This Page", "Publish"]) {
-      expect(
-        screen.getByText(heading).compareDocumentPosition(settings) &
-          Node.DOCUMENT_POSITION_FOLLOWING,
-      ).toBeTruthy();
-    }
   });
 });
 

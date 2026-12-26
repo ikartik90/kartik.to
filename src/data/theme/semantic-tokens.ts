@@ -1,25 +1,20 @@
 import { defineSemanticTokens } from "@pandacss/dev";
-import { byLook, byLookOnly } from "./looks";
+import { byLook } from "./looks";
 
-// Two layers. Primitives are numbered scales, or `highlight`, and are all that changes with the theme or the look.
+// Two layers. Primitives are numbered scales, or `highlight`, and are all that changes with the look.
 // System tokens are named for role, component, variant and state, and stand on primitives; components use only these.
 
-const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900] as const;
-type Step = (typeof STEPS)[number];
+type Step = 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900;
 
 const slate = (step: Step) => `{colors.slate.${step}}`;
 const base = (step: Step) => `{colors.base.${step}}`;
-/** The shade as far from the other end of the palette: 50 is 900, 100 is 800. */
-const mirror = (step: Step) => STEPS[STEPS.length - 1 - STEPS.indexOf(step)];
-
-/** A primitive that steps each look's grey alike, a shade in light mirroring its dark twin. */
-const step = (light: Step, dark: Step = mirror(light)) =>
-  byLook([slate(light), slate(dark)], [base(light), base(dark)]);
+/** A primitive that steps each look's grey alike. */
+const step = (shade: Step) => byLook(slate(shade), base(shade));
 
 const alpha = (color: string, percent: number) =>
   `color-mix(in srgb, var(--colors-${color}) ${percent}%, transparent)`;
 
-const HAIRLINE = [alpha("slate-500", 25), alpha("slate-500", 50)] as const;
+const HAIRLINE = alpha("slate-500", 25);
 
 const system = (value: string) => ({ value });
 
@@ -31,11 +26,8 @@ export const semanticTokens = defineSemanticTokens({
       1: step(100),
       2: step(200),
       3: step(300),
-      4: byLook([slate(400), slate(500)], [base(400), base(500)]),
-      highlight: byLook(
-        ["{colors.pink.100}", "{colors.orange.800}"],
-        ["{colors.sky.100}", "{colors.sky.800}"],
-      ),
+      4: byLook(slate(400), base(400)),
+      highlight: byLook("{colors.pink.100}", "{colors.sky.100}"),
 
       // System tokens. Those a surface steps up (`level`, in `levels.ts`) are written here as they stand on the canvas.
       canvas: system("{colors.bg.0}"),
@@ -47,25 +39,16 @@ export const semanticTokens = defineSemanticTokens({
       dots: system(alpha("bg-4", 40)),
       // A tint in the current look, so it shows whatever it lies on.
       mark: {
-        default: byLook(
-          [alpha("ink-highlight", 15), alpha("ink-highlight", 15)],
-          ["{colors.bg.highlight}", "{colors.bg.highlight}"],
-        ),
+        default: byLook(alpha("ink-highlight", 15), "{colors.bg.highlight}"),
       },
       selection: system("{colors.bg.highlight}"),
       // Laid with `background`, never `backgroundColor`: a gradient in the current look, flat in Newline's.
       emphasis: byLook(
-        [
-          "linear-gradient(135deg, {colors.orange.200} 0%, {colors.pink.400} 60%)",
-          "linear-gradient(135deg, {colors.pink.400} 0%, {colors.orange.200} 60%)",
-        ],
-        [
-          "linear-gradient({colors.sky.500} 0 0)",
-          "linear-gradient({colors.sky.400} 0 0)",
-        ],
+        "linear-gradient(135deg, {colors.orange.200} 0%, {colors.pink.400} 60%)",
+        "linear-gradient({colors.sky.500} 0 0)",
       ),
       // The chip a list's number stands on; Newline's stand on nothing.
-      listMarker: byLookOnly("{colors.bg.1}", "transparent"),
+      listMarker: byLook("{colors.bg.1}", "transparent"),
       button: {
         secondary: {
           default: system("{colors.bg.1}"),
@@ -78,10 +61,7 @@ export const semanticTokens = defineSemanticTokens({
       },
       // A chip over a picture, paired with a backdrop blur.
       glass: {
-        default: byLook(
-          [alpha("bg-1", 75), alpha("bg-1", 75)],
-          [alpha("bg-1", 60), alpha("bg-1", 60)],
-        ),
+        default: byLook(alpha("bg-1", 75), alpha("bg-1", 60)),
         hover: system("{colors.bg.sheet}"),
       },
       shell: { default: system("{colors.bg.1}") },
@@ -110,20 +90,14 @@ export const semanticTokens = defineSemanticTokens({
     ink: {
       // Primitives: 0 the strongest.
       0: step(900),
-      1: byLook([slate(700), slate(100)], [base(800), base(100)]),
-      2: byLook([slate(500), slate(400)], [base(700), base(200)]),
-      3: byLook([slate(500), slate(400)], [base(600), base(300)]),
+      1: byLook(slate(700), base(800)),
+      2: byLook(slate(500), base(700)),
+      3: byLook(slate(500), base(600)),
       4: byLook(
-        [
-          "color-mix(in srgb, {colors.slate.600} 50%, {colors.slate.100})",
-          "color-mix(in srgb, {colors.slate.400} 50%, {colors.slate.800})",
-        ],
-        [base(500), base(400)],
+        "color-mix(in srgb, {colors.slate.600} 50%, {colors.slate.100})",
+        base(500),
       ),
-      highlight: byLook(
-        ["{colors.pink.400}", "{colors.orange.200}"],
-        ["{colors.sky.500}", "{colors.sky.400}"],
-      ),
+      highlight: byLook("{colors.pink.400}", "{colors.sky.500}"),
 
       title: system("{colors.ink.0}"),
       body: system("{colors.ink.1}"),
@@ -136,28 +110,19 @@ export const semanticTokens = defineSemanticTokens({
       accent: { default: system("{colors.ink.highlight}") },
       // Laid with `background`, as `bg.emphasis` is.
       listMarker: byLook(
-        ["{colors.bg.emphasis}", "{colors.bg.emphasis}"],
-        [
-          "linear-gradient({colors.base.700} 0 0)",
-          "linear-gradient({colors.base.200} 0 0)",
-        ],
+        "{colors.bg.emphasis}",
+        "linear-gradient({colors.base.700} 0 0)",
       ),
       code: {
-        primary: byLook(
-          ["{colors.pink.400}", "{colors.pink.400}"],
-          ["{colors.sky.500}", "{colors.sky.400}"],
-        ),
-        secondary: byLook(
-          ["{colors.orange.200}", "{colors.orange.200}"],
-          [base(600), base(300)],
-        ),
+        primary: byLook("{colors.pink.400}", "{colors.sky.500}"),
+        secondary: byLook("{colors.orange.200}", base(600)),
       },
       button: {
         secondary: { default: system("{colors.ink.2}") },
         accent: { default: system("{colors.ink.highlight}") },
       },
       field: {
-        default: byLook([slate(700), slate(400)], [base(800), base(100)]),
+        default: byLook(slate(700), base(800)),
         muted: system("{colors.ink.4}"),
         placeholder: system(alpha("ink-field-default", 25)),
         selected: system("{colors.ink.highlight}"),
@@ -169,9 +134,9 @@ export const semanticTokens = defineSemanticTokens({
     // Primitives: in Newline's look each a shade past the surface step of its number; in the current one a hairline that
     // lets its ground through, so one strength does for every step.
     divider: {
-      0: byLook(HAIRLINE, [base(100), base(800)]),
-      1: byLook(HAIRLINE, [base(200), base(700)]),
-      2: byLook(HAIRLINE, [base(300), base(600)]),
+      0: byLook(HAIRLINE, base(100)),
+      1: byLook(HAIRLINE, base(200)),
+      2: byLook(HAIRLINE, base(300)),
       highlight: system("{colors.ink.highlight}"),
     },
 
@@ -180,11 +145,8 @@ export const semanticTokens = defineSemanticTokens({
       progress: system("{colors.divider.highlight}"),
       // Newline outlines no picture.
       imageOutline: byLook(
-        [
-          "color-mix(in srgb, {colors.slate.900} 10%, transparent)",
-          "color-mix(in srgb, {colors.slate.50} 10%, transparent)",
-        ],
-        ["transparent", "transparent"],
+        "color-mix(in srgb, {colors.slate.900} 10%, transparent)",
+        "transparent",
       ),
       field: {
         default: system("{colors.divider.2}"),
@@ -196,64 +158,52 @@ export const semanticTokens = defineSemanticTokens({
     outline: { focus: system("{colors.divider.highlight}") },
 
     shadow: {
-      ink: byLookOnly(slate(900), base(900)),
+      ink: byLook(slate(900), base(900)),
       // What a floating sheet casts; in Newline's look, the colour of the canvas it floats over.
-      sheet: byLook(
-        [alpha("shadow-ink", 12), alpha("shadow-ink", 12)],
-        ["{colors.bg.0}", "{colors.bg.0}"],
-      ),
+      sheet: byLook(alpha("shadow-ink", 12), "{colors.bg.0}"),
     },
 
-    // One theme's shades whatever the page's, for words over a picture that keeps its own.
+    // Light and dark shades, for words over a picture that needs one or the other.
     pinned: {
       light: {
-        sheet: byLookOnly(slate(100), base(100)),
-        ink: byLookOnly(slate(900), base(900)),
+        sheet: byLook(slate(100), base(100)),
+        ink: byLook(slate(900), base(900)),
       },
       dark: {
-        sheet: byLookOnly(slate(800), base(800)),
-        ink: byLookOnly(slate(50), base(50)),
+        sheet: byLook(slate(800), base(800)),
+        ink: byLook(slate(50), base(50)),
       },
     },
 
-    // Cosmic Track's three colours in its order, each theme's own, as the published preset pairs them.
+    // Cosmic Track's three colours, in its order.
     cosmic: {
-      1: {
-        value: { base: "{colors.pink.400}", _dark: "{colors.cosmic.green}" },
-      },
-      2: {
-        value: {
-          base: "{colors.cosmic.cyan}",
-          _dark: "{colors.cosmic.violet}",
-        },
-      },
-      3: {
-        value: { base: "{colors.cosmic.yellow}", _dark: "{colors.orange.200}" },
-      },
+      1: system("{colors.pink.400}"),
+      2: system("{colors.cosmic.cyan}"),
+      3: system("{colors.cosmic.yellow}"),
     },
   },
 
   fonts: {
-    sans: byLookOnly("{fonts.switzer}", "{fonts.overusedGrotesk}"),
+    sans: byLook("{fonts.switzer}", "{fonts.overusedGrotesk}"),
     // An article's prose.
-    serif: byLookOnly("{fonts.switzer}", "{fonts.ebGaramond}"),
+    serif: byLook("{fonts.switzer}", "{fonts.ebGaramond}"),
   },
 
   // Each part's corner. A part named here takes its own, and anything else a step.
   radii: {
-    button: byLookOnly("{radii.md}", "{radii.lg}"),
-    iconButton: byLookOnly("{radii.sm}", "{radii.xl}"),
+    button: byLook("{radii.md}", "{radii.lg}"),
+    iconButton: byLook("{radii.sm}", "{radii.xl}"),
     // Half the 40px button: a circle, or a squircle as round.
-    roundButton: byLookOnly("{radii.full}", "{radii.xxl}"),
-    field: byLookOnly("{radii.sm}", "{radii.lg}"),
-    row: byLookOnly("{radii.sm}", "{radii.lg}"),
-    card: byLookOnly("{radii.md}", "{radii.lg}"),
-    toolbar: byLookOnly("{radii.md}", "{radii.lg}"),
-    popover: byLookOnly("{radii.md}", "{radii.xl}"),
-    dialog: byLookOnly("{radii.md}", "{radii.3xl}"),
+    roundButton: byLook("{radii.full}", "{radii.xxl}"),
+    field: byLook("{radii.sm}", "{radii.lg}"),
+    row: byLook("{radii.sm}", "{radii.lg}"),
+    card: byLook("{radii.md}", "{radii.lg}"),
+    toolbar: byLook("{radii.md}", "{radii.lg}"),
+    popover: byLook("{radii.md}", "{radii.xl}"),
+    dialog: byLook("{radii.md}", "{radii.3xl}"),
   },
 
   borderWidths: {
-    divider: byLookOnly("0.5px", "1px"),
+    divider: byLook("0.5px", "1px"),
   },
 });

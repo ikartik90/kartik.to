@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { BlockNodeSchema, type MediaNode } from "./nodes";
-import { LinkCardMediaSchema, LinkCardToneSchema } from "./link-card";
+import { cardPicture, LinkCardMediaSchema, LinkCardToneSchema } from "./link-card";
 import { SUMMARY_MAX_CHARS } from "@/utils/post-summary";
 import {
   ComponentAspectSchema,
@@ -28,16 +28,9 @@ export const PostCardConfigSchema = z.object({
 
 export type PostCardConfig = z.infer<typeof PostCardConfigSchema>;
 
-/** An empty dark slot (`null`) means the light picture shows in both themes. */
-export function postCardMedia(
-  config: PostCardConfig,
-  derived: MediaNode | null,
-): { light: MediaNode | null; dark: MediaNode | null } {
-  if (!config.media) return { light: derived, dark: null };
-  return {
-    light: config.media.light ?? null,
-    dark: config.media.dark ?? null,
-  };
+/** The card's own picture, or the document's where the card has no media of its own. */
+export function postCardMedia(config: PostCardConfig, derived: MediaNode | null): MediaNode | null {
+  return config.media ? cardPicture(config.media) : derived;
 }
 
 // Keep in step with the Prisma enum; `POST_CATEGORIES` won't compile until a new value is described.

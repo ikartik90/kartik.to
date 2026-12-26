@@ -8,7 +8,6 @@ import {
   shaderParamsFor,
   type ShaderPreset,
   type ShaderPresetContent,
-  type ShaderPresetTheme,
 } from "@/domain/shader-preset";
 import { ShaderStage } from "@/components/shaders/shader-stage";
 
@@ -17,19 +16,17 @@ import { ShaderStage } from "@/components/shaders/shader-stage";
 
 type Preset = ShaderPreset & ShaderPresetContent;
 
-export function thumbnailKey(preset: Preset, theme: ShaderPresetTheme): string {
-  // Theme is required, not defaulted: a default files pictures under the wrong ground.
-  return `${preset.id}:${new Date(preset.updatedAt).getTime()}:${theme}`;
+export function thumbnailKey(preset: Preset): string {
+  return `${preset.id}:${new Date(preset.updatedAt).getTime()}`;
 }
 
 /** What is left to draw, grouped by shader so consecutive presets reuse a context. */
 export function captureOrder(
   presets: Preset[],
   captured: ReadonlySet<string>,
-  theme: ShaderPresetTheme,
 ): Preset[] {
   const pending = presets.filter(
-    (preset) => !captured.has(thumbnailKey(preset, theme)),
+    (preset) => !captured.has(thumbnailKey(preset)),
   );
   const byShader = new Map<string, Preset[]>();
   for (const preset of pending) {
@@ -78,13 +75,11 @@ const CAPTURE_FRAMES = 30;
 export interface ShaderPresetThumbnailsProps {
   presets: Preset[];
   onCaptured: (key: string, dataUrl: string) => void;
-  theme: ShaderPresetTheme;
 }
 
 export function ShaderPresetThumbnails({
   presets,
   onCaptured,
-  theme,
 }: ShaderPresetThumbnailsProps) {
   // An index, not a shrinking list, so a failed capture cannot stall the queue.
   const [index, setIndex] = useState(0);
@@ -93,14 +88,10 @@ export function ShaderPresetThumbnails({
   const lastCapture = useRef<string | null>(null);
 
   const queue = useMemo(() => {
-    // Both grounds stay live, so a theme flip does not re-photograph the strip.
-    const live = new Set([
-      ...presets.map((preset) => thumbnailKey(preset, "light")),
-      ...presets.map((preset) => thumbnailKey(preset, "dark")),
-    ]);
+    const live = new Set(presets.map((preset) => thumbnailKey(preset)));
     for (const key of cache.keys()) if (!live.has(key)) cache.delete(key);
-    return captureOrder(presets, new Set(cache.keys()), theme);
-  }, [presets, theme]);
+    return captureOrder(presets, new Set(cache.keys()));
+  }, [presets]);
 
   const [queueRef, setQueueRef] = useState(queue);
   if (queueRef !== queue) {
@@ -124,8 +115,8 @@ export function ShaderPresetThumbnails({
           const url = canvas.toDataURL("image/png");
           if (url !== lastCapture.current || frames > CAPTURE_FRAMES) {
             lastCapture.current = url;
-            cache.set(thumbnailKey(current, theme), url);
-            onCaptured(thumbnailKey(current, theme), url);
+            cache.set(thumbnailKey(current), url);
+            onCaptured(thumbnailKey(current), url);
             setIndex((was) => was + 1);
             return;
           }
@@ -143,12 +134,12 @@ export function ShaderPresetThumbnails({
 
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [current, onCaptured, theme]);
+  }, [current, onCaptured]);
 
   if (!current) return null;
 
   const spec = SHADER_SPECS[current.shaderId];
-  const palette = paletteFor(current.settings, theme);
+  const palette = paletteFor(current.settings);
   return (
     <div ref={hostRef} className={rendererStyle} aria-hidden>
       <ShaderStage

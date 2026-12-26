@@ -235,9 +235,9 @@ body[data-properties-panel-instant] {
     );
   }
 
-  /* `left` or `right`, never both: a full-width box would cover the other control and swallow its clicks. */
+  /* `left` or `right`, never both: a full-width box would cover the other and swallow its clicks. */
   [data-site-menu],
-  [data-theme-toggle] {
+  [data-site-weather] {
     position: absolute;
     bottom: 100%;
     height: var(--spacing-5xl);
@@ -249,7 +249,7 @@ body[data-properties-panel-instant] {
     left: 0;
   }
 
-  [data-theme-toggle] {
+  [data-site-weather] {
     right: 0;
   }
 

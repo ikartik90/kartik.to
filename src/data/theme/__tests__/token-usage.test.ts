@@ -81,6 +81,12 @@ describe("token usage", () => {
     ).toEqual([]);
   });
 
+  it("has one theme, light, whatever the visitor's device asks for", () => {
+    expect(
+      uses(/(\b_dark\b|prefers-color-scheme|setAttribute\(["']data-theme)/g),
+    ).toEqual([]);
+  });
+
   it("draws every divider at the look's width", () => {
     expect(
       uses(/(border\w*Width: "[^"]*token\(spacing\.3xs\)[^"]*")/g),

@@ -14,7 +14,7 @@ if (typeof Element !== "undefined" && !Element.prototype.scrollIntoView) {
   Element.prototype.scrollIntoView = function () {};
 }
 
-// Polyfill matchMedia for JSDOM: answers "not dark", the light default the fixtures assume.
+// Polyfill matchMedia for JSDOM: every query answers no.
 if (typeof window !== "undefined" && typeof window.matchMedia !== "function") {
   Object.defineProperty(window, "matchMedia", {
     writable: true,

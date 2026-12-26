@@ -2,8 +2,8 @@
 
 import { css } from "../../styled-system/css";
 import { MenuButton } from "@/components/menu-button";
+import { WeatherBadge } from "@/components/weather-badge";
 import { ScrimBlur } from "@/components/scrim-blur";
-import { ThemeToggleButton } from "@/components/theme-toggle";
 
 // Its height comes from the page's `--chrome-band`; the page reserves that room itself.
 const CHROME_BAND = "var(--chrome-band, token(spacing.5xl))";
@@ -42,23 +42,13 @@ const chromeRowStyle = css({
   "& > *": { pointerEvents: "auto" },
 });
 
-const chromeEndStyle = css({
-  display: "flex",
-  alignItems: "center",
-  gap: "md",
-  justifySelf: "end",
-});
-
 export function PlaygroundChrome() {
   return (
     <div className={chromeStyle}>
       <ScrimBlur towards="bottom" />
       <div className={chromeRowStyle}>
         <MenuButton />
-
-        <div className={chromeEndStyle}>
-          <ThemeToggleButton />
-        </div>
+        <WeatherBadge backed />
       </div>
     </div>
   );

@@ -18,7 +18,6 @@ import {
   shaderPresetContentFor,
   shaderParamsFor,
 } from "@/domain/shader-preset";
-import type { ThemeMode } from "@/store/theme";
 import { BOTTOM_SHEET_QUERY } from "@/data/media-queries";
 
 // Every shader ends in a `ShaderMount`, which needs the WebGL jsdom lacks.
@@ -64,15 +63,7 @@ vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
 }));
 
-const mockSetMode = vi.fn();
-const mockMode = vi.fn<() => ThemeMode>(() => "dark");
-
-vi.mock("@/store/theme", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/store/theme")>()),
-  useThemeStore: () => ({ mode: mockMode(), setMode: mockSetMode }),
-}));
-
-// jsdom lacks matchMedia; `useThemeToggle` resolves `system` through it.
+// jsdom lacks matchMedia.
 Object.defineProperty(window, "matchMedia", {
   writable: true,
   value: vi.fn(() => ({ matches: false })),
@@ -136,38 +127,21 @@ const publishedShaderPreset = {
   updatedAt: new Date("2026-01-01"),
 };
 
-describe("ShaderPlayground theme toggle", () => {
-  beforeEach(() => {
-    mockMode.mockReturnValue("dark");
-    mockSetMode.mockClear();
-  });
+describe("ShaderPlayground chrome", () => {
   afterEach(cleanup);
 
-  it("carries the site's two gutter controls, in the canvas", async () => {
+  it("carries the site's menu, in the canvas", async () => {
     const { container } = await renderReady();
     const canvas = container.querySelector("main > div");
-    const control = screen.getByRole("button", { name: "Light theme" });
     const menu = screen.getByRole("button", { name: "Menu" });
 
-    expect(canvas?.contains(control)).toBe(true);
     expect(canvas?.contains(menu)).toBe(true);
     expect(screen.queryByRole("link", { name: "Index" })).toBeNull();
-    expect(container.querySelectorAll("[data-theme-glyph]").length).toBe(2);
   });
 
   it("makes the page give up the width its rail occupies", async () => {
     await renderReady();
     expect(document.body.hasAttribute("data-properties-panel")).toBe(true);
-  });
-
-  it("switches the whole site's theme, not a local one", async () => {
-    const user = userEvent.setup();
-    const { container } = await renderReady();
-
-    await user.click(screen.getByRole("button", { name: "Light theme" }));
-
-    expect(mockSetMode).toHaveBeenCalledWith("light");
-    expect(container.querySelector("[data-theme]")).toBeNull();
   });
 });
 
@@ -1085,78 +1059,17 @@ describe("ShaderPlayground ground", () => {
   const stageColors = () =>
     screen.getByTestId("stage").getAttribute("data-colors");
 
-  const groundToggle = () =>
-    screen.getByRole("button", {
-      name: /Show the (light|dark) colours/,
-    });
-
   // The draft store outlives a test; reset it so the route's preset is adopted.
   beforeEach(() => {
     useShaderPresetDraftStore.getState().reset();
-    mockMode.mockReturnValue("dark");
-    mockSetMode.mockClear();
   });
   afterEach(cleanup);
 
-  it("opens on the site's own theme, not on a fixed one", async () => {
-    render(<ShaderPlayground preset={twoToned} />);
-    await screen.findByRole("complementary", { name: "Preset properties" });
-
-    expect(stageColors()).toBe("#111111FF,#222222FF");
-  });
-
-  it("follows the site when the site is light instead", async () => {
-    mockMode.mockReturnValue("light");
+  it("draws the light half of each colour", async () => {
     render(<ShaderPlayground preset={twoToned} />);
     await screen.findByRole("complementary", { name: "Preset properties" });
 
     expect(stageColors()).toBe("#AAAAAAFF,#BBBBBBFF");
-  });
-
-  it("sends the card to the other ground and the site nowhere", async () => {
-    const user = userEvent.setup();
-    render(<ShaderPlayground preset={twoToned} />);
-    await screen.findByRole("complementary", { name: "Preset properties" });
-
-    await user.click(groundToggle());
-
-    expect(stageColors()).toBe("#AAAAAAFF,#BBBBBBFF");
-    expect(mockSetMode).not.toHaveBeenCalled();
-  });
-
-  // Two moves: the first agrees with the peek by luck.
-  it("re-aims at the site's theme every time it changes", async () => {
-    const user = userEvent.setup();
-    const { rerender } = render(<ShaderPlayground preset={twoToned} />);
-    await screen.findByRole("complementary", { name: "Preset properties" });
-
-    await user.click(groundToggle());
-    expect(stageColors()).toBe("#AAAAAAFF,#BBBBBBFF");
-
-    mockMode.mockReturnValue("light");
-    rerender(<ShaderPlayground preset={twoToned} />);
-    expect(stageColors()).toBe("#AAAAAAFF,#BBBBBBFF");
-
-    mockMode.mockReturnValue("dark");
-    rerender(<ShaderPlayground preset={twoToned} />);
-    expect(stageColors()).toBe("#111111FF,#222222FF");
-    expect(
-      screen.getByRole("button", { name: "Show the light colours" }),
-    ).toBeTruthy();
-  });
-
-  it("shows the glyph of the ground it would take you to", async () => {
-    const user = userEvent.setup();
-    render(<ShaderPlayground preset={twoToned} />);
-    await screen.findByRole("complementary", { name: "Preset properties" });
-
-    expect(
-      screen.getByRole("button", { name: "Show the light colours" }),
-    ).toBeTruthy();
-    await user.click(groundToggle());
-    expect(
-      screen.getByRole("button", { name: "Show the dark colours" }),
-    ).toBeTruthy();
   });
 
   it("writes an edit to the ground on screen and no other", async () => {

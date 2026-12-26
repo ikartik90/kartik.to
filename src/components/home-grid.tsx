@@ -12,7 +12,6 @@ import {
 import { css } from "../../styled-system/css";
 import {
   CardPropertiesPanel,
-  type CardMediaSlot,
 } from "@/components/card-properties-panel";
 import { ComponentInsertDialog } from "@/components/component-insert-dialog";
 import { ConfirmDialog } from "@/components/confirm-dialog";
@@ -26,7 +25,7 @@ import { getDemoComponent, pendingInsertFor } from "@/components/demo/registry";
 import { listingColumnsFor } from "@/utils/listing-columns";
 import { useGridDraftStore } from "@/store/grid-draft";
 import { applyGridDraft } from "@/utils/grid-draft";
-import { linkCardHref, linkCardTitle, type LinkCardConfig } from "@/domain/link-card";
+import { cardPicture, linkCardHref, linkCardTitle, type LinkCardConfig } from "@/domain/link-card";
 import { postCardMedia, type PostCardConfig } from "@/domain/post";
 import type { CoverIcon } from "@/domain/icon";
 import type { ShownShaderPreset } from "@/domain/shader-preset";
@@ -108,8 +107,7 @@ interface PendingInsert {
 /** Names the card by key, since the grid re-projects through the draft while the dialog is open. */
 interface PendingPick {
   key: string;
-  /** Absent when the file is a document. */
-  slot?: CardMediaSlot;
+  file: "picture" | "document";
 }
 
 function mediaNodeFrom(payload: ImageInsertPayload): MediaNode {
@@ -278,9 +276,8 @@ export function HomeGrid({
           config: propertiesCard.props ?? {},
           onChange: (config: LinkCardConfig) =>
             draft.setProps(propertiesCard.key, config),
-          onPickMedia: (slot: CardMediaSlot) =>
-            setPick({ key: propertiesCard.key, slot }),
-          onPickDocument: () => setPick({ key: propertiesCard.key }),
+          onPickMedia: () => setPick({ key: propertiesCard.key, file: "picture" }),
+          onPickDocument: () => setPick({ key: propertiesCard.key, file: "document" }),
           shaderPresets,
         }
       : undefined;
@@ -293,8 +290,7 @@ export function HomeGrid({
           meta: propertiesCard.date,
           onChange: (config: PostCardConfig) =>
             draft.setCard(propertiesCard.key, config),
-          onPickMedia: (slot: CardMediaSlot) =>
-            setPick({ key: propertiesCard.key, slot }),
+          onPickMedia: () => setPick({ key: propertiesCard.key, file: "picture" }),
         }
       : undefined;
 
@@ -303,20 +299,20 @@ export function HomeGrid({
   function fillPickedSlot(payload: ImageInsertPayload) {
     if (!pick || !picked) return;
     if (picked.kind === "post") {
-      if (pick.slot) {
+      if (pick.file === "picture") {
         draft.setCard(pick.key, {
           ...picked.card,
-          media: { ...picked.card.media, [pick.slot]: mediaNodeFrom(payload) },
+          media: { ...picked.card.media, light: mediaNodeFrom(payload) },
         });
       }
     } else {
       const config = picked.props ?? {};
       draft.setProps(
         pick.key,
-        pick.slot
+        pick.file === "picture"
           ? {
               ...config,
-              media: { ...config.media, [pick.slot]: mediaNodeFrom(payload) },
+              media: { ...config.media, light: mediaNodeFrom(payload) },
             }
           : {
               ...config,
@@ -442,7 +438,7 @@ export function HomeGrid({
           {/* Here, not in the panel, whose outside-press dismiss would fight a modal.
               Two elements, since the hook refetches on every open. */}
           <ImageInsertDialog
-            open={pick !== null && pick.slot !== undefined}
+            open={pick?.file === "picture"}
             mode="change"
             initialPhase="library"
             onClose={() => setPick(null)}
@@ -450,7 +446,7 @@ export function HomeGrid({
           />
 
           <ImageInsertDialog
-            open={pick !== null && pick.slot === undefined}
+            open={pick?.file === "document"}
             accepts="document"
             mode="change"
             initialPhase="library"
@@ -483,15 +479,13 @@ function PostCard({
   card: Extract<GridCard, { kind: "post" }>;
   editable: boolean;
 }) {
-  const { light, dark } = postCardMedia(card.card, card.cover);
   return (
     <LinkCard
       href={card.href}
       title={card.title}
       aspect={card.aspect}
       meta={card.date ?? card.card.meta}
-      cover={light}
-      coverDark={dark}
+      cover={postCardMedia(card.card, card.cover)}
       scrim={card.card.scrim}
       tone={card.card.tone}
       interactive={!editable}
@@ -526,8 +520,7 @@ function ComponentCard({
         meta={config.content?.meta}
         label={linkCardTitle(config)}
         aspect={card.aspect}
-        cover={config.media?.light}
-        coverDark={config.media?.dark}
+        cover={cardPicture(config.media)}
         shader={shaderPresets.find((preset) => preset.id === config.media?.shader)}
         icons={config.media?.icons ? coverIcons : undefined}
         scrim={config.content?.scrim}

@@ -5,7 +5,7 @@ import { postCover } from "@/utils/post-cover";
 import type { LinkCardTone } from "@/domain/link-card";
 import type { MediaNode } from "@/domain/nodes";
 
-// The OG image has no theme (light unless pinned dark) and plays nothing (a clip shows its still).
+// The OG image is light unless its card is dark, and plays nothing (a clip shows its still).
 
 const UNTITLED = "Untitled";
 
@@ -19,10 +19,8 @@ export interface OgCard {
 
 export function ogCard(post: Post): OgCard {
   const card = post.card ?? {};
-  const { light, dark } = postCardMedia(card, postCover(post.content));
+  const cover = postCardMedia(card, postCover(post.content));
   const tone: LinkCardTone = card.tone ?? "light";
-
-  const cover = (tone === "dark" ? (dark ?? light) : (light ?? dark)) ?? null;
 
   return {
     title: post.title ?? UNTITLED,

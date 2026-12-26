@@ -16,7 +16,6 @@ import {
 } from "@/store/shader-preset-draft";
 import { shaderPresetSwatch } from "@/utils/shader-preset-swatch";
 import { paletteFor, shaderPresetName } from "@/domain/shader-preset";
-import { useThemeToggle } from "@/hooks/use-theme-toggle";
 import type { ShaderPreset, ShaderPresetContent } from "@/domain/shader-preset";
 import {
   ShaderPresetThumbnails,
@@ -135,8 +134,6 @@ export function PresetsPane({ onSettled }: PresetsPaneProps = {}) {
   const isDirty = useShaderPresetDraftStore((draft) => draft.isDirty);
   const buffers = useShaderPresetDraftStore((draft) => draft.buffers);
   const openNewDraft = useShaderPresetDraftStore((draft) => draft.openNewDraft);
-  const { isDark } = useThemeToggle();
-  const tileTheme = isDark ? "dark" : "light";
   const isAdmin = useIsAdmin();
   const unsaved = new Set(
     isAdmin
@@ -257,7 +254,6 @@ export function PresetsPane({ onSettled }: PresetsPaneProps = {}) {
                       (buffers[NEW_SHADER_PRESET_KEY]?.settings ??
                         useShaderPresetDraftStore.getState()
                           .settings) as Preset["settings"],
-                      tileTheme,
                     ),
                   ),
                 }}
@@ -268,7 +264,7 @@ export function PresetsPane({ onSettled }: PresetsPaneProps = {}) {
           )}
 
           {presets.map((preset) => {
-            const picture = thumbnails[thumbnailKey(preset, tileTheme)];
+            const picture = thumbnails[thumbnailKey(preset)];
             return (
               <div className={tileSlotStyle} key={preset.id}>
                 <button
@@ -286,7 +282,7 @@ export function PresetsPane({ onSettled }: PresetsPaneProps = {}) {
                         }
                       : {
                           background: shaderPresetSwatch(
-                            paletteFor(preset.settings, tileTheme),
+                            paletteFor(preset.settings),
                           ),
                         }
                   }
@@ -303,7 +299,6 @@ export function PresetsPane({ onSettled }: PresetsPaneProps = {}) {
 
       <ShaderPresetThumbnails
         presets={presets}
-        theme={tileTheme}
         onCaptured={(key, url) =>
           setThumbnails((was) => ({ ...was, [key]: url }))
         }

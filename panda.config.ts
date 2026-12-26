@@ -23,7 +23,6 @@ export default defineConfig({
   conditions: {
     extend: {
       starting: "@starting-style",
-      dark: '.dark &, [data-theme="dark"] &',
       ...LOOK_CONDITIONS,
       // Queries shared with JS are imported so the stylesheet and the script cannot drift.
       hasCursor: `@media ${HAS_CURSOR_QUERY}`,
@@ -69,6 +68,8 @@ export default defineConfig({
 
   // Panda's focus ring falls back to a hardcoded blue unless this is set.
   globalCss: {
+    // `only` also keeps a browser from darkening the page itself.
+    html: { colorScheme: "only light" },
     ":root": {
       "--corner-shape": "round",
       "--global-color-focus-ring": "var(--colors-outline-focus)",

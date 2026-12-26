@@ -584,7 +584,7 @@ describe("themed colours", () => {
 });
 
 describe("paletteFor", () => {
-  it("hands the shader one colour per stop, on the theme asked for", () => {
+  it("hands the shader one colour per stop, the light half of its pair", () => {
     const settings = {
       ...shaderPresetContentFor("cosmicTrack").settings,
       colors: [{ light: "#000000FF", dark: "#FFFFFFFF" }],
@@ -592,15 +592,10 @@ describe("paletteFor", () => {
       extraColors: { colorEdge: { light: "#FF0000FF", dark: "#00FF00FF" } },
     };
 
-    expect(paletteFor(settings, "light")).toEqual({
+    expect(paletteFor(settings)).toEqual({
       colors: ["#000000FF"],
       colorBack: "#EEEEEEFF",
       extraColors: { colorEdge: "#FF0000FF" },
-    });
-    expect(paletteFor(settings, "dark")).toEqual({
-      colors: ["#FFFFFFFF"],
-      colorBack: "#111111FF",
-      extraColors: { colorEdge: "#00FF00FF" },
     });
   });
 
@@ -609,7 +604,7 @@ describe("paletteFor", () => {
       "cosmicTrack",
     ).settings;
 
-    expect("colorBack" in paletteFor(settings, "light")).toBe(false);
+    expect("colorBack" in paletteFor(settings)).toBe(false);
   });
 });
 

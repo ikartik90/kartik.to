@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { useThemeStore } from "@/store/theme";
 import { useEditorStore } from "@/store/editor";
 import { useMetadataPanelStore } from "@/store/metadata-panel";
 import { saveGridLayout } from "@/app/actions/grid";
@@ -49,7 +48,6 @@ export type EditorKind = "shaderPreset" | "grid" | "document" | null;
 
 export interface CommandPaletteHandlers {
   isAdmin: boolean;
-  isDark: boolean;
   isEditMode: boolean;
   isHomeEditMode: boolean;
   /** Adds a demo to the grid's draft, not live; the homepage's Save writes it. */
@@ -68,7 +66,6 @@ export interface CommandPaletteHandlers {
   /** Commit whatever editor is open and STAY in it. ⌘S, everywhere. */
   handleSaveChanges: () => Promise<void>;
   handleDiscardAndExit: () => void;
-  handleThemeToggle: () => void;
   /** Each shader's newest published preset, newest first, minus the one on screen. */
   shaders: { presetId: string; label: string }[];
   handleOpenShader: (presetId: string) => void;
@@ -105,11 +102,6 @@ export function useCommandPalette(
 ): CommandPaletteHandlers {
   const isAdmin = useIsAdmin();
 
-  // Hydration guard for `isDark`, which reads matchMedia.
-  const [mounted, setMounted] = useState(false);
-  // eslint-disable-next-line react-hooks/set-state-in-effect
-  useEffect(() => setMounted(true), []);
-
   const pathname = usePathname();
   const router = useRouter();
 
@@ -139,14 +131,6 @@ export function useCommandPalette(
 
   const editCategory = useEditorStore((state) => state.category);
   const isPublished = useEditorStore((state) => state.isPublished);
-
-  const { mode, setMode } = useThemeStore();
-
-  const isDark =
-    mounted &&
-    (mode === "dark" ||
-      (mode === "system" &&
-        window.matchMedia("(prefers-color-scheme: dark)").matches));
 
   const [drafts, setDrafts] = useState<Post[]>([]);
 
@@ -324,11 +308,6 @@ export function useCommandPalette(
 
   const syncOtherTabs = () => {
     notifyContentUpdated();
-  };
-
-  const handleThemeToggle = () => {
-    setMode(isDark ? "light" : "dark");
-    close();
   };
 
   const handleOpenShader = (presetId: string) => {
@@ -689,7 +668,6 @@ export function useCommandPalette(
 
   return {
     isAdmin,
-    isDark,
     isEditMode,
     isHomeEditMode,
     handleNewWidget,
@@ -701,7 +679,6 @@ export function useCommandPalette(
     currentDraft,
     backTarget,
     handleBack,
-    handleThemeToggle,
     shaders,
     handleOpenShader,
     isShaderPlayground,

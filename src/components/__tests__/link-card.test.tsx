@@ -391,53 +391,13 @@ describe("LinkCard", () => {
     expect(scrim?.className).toContain("link-card__scrim--tone_dark");
   });
 
-  it("lets the words follow the reader's theme when no tone is set", () => {
+  it("leaves the words light when no tone is set", () => {
     const { container } = render(
       <LinkCard href="/work/atlas" title="Atlas" aspect="3/2" />,
     );
     expect(
       container.querySelector("[class*=link-card__scrim]")?.className,
     ).not.toContain("tone_");
-  });
-
-  it("carries a picture per theme, and shows one of them at a time", () => {
-    const { container } = render(
-      <LinkCard
-        href="/playground/shader"
-        aspect="1/1"
-        label="Shader"
-        cover={picture("/light.png")}
-        coverDark={picture("/dark.png")}
-      />,
-    );
-    const sources = [...container.querySelectorAll("img")].map((img) =>
-      img.getAttribute("src"),
-    );
-    expect(sources).toEqual(["/light.png", "/dark.png"]);
-  });
-
-  it("shows the one picture in both themes when only one was given", () => {
-    const { container } = render(
-      <LinkCard
-        href="/playground/shader"
-        aspect="1/1"
-        label="Shader"
-        cover={picture("/one.png")}
-      />,
-    );
-    expect(container.querySelectorAll("img").length).toBe(1);
-  });
-
-  it("counts a dark-only picture as a cover", () => {
-    render(
-      <LinkCard
-        href="/playground/shader"
-        aspect="1/1"
-        label="Shader"
-        coverDark={picture("/dark.png")}
-      />,
-    );
-    expect(screen.getByRole("link").hasAttribute("data-covered")).toBe(true);
   });
 
   it("plays a shader preset in place of its pictures", () => {
