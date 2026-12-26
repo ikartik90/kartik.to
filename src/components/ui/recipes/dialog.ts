@@ -2,16 +2,13 @@ import { defineRecipe } from "@pandacss/dev";
 
 export const dialogPanel = defineRecipe({
   className: "dialog-panel",
-  description: "A dialog's panel, in three `size`s.",
+  description: "A dialog's panel, in three `size`s, `bordered` or not.",
   base: {
     backgroundColor: "bg.sheet",
     level: "1",
     // Owns the glyph hue: the dialog's icon buttons are `color: inherit`.
     color: "ink.paragraph",
     borderRadius: "dialog",
-    borderWidth: "token(borderWidths.divider)",
-    borderStyle: "solid",
-    borderColor: "border.divider",
     overflow: "hidden",
     alignItems: "stretch",
     justifyContent: "flex-start",
@@ -33,9 +30,18 @@ export const dialogPanel = defineRecipe({
         height: "token(sizes.insertDialogHeight)",
       },
     },
+    bordered: {
+      true: {
+        borderWidth: "token(borderWidths.divider)",
+        borderStyle: "solid",
+        borderColor: "border.divider",
+      },
+      false: {},
+    },
   },
   defaultVariants: {
     size: "sm",
+    bordered: true,
   },
 });
 

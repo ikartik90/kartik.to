@@ -205,9 +205,8 @@ describe("the corners", () => {
     },
   );
 
-  it("cuts a dialog at 8px in both looks", () => {
-    expect(semanticTokens.radii.dialog.value).toBe("{radii.md}");
-    expect(tokens.spacing.md.value).toBe("8px");
+  it("cuts a dialog as it does the popovers and floating bars", () => {
+    expect(semanticTokens.radii.dialog).toEqual(semanticTokens.radii.popover);
   });
 
   it("holds Newline's largest step", () => {

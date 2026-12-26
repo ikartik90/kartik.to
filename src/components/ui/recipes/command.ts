@@ -1,21 +1,28 @@
 import { defineRecipe } from "@pandacss/dev";
 
-// Shared with `ConfirmDialog`, so a confirm opening as the palette closes reads as one panel.
 export const commandHeader = defineRecipe({
   className: "command-header",
-  description: "The command palette's top row, with a divider under it.",
+  description: "The top row of the command palette and the confirm dialog, `divided` from what follows or not.",
   base: {
     display: "flex",
     alignItems: "center",
     gap: "md",
     height: "token(spacing.4xl)",
     paddingInline: "lg",
-    borderBottomWidth: "token(borderWidths.divider)",
-    borderBottomStyle: "solid",
-    borderColor: "border.divider",
     flexShrink: 0,
     color: "ink.paragraph",
   },
+  variants: {
+    divided: {
+      true: {
+        borderBottomWidth: "token(borderWidths.divider)",
+        borderBottomStyle: "solid",
+        borderColor: "border.divider",
+      },
+      false: {},
+    },
+  },
+  defaultVariants: { divided: true },
 });
 
 export const commandList = defineRecipe({

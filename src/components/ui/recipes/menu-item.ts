@@ -2,7 +2,7 @@ import { defineRecipe } from "@pandacss/dev";
 
 export const menuItem = defineRecipe({
   className: "menu-item",
-  description: "A row in a menu; `surface` rounds it to suit what holds it.",
+  description: "A row in the command palette or the slash menu.",
   base: {
     display: "flex",
     alignItems: "center",
@@ -19,12 +19,4 @@ export const menuItem = defineRecipe({
       backgroundColor: "bg.field.hover",
     },
   },
-  variants: {
-    surface: {
-      popover: {},
-      // The panel's corner less the list's inset.
-      dialog: { borderRadius: "sm" },
-    },
-  },
-  defaultVariants: { surface: "popover" },
 });

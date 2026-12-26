@@ -202,7 +202,7 @@ export const semanticTokens = defineSemanticTokens({
     // Concentric with the icon buttons inside it.
     toolbar: byLook("{radii.md}", "{radii.xl}"),
     popover: byLook("{radii.md}", "{radii.xl}"),
-    dialog: { value: "{radii.md}" },
+    dialog: byLook("{radii.md}", "{radii.xl}"),
   },
 
   // Control heights. Newline's look has one for every control that stands alone.

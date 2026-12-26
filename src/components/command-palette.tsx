@@ -53,7 +53,7 @@ import ShaderIcon from "@/assets/icons/shader.svg";
 import QuoteIcon from "@/assets/icons/quote.svg";
 import ConsoleIcon from "@/assets/icons/console.svg";
 
-const inputRowStyle = commandHeader();
+const inputRowStyle = commandHeader({ divided: false });
 
 const inputStyle = css({
   flex: "1 0 0",
@@ -104,7 +104,7 @@ const groupHeadingStyle = css({
   color: "ink.paragraph/50",
 });
 
-const itemStyle = menuItem({ surface: "dialog" });
+const itemStyle = menuItem();
 
 const itemHotkeyStyle = cx(
   hotkey({ surface: "menu" }),
@@ -260,7 +260,7 @@ export function CommandPalette() {
         ref={dialogRef}
         align="top-center"
         aria-label="Command palette"
-        className={dialogPanel({ size: "sm" })}
+        className={dialogPanel({ size: "sm", bordered: false })}
         onClose={() => setIsOpen(false)}
       >
         <Command
