@@ -35,11 +35,15 @@ describe("WeatherBadge", () => {
     vi.unstubAllGlobals();
   });
 
-  it("names the place and draws its sky and temperature", async () => {
+  it("names the place, then its temperature, then draws its sky", async () => {
     const { container } = await mount();
     const badge = screen.getByRole("img", { name: "Weather in Toronto: 3°C, cloudy" });
-    expect(badge.textContent).toBe("3°Toronto");
-    expect(container.querySelector("[data-variant]")?.getAttribute("data-variant")).toBe(
+    expect(badge.textContent).toBe("Toronto3°");
+    const drawing = container.querySelector("[data-variant]")!;
+    expect(
+      screen.getByText("3°").compareDocumentPosition(drawing) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(drawing.getAttribute("data-variant")).toBe(
       "Weather=Cloudy, Time=Night",
     );
   });

@@ -6,7 +6,7 @@ import { HERO_OPENING_LINES, openingLineDelay, openingStepDelay } from "@/data/p
 import { tokens } from "@/data/theme/tokens";
 import { TYPE_SIZES } from "@/data/theme/type-sizes";
 
-// The page's opening starts here: the pills and the heading, then the lede.
+// The page's opening starts here: the pill and the heading, then the lede.
 const lineOpening = pageOpening({ part: "line" });
 const stepOpening = pageOpening({ part: "step" });
 const openingLine = (i: number) => ({
@@ -19,7 +19,7 @@ const ledeOpening = {
 };
 
 const heroStyle = css({
-  // Under the header's 5xl, whose 4xl buttons it centres, the pills sit 132px below the buttons; with main's 5xl gap
+  // Under the header's 5xl, whose 4xl buttons it centres, the pill sits 132px below the buttons; with main's 5xl gap
   // below, the cards sit 2 × 5xl under the words, or on a phone main's gap alone, so their top is in the first fold.
   paddingBlockStart: "5xl",
   paddingBlockEnd: { base: 0, md: "5xl" },
@@ -40,8 +40,8 @@ const wordsStyle = css({
   },
 });
 
-const pillsStyle = css({ gridArea: "pill", display: "flex", flexWrap: "wrap", gap: "md" });
 const pillStyle = css({
+  gridArea: "pill",
   display: "inline-flex",
   alignItems: "center",
   gap: "sm",
@@ -92,13 +92,10 @@ export function HomeHero() {
   return (
     <section className={heroStyle} aria-label="Introduction">
       <div className={wordsStyle}>
-        <div className={cx(pillsStyle, lineOpening)} {...openingLine(0)}>
-          <span className={pillStyle}>
-            <span className={dotStyle} aria-hidden />
-            {HOME_HERO.status.available}
-          </span>
-          <span className={pillStyle}>{HOME_HERO.status.location}</span>
-        </div>
+        <span className={cx(pillStyle, lineOpening)} {...openingLine(0)}>
+          <span className={dotStyle} aria-hidden />
+          {HOME_HERO.status}
+        </span>
         <h1 className={cx(headingStyle, lineOpening)} {...openingLine(1)}>
           {HEADINGS.map(({ lines, className }) => (
             <span key={lines[0]} className={className}>

@@ -7,20 +7,22 @@ import { useActionTooltip } from "./ui/action";
 import { Tooltip } from "./ui/tooltip";
 import { WeatherGraphic } from "./weather-graphic";
 
-// As large as a circle icon button, whatever the reading.
+// As tall as a circle icon button, the drawing filling a square of that size.
 const badgeStyle = css({
   display: "flex",
-  flexDirection: "column",
   alignItems: "center",
-  justifyContent: "center",
+  gap: "md",
   flexShrink: 0,
-  width: "token(spacing.4xl)",
   height: "token(spacing.4xl)",
-  // The largest the place's name can be and stay within the width.
-  fontSize: "10px",
-  lineHeight: "1.2",
   whiteSpace: "nowrap",
   color: "ink.body",
+});
+
+const wordsStyle = css({
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "flex-end",
+  textStyle: "sidenote",
 });
 
 // The page's own colour, feathered: what scrolls under a fixed bar would show through the words.
@@ -30,13 +32,20 @@ const backedStyle = css({
   boxShadow: "0 0 token(spacing.md) token(spacing.sm) token(colors.bg.canvas)",
 });
 
-const skyStyle = css({ display: "flex", alignItems: "center" });
+const drawingFrameStyle = css({
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  flexShrink: 0,
+  width: "token(spacing.4xl)",
+  height: "token(spacing.4xl)",
+});
 
+// Past its frame on every side, since about half the drawing is clear margin.
 const drawingStyle = css({
   flexShrink: 0,
-  width: "token(spacing.xxl)",
-  // The drawing has a clear margin of its own.
-  marginInlineStart: "calc(-1 * token(spacing.xs))",
+  width: "calc(1.7 * token(spacing.4xl))",
+  pointerEvents: "none",
 });
 
 interface WeatherBadgeProps {
@@ -68,13 +77,15 @@ export function WeatherBadge({ className, backed = false }: WeatherBadgeProps) {
         onPointerEnter={show}
         onPointerLeave={hide}
       >
-        <span className={skyStyle}>
+        <span className={wordsStyle}>
+          <span>{reading.place}</span>
+          <span>{degrees}</span>
+        </span>
+        <span className={drawingFrameStyle}>
           <span className={drawingStyle}>
             <WeatherGraphic condition={reading.condition} time={reading.time} label={null} />
           </span>
-          {degrees}
         </span>
-        <span>{reading.place}</span>
       </div>
       {tooltipNode}
     </>
