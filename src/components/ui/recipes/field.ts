@@ -3,7 +3,7 @@ import { defineSlotRecipe } from "@pandacss/dev";
 export const field = defineSlotRecipe({
   className: "field",
   description:
-    "A form field: a label, a framed control with optional icons, and a hint, in three `size`s. Inside the frame, `thumbnail` is the square before a value, `separator` the hairline between parts and `valueBox` a fixed-width readout. `labelFirst` puts a switch or checkbox after its label.",
+    "A form field: a label, a framed control with optional icons, and a hint, in three `size`s. Inside the frame, `thumbnail` is the square before a value, `separator` the hairline between parts, `gap` a cut between two that read as inputs of their own and `valueBox` a fixed-width readout. `labelFirst` puts a switch or checkbox after its label.",
   slots: [
     "root",
     "label",
@@ -11,6 +11,7 @@ export const field = defineSlotRecipe({
     "control",
     "hint",
     "separator",
+    "gap",
     "thumbnail",
     "valueBox",
   ],
@@ -78,6 +79,13 @@ export const field = defineSlotRecipe({
       backgroundColor: "bg.field.default",
       // Unseen at rest, its width kept so the focused edge moves nothing.
       borderColor: "transparent",
+      // Cut right through, so whatever the field stands on shows: just before the closing `valueBox`.
+      "&:has(> [data-field-gap])": {
+        "--gap-start":
+          "calc(token(sizes.fieldValue) + token(borderWidths.divider))",
+        maskImage:
+          "linear-gradient(to left, black var(--gap-start), transparent 0 calc(var(--gap-start) + token(spacing.xxs)), black 0)",
+      },
       // The single colour source for the leading icon and the control (both `color: inherit`).
       color: "ink.field.default",
       transition:
@@ -156,6 +164,11 @@ export const field = defineSlotRecipe({
         {
           backgroundColor: "border.field.focus",
         },
+    },
+    gap: {
+      alignSelf: "stretch",
+      flexShrink: 0,
+      width: "token(spacing.xxs)",
     },
     thumbnail: {
       position: "relative",

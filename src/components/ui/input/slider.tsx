@@ -64,7 +64,7 @@ export interface SliderProps {
   disabled?: boolean;
   /** Applied to the field frame. */
   className?: string;
-  /** Defaults to `<Slider.Track /><Slider.Output />`. */
+  /** Defaults to `<Slider.Track /><Slider.Gap /><Slider.Output />`. */
   children?: ReactNode;
 }
 
@@ -111,6 +111,7 @@ function SliderRoot({
         {children ?? (
           <>
             <SliderTrack />
+            <SliderGap />
             <SliderOutput />
           </>
         )}
@@ -273,6 +274,23 @@ const KEY_DELTA: Record<string, number | "min" | "max" | undefined> = {
   End: "max",
 };
 
+export type SliderGapProps = Omit<
+  HTMLAttributes<HTMLSpanElement>,
+  "children"
+>;
+
+function SliderGap({ className, ...rest }: SliderGapProps) {
+  const { styles } = useField("Slider.Gap");
+  return (
+    <span
+      aria-hidden
+      data-field-gap
+      className={cx(styles.gap, className)}
+      {...rest}
+    />
+  );
+}
+
 export type SliderOutputProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,
   "children" | "type" | "value" | "defaultValue"
@@ -346,5 +364,6 @@ function SliderOutput({
 
 export const Slider = Object.assign(SliderRoot, {
   Track: SliderTrack,
+  Gap: SliderGap,
   Output: SliderOutput,
 });
