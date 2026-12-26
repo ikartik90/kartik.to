@@ -183,7 +183,8 @@ export const cardVars = (cards: SheetTuning["cards"]): Record<`--${string}`, str
 
 // The project sheets' ground, under the About sheet's cards and the walk-through's comments.
 export const cardGroundStyle = css({
-  borderRadius: "var(--sheet-card-radius)",
+  borderRadius: "calc(var(--sheet-card-radius) * var(--corner-grow))",
+  cornerShape: "var(--corner-shape)",
   backgroundColor: "color-mix(in srgb, token(colors.bg.canvas) var(--sheet-card-opacity), transparent)",
   boxShadow: "var(--sheet-card-shadow)",
 });

@@ -214,7 +214,8 @@ export function Prototype() {
                 width: "360px",
                 height: "640px",
                 overflow: "hidden",
-                borderRadius: "xl",
+                // The device's own corner, not the site's.
+                borderRadius: "token(radii.xl)",
                 outline: "1px solid",
                 outlineColor: "border.imageOutline",
                 backgroundColor: "var(--gs-screen)",

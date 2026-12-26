@@ -18,7 +18,11 @@ const dotsStyle = css({
   backgroundSize: "token(spacing.sm) token(spacing.sm)",
   mixBlendMode: "color-dodge",
   pointerEvents: "none",
-  "&[data-inset]": { inset: "xxs", borderRadius: "calc(token(radii.lg) - token(spacing.xxs))" },
+  "&[data-inset]": {
+    inset: "xxs",
+    borderRadius: "calc((token(radii.lg) - token(spacing.xxs)) * var(--corner-grow))",
+    cornerShape: "var(--corner-shape)",
+  },
 });
 
 /** `mask` fades them, as a CSS mask image. */

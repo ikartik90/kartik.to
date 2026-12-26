@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { LEVELS } from "../levels";
-import { roundedCorner } from "../radius";
+import { RADIUS_UTILITIES, ROUND_CORNERS, roundedCorner } from "../radius";
 import { semanticTokens } from "../semantic-tokens";
 import { tokens } from "../tokens";
 import { NEWLINE_TYPE_SIZES, TYPE_SIZES } from "../type-sizes";
@@ -107,13 +107,39 @@ describe("levels", () => {
 });
 
 describe("roundedCorner", () => {
-  it("gives a radius step the look's corner and keeps a pill round", () => {
+  it("grows a radius step to the squircle that cuts as much, and keeps a pill round", () => {
     expect(roundedCorner("var(--radii-md)")).toEqual({
-      borderRadius: "var(--radii-md)",
+      borderRadius: "calc(var(--radii-md) * var(--corner-grow))",
       cornerShape: "var(--corner-shape)",
     });
-    expect(roundedCorner("var(--radii-full)").cornerShape).toBe("round");
+    expect(roundedCorner("var(--radii-full)")).toEqual({
+      borderRadius: "var(--radii-full)",
+      cornerShape: "round",
+    });
     expect(roundedCorner("8px")).toEqual({ borderRadius: "8px" });
+  });
+
+  it("gives one corner of a box the same", () => {
+    expect(RADIUS_UTILITIES.borderStartStartRadius.transform("inherit")).toEqual({
+      borderStartStartRadius: "inherit",
+      cornerStartStartShape: "inherit",
+    });
+    expect(RADIUS_UTILITIES.borderTopRadius.transform("0")).toEqual({
+      borderTopLeftRadius: "0",
+      borderTopRightRadius: "0",
+    });
+  });
+
+  it("leaves a browser without squircles its round corners, at the tokens' own radii", () => {
+    expect(ROUND_CORNERS["--corner-shape"]).toBe("round");
+    expect(ROUND_CORNERS["--corner-grow"]).toBe("1");
+  });
+
+  it("leaves a round button to its look: a circle in the current one", () => {
+    expect(roundedCorner("var(--radii-round-button)")).toHaveProperty(
+      "cornerShape",
+      "var(--round-button-shape)",
+    );
   });
 });
 
@@ -135,10 +161,6 @@ describe("the corners", () => {
       const { value } = semanticTokens.radii[part];
       expect(value.base).toBe(`{radii.${current}}`);
       expect(value._newline).toBe(`{radii.${newline}}`);
-      expect(roundedCorner(`var(--radii-${part})`)).toHaveProperty(
-        "cornerShape",
-        "var(--corner-shape)",
-      );
     },
   );
 

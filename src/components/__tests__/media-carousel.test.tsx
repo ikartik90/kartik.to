@@ -586,7 +586,7 @@ describe("MediaCarousel lightbox picture", () => {
 
   it("rounds the picture as its tile does, in shares of the frame's width", async () => {
     await openRounded();
-    expect(current().querySelector("img")!.style.borderRadius).toBe("3.125cqw");
+    expect(current().querySelector("img")!.style.borderRadius).toBe("calc(3.125cqw * var(--corner-grow))");
   });
 
   it("leaves the card behind it alone", async () => {
@@ -595,13 +595,13 @@ describe("MediaCarousel lightbox picture", () => {
     });
     const ground = current().querySelector<HTMLElement>("[data-background-effect]")!;
     expect(ground.style.borderRadius).toBe("");
-    expect(current().querySelector("img")!.style.borderRadius).toBe("3.125cqw");
+    expect(current().querySelector("img")!.style.borderRadius).toBe("calc(3.125cqw * var(--corner-grow))");
   });
 
   it("does not carry the previous image's corner across a step", async () => {
     const dialog = await openRounded();
     fireEvent.keyDown(dialog, { key: "ArrowRight" });
-    expect(current().querySelector("img")!.style.borderRadius).toBe("1.25cqw");
+    expect(current().querySelector("img")!.style.borderRadius).toBe("calc(1.25cqw * var(--corner-grow))");
   });
 
   it("leaves a square picture square at any size", async () => {

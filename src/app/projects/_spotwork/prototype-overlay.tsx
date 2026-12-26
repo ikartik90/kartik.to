@@ -207,7 +207,8 @@ const SPOTWORK_CURSOR = css.raw({ "--cursor-ink": "var(--sw-glyph-selected)", "-
 const windowStyle = css({
   position: "relative",
   overflow: "clip",
-  borderRadius: "calc(token(radii.md) * var(--window-scale, 1))",
+  borderRadius: "calc(token(radii.md) * var(--window-scale, 1) * var(--corner-grow))",
+  cornerShape: "var(--corner-shape)",
   boxShadow: "0 0 0 token(borderWidths.divider) var(--colors-border-image-outline)",
 });
 

@@ -14,8 +14,7 @@ export const switchField = defineSlotRecipe({
       padding: "none",
       margin: "none",
       appearance: "none",
-      // At least half of every track height, so each size stays a pill.
-      borderRadius: "lg",
+      borderRadius: "full",
       backgroundColor: "bg.field.default",
       // Inset box-shadow, not a border: a border shrinks the interior and off-centres the thumb.
       boxShadow:

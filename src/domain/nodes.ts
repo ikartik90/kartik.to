@@ -296,7 +296,7 @@ export function hasMediaLayout(media: MediaLayout): boolean {
 function mediaRadiusValue(media: MediaLayout): string | number {
   const radius = media.borderRadius ?? DEFAULT_MEDIA_RADIUS;
   if (radius === 0) return DEFAULT_MEDIA_RADIUS;
-  return `${(radius / MEDIA_PADDING_REFERENCE) * 100}cqw`;
+  return `calc(${(radius / MEDIA_PADDING_REFERENCE) * 100}cqw * var(--corner-grow))`;
 }
 
 /** For the lightbox, which can't be a query container: the radius against a measured width. */
@@ -372,7 +372,9 @@ export function mediaBoxStyle(media: MediaLayout): CSSProperties {
 }
 
 /** The corner is in `cqw`: a percentage border-radius resolves per axis and draws an ellipse. */
-export function mediaObjectStyle(media: MediaLayout): CSSProperties {
+export function mediaObjectStyle(
+  media: MediaLayout,
+): CSSProperties & { cornerShape?: string } {
   const objectFit = media.objectFit ?? DEFAULT_MEDIA_FIT;
   return {
     objectFit,
@@ -381,6 +383,7 @@ export function mediaObjectStyle(media: MediaLayout): CSSProperties {
       : {}),
     // Always stated, zero included, so it outranks any corner class the surface applies.
     borderRadius: mediaRadiusValue(media),
+    cornerShape: "var(--corner-shape)",
   };
 }
 

@@ -131,7 +131,7 @@ function slideCopy(held: Press) {
 
   const shown = getComputedStyle(media);
   const box = document.createElement("div");
-  box.style.cssText = `position:absolute;overflow:hidden;left:${picture.left - rect.left - cell.clientLeft}px;top:${picture.top - rect.top - cell.clientTop}px;width:${picture.width}px;height:${picture.height}px;border-radius:${shown.borderRadius}`;
+  box.style.cssText = `position:absolute;overflow:hidden;left:${picture.left - rect.left - cell.clientLeft}px;top:${picture.top - rect.top - cell.clientTop}px;width:${picture.width}px;height:${picture.height}px;border-radius:${shown.borderRadius};corner-shape:${shown.getPropertyValue("corner-shape")}`;
   const layers: HTMLElement[] = [];
   const copy = media.cloneNode(true) as HTMLElement;
   if (media instanceof HTMLVideoElement && copy instanceof HTMLVideoElement) {

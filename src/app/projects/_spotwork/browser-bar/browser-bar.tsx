@@ -114,7 +114,8 @@ const menuStyle = css({
   flexDirection: "column",
   padding: "sm",
   whiteSpace: "nowrap",
-  borderRadius: "sm",
+  // Safari's menu, not the site's: its own corner.
+  borderRadius: "token(radii.sm)",
   backgroundColor: "bg.canvas",
   boxShadow:
     "inset 0 0 0 token(borderWidths.divider) var(--colors-border-field-focus), 0 4px 16px var(--colors-shadow-sheet)",

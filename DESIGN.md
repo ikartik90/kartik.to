@@ -32,7 +32,7 @@ The canvas is `bg.0` and a sheet (dialog, popover, toolbar, panel) is `bg.1`. Wh
 
 The site is light only: it has no dark theme, and `color-scheme` keeps a browser from making one.
 
-`current` is slate greys, a pink highlight, Switzer and hairline dividers. `newline` is neutral greys, a blue highlight, Overused Grotesk with EB Garamond for prose, 1px dividers and squircle corners. `<html data-look="newline">` picks the second; `?look=newline` sets it for the tab and `?look=current` takes it off.
+`current` is slate greys, a pink highlight, Switzer and hairline dividers. `newline` is neutral greys, a blue highlight, Overused Grotesk with EB Garamond for prose, 1px dividers and larger corners. `<html data-look="newline">` picks the second; `?look=newline` sets it for the tab and `?look=current` takes it off.
 
 ## Type
 
@@ -40,6 +40,6 @@ The site is light only: it has no dark theme, and `color-scheme` keeps a browser
 
 ## Spacing, borders and layout
 
-- Padding, margin and gap take `spacing` tokens; corners take `radii`. A part with a corner of its own in each look has a token named for it (`button`, `field`, `popover`, `dialog`); anything else takes a step.
+- Padding, margin and gap take `spacing` tokens; corners take `radii`. A part with a corner of its own in each look has a token named for it (`button`, `field`, `popover`, `dialog`); anything else takes a step. In both looks a corner is a squircle where the browser draws `corner-shape`, its radius grown so it cuts as much as the token's circle would; elsewhere it is that circle. A radius computed by hand multiplies by `--corner-grow` and takes `--corner-shape`; clips and SVG use the token as it is. `full` stays round.
 - A divider is `token(borderWidths.divider)` wide.
 - An article is `sizes.articleShowcase` wide and its text `sizes.articleContent`.

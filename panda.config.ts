@@ -8,7 +8,7 @@ import { recipes, slotRecipes } from "./src/components/ui/recipes";
 import { keyframes } from "./src/data/theme/keyframes";
 import { LEVELS } from "./src/data/theme/levels";
 import { LOOK_CONDITIONS } from "./src/data/theme/looks";
-import { RADIUS_UTILITIES } from "./src/data/theme/radius";
+import { RADIUS_UTILITIES, ROUND_CORNERS, SQUIRCLE_CORNERS, SQUIRCLE_SUPPORT } from "./src/data/theme/radius";
 import { semanticTokens } from "./src/data/theme/semantic-tokens";
 import { textStyles } from "./src/data/theme/text-styles";
 import { tokens } from "./src/data/theme/tokens";
@@ -71,24 +71,12 @@ export default defineConfig({
     // `only` also keeps a browser from darkening the page itself.
     html: { colorScheme: "only light" },
     ":root": {
-      "--corner-shape": "round",
-      // Of a radius, the circular arc that looks like it: for clips, which are always cut circular.
-      "--corner-arc": "1",
+      ...ROUND_CORNERS,
       "--global-color-focus-ring": "var(--colors-outline-focus)",
     },
-    '[data-look="newline"]': { "--corner-shape": "squircle", "--corner-arc": "0.6" },
-    // A circular arc reads rounder than a squircle of the same radius: 0.6 of it looks alike.
-    "@supports not (corner-shape: squircle)": {
-      '[data-look="newline"]': {
-        "--corner-arc": "1",
-        "--radii-xs": "1px",
-        "--radii-sm": "2px",
-        "--radii-md": "5px",
-        "--radii-lg": "7px",
-        "--radii-xl": "10px",
-        "--radii-xxl": "12px",
-        "--radii-3xl": "17px",
-      },
+    [SQUIRCLE_SUPPORT]: {
+      ":root": SQUIRCLE_CORNERS,
+      '[data-look="newline"]': { "--round-button-shape": "var(--corner-shape)" },
     },
     // Stops iOS anchoring a text selection on a dragged sheet's header.
     "[data-sheet-grip]": {

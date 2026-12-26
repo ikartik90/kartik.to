@@ -221,6 +221,7 @@ describe("mediaFrameStyle / mediaObjectStyle", () => {
     expect(mediaObjectStyle({})).toEqual({
       objectFit: DEFAULT_MEDIA_FIT,
       borderRadius: DEFAULT_MEDIA_RADIUS,
+      cornerShape: "var(--corner-shape)",
     });
     expect(DEFAULT_MEDIA_RADIUS).toBe(0);
   });
@@ -240,7 +241,7 @@ describe("mediaFrameStyle / mediaObjectStyle", () => {
     const media = { borderRadius: 20, padding: 32 };
     expect(Object.keys(mediaFrameStyle(media))).not.toContain("borderRadius");
     expect(Object.keys(mediaBoxStyle(media))).not.toContain("borderRadius");
-    expect(mediaObjectStyle(media).borderRadius).toBe("3.125cqw");
+    expect(mediaObjectStyle(media).borderRadius).toBe("calc(3.125cqw * var(--corner-grow))");
   });
 
   it("declares the frame a query container and keeps the inset off it", () => {
@@ -277,9 +278,9 @@ describe("mediaFrameStyle / mediaObjectStyle", () => {
 
   it("scales the corner with the container, in width-relative units", () => {
     expect(mediaObjectStyle({ borderRadius: MEDIA_PADDING_REFERENCE }).borderRadius)
-      .toBe("100cqw");
+      .toBe("calc(100cqw * var(--corner-grow))");
     // 20 of 640 — 20px at the reference width, 10px at half of it.
-    expect(mediaObjectStyle({ borderRadius: 20 }).borderRadius).toBe("3.125cqw");
+    expect(mediaObjectStyle({ borderRadius: 20 }).borderRadius).toBe("calc(3.125cqw * var(--corner-grow))");
   });
 
   it("writes a square corner as a plain zero, which needs no container", () => {
@@ -290,7 +291,7 @@ describe("mediaFrameStyle / mediaObjectStyle", () => {
     expect(mediaRadiusPx({ borderRadius: 20 }, MEDIA_PADDING_REFERENCE * 2)).toBe(40);
     expect(mediaRadiusPx({ borderRadius: 20 }, MEDIA_PADDING_REFERENCE / 2)).toBe(10);
     expect(mediaRadiusPx({ borderRadius: 20 }, 1280)).toBe(
-      (parseFloat(mediaObjectStyle({ borderRadius: 20 }).borderRadius as string) /
+      (parseFloat((mediaObjectStyle({ borderRadius: 20 }).borderRadius as string).slice("calc(".length)) /
         100) *
         1280,
     );

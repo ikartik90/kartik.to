@@ -31,7 +31,7 @@ const pickStyle = css({
   alignItems: "flex-start",
   gap: "xs",
   padding: "sm",
-  borderRadius: "md",
+  borderRadius: "token(radii.md)",
   borderWidth: "token(borderWidths.divider)",
   borderStyle: "solid",
   borderColor: "border.divider",

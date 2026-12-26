@@ -290,8 +290,8 @@ const menuNavStyle = css({ position: "relative", width: "token(spacing.4xl)", he
 // The button is the list, closed: opening, it takes the button's place at its size and shape, and grows. No blur of its
 // own, which Safari may not clip with it.
 const listStyle = css({
-  "--button-corner": "calc(min(token(radii.roundButton), token(spacing.4xl) / 2) * var(--corner-arc))",
-  "--list-corner": "calc(token(radii.popover) * var(--corner-arc))",
+  "--button-corner": "min(token(radii.roundButton), token(spacing.4xl) / 2)",
+  "--list-corner": "token(radii.popover)",
   position: "absolute",
   insetBlockStart: 0,
   insetInlineStart: 0,
