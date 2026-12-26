@@ -112,6 +112,8 @@ export const WeatherReadingSchema = z.object({
   /** Celsius, unrounded. */
   temperatureC: z.number(),
   place: z.string().min(1),
+  /** The place's IANA zone. */
+  timeZone: z.string().min(1),
 });
 export type WeatherReading = z.infer<typeof WeatherReadingSchema>;
 

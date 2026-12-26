@@ -38,6 +38,7 @@ describe("getCurrentWeather", () => {
       time: "day",
       temperatureC: 23.7,
       place: WEATHER_LOCATION.place,
+      timeZone: "America/Toronto",
     });
   });
 

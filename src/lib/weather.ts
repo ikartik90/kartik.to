@@ -56,6 +56,7 @@ export async function getCurrentWeather(): Promise<WeatherReading | null> {
       time: timeOfDayFromIsDay(is_day),
       temperatureC: temperature_2m,
       place: WEATHER_LOCATION.place,
+      timeZone: WEATHER_LOCATION.timeZone,
     };
   } catch {
     return null;

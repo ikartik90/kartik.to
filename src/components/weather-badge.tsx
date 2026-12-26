@@ -2,6 +2,7 @@
 
 import { css, cx } from "../../styled-system/css";
 import { useCurrentWeather } from "@/hooks/use-current-weather";
+import { useLocalTime } from "@/hooks/use-local-time";
 import { DEGREE_RING, formatDegrees, weatherLabel } from "@/domain/weather";
 import { useActionTooltip } from "./ui/action";
 import { Tooltip } from "./ui/tooltip";
@@ -60,6 +61,7 @@ interface WeatherBadgeProps {
 
 export function WeatherBadge({ className, backed = false }: WeatherBadgeProps) {
   const reading = useCurrentWeather();
+  const time = useLocalTime(reading?.timeZone);
   const degrees = reading && `${formatDegrees(reading.temperatureC)}${DEGREE_RING}C`;
   const sky = reading && `${degrees}, ${weatherLabel(reading.condition).toLowerCase()}`;
   const { tooltipNode, show, hide } = useActionTooltip(
@@ -76,14 +78,14 @@ export function WeatherBadge({ className, backed = false }: WeatherBadgeProps) {
     <>
       <div
         role="img"
-        aria-label={`Weather in ${reading.place}: ${sky}`}
+        aria-label={`Weather in ${reading.place} at ${time}: ${sky}`}
         className={cx(badgeStyle, backed && backedStyle, className)}
         onPointerEnter={show}
         onPointerLeave={hide}
       >
         <span className={wordsStyle}>
           <span className={placeStyle}>{reading.place}</span>
-          <span className={temperatureStyle}>{degrees}</span>
+          <span className={temperatureStyle}>{`${time} · ${degrees}`}</span>
         </span>
         <span className={drawingFrameStyle}>
           <span className={drawingStyle}>

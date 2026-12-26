@@ -8,6 +8,7 @@ const reading: WeatherReading = {
   time: "night",
   temperatureC: 2.6,
   place: "Toronto",
+  timeZone: "America/Toronto",
 };
 
 const answer = (body: unknown, ok = true) =>
@@ -26,7 +27,7 @@ async function mount() {
 describe("WeatherBadge", () => {
   beforeEach(() => {
     vi.resetModules();
-    vi.useFakeTimers();
+    vi.useFakeTimers({ now: new Date("2026-12-26T15:43:20Z") });
     vi.stubGlobal("fetch", answer(reading));
   });
   afterEach(() => {
@@ -35,17 +36,27 @@ describe("WeatherBadge", () => {
     vi.unstubAllGlobals();
   });
 
-  it("names the place, then its temperature, then draws its sky", async () => {
+  it("names the place, then its time and temperature, then draws its sky", async () => {
     const { container } = await mount();
-    const badge = screen.getByRole("img", { name: "Weather in Toronto: 3°C, cloudy" });
-    expect(badge.textContent).toBe("Toronto3°C");
+    const badge = screen.getByRole("img", { name: "Weather in Toronto at 10:43 AM: 3°C, cloudy" });
+    expect(badge.textContent).toBe("Toronto10:43 AM · 3°C");
     const drawing = container.querySelector("[data-variant]")!;
     expect(
-      screen.getByText("3°C").compareDocumentPosition(drawing) & Node.DOCUMENT_POSITION_FOLLOWING,
+      screen.getByText("10:43 AM · 3°C").compareDocumentPosition(drawing) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
     expect(drawing.getAttribute("data-variant")).toBe(
       "Weather=Cloudy, Time=Night",
     );
+  });
+
+  it("keeps the place's own time, to the minute", async () => {
+    await mount();
+    await act(async () => void (await vi.advanceTimersByTimeAsync(39_000)));
+    expect(screen.getByText(/^10:43 AM/)).toBeDefined();
+    await act(async () => void (await vi.advanceTimersByTimeAsync(1_000)));
+    expect(screen.getByText(/^10:44 AM/)).toBeDefined();
+    await act(async () => void (await vi.advanceTimersByTimeAsync(76 * 60_000)));
+    expect(screen.getByText(/^12:00 PM/)).toBeDefined();
   });
 
   it("says the whole reading under the cursor", async () => {

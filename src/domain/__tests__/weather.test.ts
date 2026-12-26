@@ -195,6 +195,7 @@ describe("WeatherReadingSchema", () => {
     time: "night",
     temperatureC: 22.6,
     place: "Toronto",
+    timeZone: "America/Toronto",
   };
 
   it("accepts a complete reading", () => {

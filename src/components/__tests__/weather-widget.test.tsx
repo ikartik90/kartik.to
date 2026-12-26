@@ -10,6 +10,7 @@ const reading: WeatherReading = {
   time: "night",
   temperatureC: 22.6,
   place: WEATHER_LOCATION.place,
+  timeZone: WEATHER_LOCATION.timeZone,
 };
 
 function drawnSky(container: HTMLElement): string | null | undefined {
