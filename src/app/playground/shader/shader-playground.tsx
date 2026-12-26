@@ -199,7 +199,7 @@ const panelEntranceStyle = css({
 });
 
 /** The `propertiesPanel` recipe, not the component: its outside-press dismiss would close on the first click. */
-const panel = propertiesPanel();
+const panel = propertiesPanel({ surface: "canvas" });
 
 function Group({
   title,

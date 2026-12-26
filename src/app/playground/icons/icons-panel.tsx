@@ -119,6 +119,7 @@ export function IconsPanel({
   return (
     <PropertiesPanel
       ariaLabel="Icon properties"
+      surface="canvas"
       dismissOnOutsidePointer={false}
       onDismiss={onDismiss}
     >

@@ -206,13 +206,6 @@ const dropFrameStyle = css({
   textAlign: "center",
 });
 
-const triggerStyle = css({
-  position: "fixed",
-  insetBlockStart: "xxl",
-  insetInlineEnd: "xxl",
-  zIndex: 2,
-});
-
 export interface IconsPlaygroundProps {
   prerendered?: readonly PrerenderedIcon[];
 }
@@ -306,7 +299,16 @@ export function IconsPlayground({ prerendered = [] }: IconsPlaygroundProps) {
       // Reserved in the server HTML; the body's effect lands a paint too late.
       {...{ [PANEL_RESERVED_ATTR]: open || undefined }}
     >
-      <PlaygroundChrome />
+      <PlaygroundChrome>
+        {!open && !sheet && (
+          <Button variant="icon" aria-label="Icon properties" onClick={() => setOpen(true)}>
+            <PropertiesPanel.DockIcon />
+            <Button.Tooltip>
+              <Tooltip.Text>Icon properties</Tooltip.Text>
+            </Button.Tooltip>
+          </Button>
+        )}
+      </PlaygroundChrome>
 
       <div
         ref={canvasRef}
@@ -391,20 +393,6 @@ export function IconsPlayground({ prerendered = [] }: IconsPlaygroundProps) {
           />
         </div>
       </div>
-
-      {!open && !sheet && (
-        <Button
-          variant="icon"
-          aria-label="Icon properties"
-          className={triggerStyle}
-          onClick={() => setOpen(true)}
-        >
-          <PropertiesPanel.DockIcon />
-          <Button.Tooltip>
-            <Tooltip.Text>Icon properties</Tooltip.Text>
-          </Button.Tooltip>
-        </Button>
-      )}
 
       {open && (
         <IconsPanel

@@ -33,8 +33,6 @@ export const propertiesPanel = defineSlotRecipe({
       // The edge lives in a custom property so the bottom sheet can re-point it.
       "--panel-hairline":
         "inset token(borderWidths.divider) 0 0 var(--colors-border-divider)",
-      backgroundColor: "bg.sheet",
-      level: "1",
       boxShadow:
         "var(--panel-hairline), 0 4px 16px var(--colors-shadow-sheet)",
       // Scrolls on both axes: the rows have a fixed width a phone may not fit.
@@ -67,8 +65,6 @@ export const propertiesPanel = defineSlotRecipe({
       position: "sticky",
       insetBlockStart: 0,
       zIndex: 1,
-      backgroundColor: "bg.sheet",
-      level: "1",
       flexShrink: 0,
       display: "flex",
       alignItems: "center",
@@ -258,4 +254,20 @@ export const propertiesPanel = defineSlotRecipe({
       },
     },
   },
+  variants: {
+    surface: {
+      sheet: {
+        root: { backgroundColor: "bg.sheet", level: "1" },
+        header: { backgroundColor: "bg.sheet", level: "1" },
+      },
+      // The page's own ground, so what's inside stands as it does on the page.
+      canvas: {
+        root: { backgroundColor: "bg.canvas" },
+        header: { backgroundColor: "bg.canvas" },
+      },
+    },
+  },
+  defaultVariants: { surface: "sheet" },
+  // Chosen at runtime by the component's prop.
+  staticCss: [{ surface: ["*"] }],
 });

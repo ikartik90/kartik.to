@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { css } from "../../styled-system/css";
 import { MenuButton } from "@/components/menu-button";
 import { WeatherBadge } from "@/components/weather-badge";
@@ -42,13 +43,19 @@ const chromeRowStyle = css({
   "& > *": { pointerEvents: "auto" },
 });
 
-export function PlaygroundChrome() {
+const endStyle = css({ display: "flex", alignItems: "center", gap: "lg" });
+
+/** The bar over a playground: the menu, then the weather and, after it, the page's own `children`. */
+export function PlaygroundChrome({ children }: { children?: ReactNode }) {
   return (
     <div className={chromeStyle}>
       <ScrimBlur towards="bottom" />
       <div className={chromeRowStyle}>
         <MenuButton />
-        <WeatherBadge backed />
+        <div className={endStyle}>
+          <WeatherBadge backed />
+          {children}
+        </div>
       </div>
     </div>
   );

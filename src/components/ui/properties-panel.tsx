@@ -88,6 +88,8 @@ export interface PropertiesPanelProps {
   dismissOnOutsidePointer?: boolean;
   /** Default true; false for a page that opens with the panel up and draws nothing before it. */
   animateInset?: boolean;
+  /** Default `sheet`; `canvas` for a playground's, which stands on the page's own colour. */
+  surface?: "sheet" | "canvas";
   ref?: Ref<PropertiesPanelHandle>;
   children: ReactNode;
 }
@@ -99,10 +101,11 @@ function PropertiesPanelRoot({
   ignoreSelector,
   dismissOnOutsidePointer,
   animateInset,
+  surface,
   ref,
   children,
 }: PropertiesPanelProps) {
-  const styles = propertiesPanel();
+  const styles = propertiesPanel({ surface });
 
   // Every dismissal holds the panel through its exit slide before telling the consumer, which unmounts it.
   const [exiting, setExiting] = useState(false);

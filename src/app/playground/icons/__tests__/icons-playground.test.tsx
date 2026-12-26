@@ -308,6 +308,14 @@ describe("on a phone", () => {
   const panel = () => screen.queryByRole("dialog", { name: "Icon properties" });
   const dock = () => screen.queryByRole("button", { name: "Icon properties" });
 
+  it("folds into the bar the menu is in, so it stands level with it and clear of the weather", async () => {
+    await open();
+    await userEvent.click(screen.getByRole("button", { name: "Close properties panel" }));
+    await waitFor(() => expect(dock()).not.toBeNull());
+    const menu = screen.getByRole("button", { name: "Menu" });
+    expect(menu.parentElement!.parentElement!.contains(dock())).toBe(true);
+  });
+
   it("opens with the sheet down, and the way back up in the search box", async () => {
     asPhone();
     await open();

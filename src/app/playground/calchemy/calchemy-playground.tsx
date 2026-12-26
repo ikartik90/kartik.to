@@ -1136,6 +1136,7 @@ export function CalchemyPlayground() {
         <PropertiesPanel
           ref={sidebar}
           ariaLabel="Parser Settings"
+          surface="canvas"
           dismissOnOutsidePointer={false}
           // Rail and year arrive together, so an inset slide would only shift the calendar (CLS).
           animateInset={false}
