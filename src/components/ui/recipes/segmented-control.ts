@@ -19,7 +19,7 @@ export const segmentedControl = defineSlotRecipe({
       flexBasis: 0,
       minWidth: 0,
       justifyContent: "center",
-      // Stretch to the rail's 28px; the option's own padding would stand 2px proud of it.
+      // Stretch to the rail's height, whatever the option's own padding makes it.
       alignSelf: "stretch",
       position: "relative",
 
@@ -65,7 +65,7 @@ export const segmentedControl = defineSlotRecipe({
         option: {
           flexGrow: 0,
           flexBasis: "auto",
-          width: "token(sizes.toolbarButton)",
+          width: "token(sizes.inputSm)",
         },
       },
     },

@@ -42,7 +42,7 @@ const swatchGridCellStyle = css({
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  height: "token(sizes.toolbarButton)",
+  height: "token(sizes.inputSm)",
   minWidth: 0,
   borderRadius: "sm",
   overflow: "hidden",

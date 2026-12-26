@@ -23,8 +23,9 @@ const editRow = {
     minWidth: 0,
     alignItems: "center",
     gap: "sm",
-    height: "token(spacing.4xl)",
-    paddingInline: "xs",
+    height: "token(spacing.full)",
+    // Its words stand further in from the ends than Newline's toolbar keeps its buttons.
+    paddingInline: { base: "xs", _newline: "calc(token(spacing.sm) + token(spacing.xs))" },
   }),
   input: css({
     flex: "1 0 0",
@@ -38,7 +39,7 @@ const editRow = {
     focusVisibleRing: "none",
     _placeholder: { color: "ink.body/40" },
   }),
-  // Button height, so a stretched divider stops at 28px, not the toolbar's 40.
+  // Button height, so a stretched divider stops with the buttons, short of the toolbar's edges.
   options: css({
     display: "flex",
     alignItems: "center",

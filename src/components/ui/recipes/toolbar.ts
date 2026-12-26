@@ -3,7 +3,7 @@ import { defineRecipe } from "@pandacss/dev";
 export const toolbar = defineRecipe({
   className: "toolbar",
   description:
-    "A horizontal rail of controls. `tone` sets its fill, `fit` whether it hugs its content or fills the row, `size` its height.",
+    "A horizontal rail of controls. `tone` sets its fill, `fit` whether it hugs its content or fills the row, `size` whether it stands alone (`md`) or is an input (`sm`).",
   base: {
     display: "flex",
     alignItems: "center",
@@ -26,14 +26,18 @@ export const toolbar = defineRecipe({
     size: {
       md: {
         gap: "sm",
-        height: "token(spacing.4xl)",
-        // 6px: the scale has no step between 4 and 8.
-        paddingInline: "calc(token(spacing.sm) + token(spacing.xs))",
+        height: "token(sizes.toolbar)",
+        // 6px: the scale has no step between 4 and 8. In Newline's look, 2px with the edge each caller
+        // draws: what the 28px items leave above and below.
+        paddingInline: {
+          base: "calc(token(spacing.sm) + token(spacing.xs))",
+          _newline: "calc(token(spacing.xs) - token(borderWidths.divider))",
+        },
         borderRadius: "toolbar",
       },
       sm: {
         gap: "none",
-        height: "token(sizes.toolbarButton)",
+        height: "token(sizes.inputSm)",
         paddingInline: "none",
         borderRadius: "field",
         // Also zeroes the gap of a nested `OptionList` row. Not `:where()`, which would tie with

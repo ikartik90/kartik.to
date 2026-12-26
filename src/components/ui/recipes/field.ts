@@ -205,7 +205,7 @@ export const field = defineSlotRecipe({
         control: { textStyle: "bodySmall" },
         hint: { textStyle: "fineprint" },
         frame: {
-          height: "calc(token(spacing.xxl) + token(spacing.md))",
+          height: "token(sizes.inputSm)",
           // Here, not in the base: a variant's layer outranks it.
           "&:has(textarea)": { height: "auto" },
         },
@@ -224,7 +224,7 @@ export const field = defineSlotRecipe({
         control: { textStyle: "bodyLarge" },
         hint: { textStyle: "sidenote" },
         frame: {
-          height: "token(spacing.4xl)",
+          height: "token(sizes.input)",
           "&:has(textarea)": { height: "auto" },
         },
         root: {
@@ -240,7 +240,7 @@ export const field = defineSlotRecipe({
         control: { textStyle: "subheading" },
         hint: { textStyle: "bodySmall" },
         frame: {
-          height: "calc(token(spacing.4xl) + token(spacing.md))",
+          height: "token(sizes.inputLg)",
           "&:has(textarea)": { height: "auto" },
         },
         root: {

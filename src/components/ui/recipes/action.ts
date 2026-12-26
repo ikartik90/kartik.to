@@ -55,7 +55,7 @@ export const action = defineRecipe({
         alignItems: "center",
         justifyContent: "center",
         gap: "md",
-        height: "token(spacing.4xl)",
+        height: "token(sizes.button)",
         minWidth: "token(spacing.5xl)",
         paddingInline: "lg",
         borderRadius: "button",

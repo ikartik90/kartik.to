@@ -120,12 +120,12 @@ const timeFieldStyle = css({
   minWidth: 0,
 });
 
-// One frame tall (`spacing.4xl`, the `md` frame) on the row's foot, so it centres on the frames.
+// One frame tall (`sizes.input`, the `md` frame) on the row's foot, so it centres on the frames.
 const hyphenStyle = css({
   display: "flex",
   alignItems: "center",
   flexShrink: 0,
-  height: "token(spacing.4xl)",
+  height: "token(sizes.input)",
   color: "ink.field.muted",
   textStyle: "bodyLarge",
   userSelect: "none",
@@ -255,12 +255,10 @@ const weekdaysLabelStyle = css({
 const weekdaysFrameStyle = css({
   display: "inline-flex",
   alignItems: "center",
-  height: "token(spacing.4xl)",
-  paddingInline: "md",
-  borderRadius: "sm",
+  height: "token(sizes.input)",
+  paddingInline: { base: "md", _newline: "xs" },
+  borderRadius: "field",
   backgroundColor: "bg.field.default",
-  boxShadow:
-    "inset 0 0 0 token(borderWidths.divider) var(--colors-border-field-default)",
   width: "fit-content",
 });
 

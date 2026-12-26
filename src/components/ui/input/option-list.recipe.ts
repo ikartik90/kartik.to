@@ -16,7 +16,7 @@ export const optionList = defineSlotRecipe({
     search: {
       flexShrink: 0,
       width: "token(spacing.full)",
-      height: "token(spacing.4xl)",
+      height: "token(sizes.input)",
       paddingInline: "md",
       paddingBlock: "none",
       border: "none",
@@ -170,7 +170,7 @@ export const optionList = defineSlotRecipe({
       md: {},
       sm: {
         search: {
-          height: "token(sizes.optionSearchSm)",
+          height: "token(sizes.inputSm)",
           textStyle: "bodySmall",
         },
         list: {

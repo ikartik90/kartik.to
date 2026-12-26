@@ -32,7 +32,7 @@ export function Header() {
   return (
     <header data-site-header className={headerStyle} style={headingDelay}>
       <div data-site-menu>
-        <MenuButton shape="circle" className={fadeOpening} />
+        <MenuButton className={fadeOpening} />
       </div>
       <div data-site-weather>
         <WeatherBadge className={fadeOpening} />

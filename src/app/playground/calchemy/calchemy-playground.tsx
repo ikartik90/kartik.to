@@ -126,7 +126,7 @@ function readableRows(
 
 const BAR_INSET = "token(spacing.3xl)";
 const BAR_WIDTH = "min(480px, calc(100dvw - 2 * token(spacing.3xl)))";
-const BAR_ROW_HEIGHT = "token(spacing.4xl)";
+const BAR_ROW_HEIGHT = "token(sizes.input)";
 const BAR_HEIGHT = `var(--bar-height, calc(2 * ${BAR_ROW_HEIGHT}))`;
 const SCRIM_CLEARANCE = "token(spacing.3xl)";
 
@@ -296,6 +296,8 @@ const kindsStyle = css({
   // `flex`, not `width`: the toolbar's `flex: 1 1 0` outranks any width.
   flex: "0 0 auto",
   width: "fit-content",
+  // An item of the bar here, as its buttons are.
+  height: "token(sizes.toolbarButton)",
   "& [role='option']": { flexBasis: "auto", paddingInline: "md" },
 });
 

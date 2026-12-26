@@ -31,7 +31,7 @@ const temperatureStyle = css({ textStyle: "bodyLarge", lineHeight: "1.2" });
 
 // The page's own colour, feathered: what scrolls under a fixed bar would show through the words.
 const backedStyle = css({
-  borderRadius: "toolbar",
+  borderRadius: "button",
   backgroundColor: "bg.canvas",
   boxShadow: "0 0 token(spacing.md) token(spacing.sm) token(colors.bg.canvas)",
 });

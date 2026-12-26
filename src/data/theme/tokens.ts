@@ -50,11 +50,8 @@ export const tokens = defineTokens({
     fieldValue: { value: "60px" },
     // 24px line + 2×4 inset.
     optionRow: { value: "32px" },
-    // The small list: the row is the 14/24 line box; the search strip adds a 2px inset.
+    // The small list: the row is the 14/24 line box.
     optionRowSm: { value: "calc({sizes.optionRow} - 2 * {spacing.sm})" },
-    optionSearchSm: {
-      value: "calc({sizes.optionRowSm} + 2 * {spacing.xs})",
-    },
     listBullet: { value: "8px" },
     listBulletGlyph: { value: "20px" },
     toolbarButton: { value: "28px" },

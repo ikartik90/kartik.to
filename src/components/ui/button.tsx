@@ -33,6 +33,8 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   size?: ActionSize;
   /** Applies to the `icon` variant only. */
   shape?: ActionShape;
+  /** Whether it blurs what's under it. Measured when unset, which a faded backing over moving content reads as solid. */
+  floating?: boolean;
 }
 
 function ButtonRoot(
@@ -41,6 +43,7 @@ function ButtonRoot(
     emphasis,
     size = "md",
     shape = "square",
+    floating,
     className,
     type = "button",
     children,
@@ -69,8 +72,8 @@ function ButtonRoot(
   );
   useEffect(() => {
     const button = own.current;
-    if (button) button.toggleAttribute("data-floating", floatsOverContent(button));
-  }, []);
+    if (button) button.toggleAttribute("data-floating", floating ?? floatsOverContent(button));
+  }, [floating]);
 
   return (
     <>

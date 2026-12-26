@@ -152,7 +152,7 @@ export const propertiesPanel = defineSlotRecipe({
       },
       // A one-cell-high band, so the label shares the first row's midline.
       "& [data-property-control][data-control-align='start'] > label": {
-        minHeight: "token(sizes.toolbarButton)",
+        minHeight: "token(sizes.inputSm)",
         display: "flex",
         alignItems: "center",
       },

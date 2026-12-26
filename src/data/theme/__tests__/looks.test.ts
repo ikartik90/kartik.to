@@ -175,6 +175,16 @@ describe("roundedCorner", () => {
   });
 });
 
+describe("the control heights", () => {
+  it.each(["toolbar", "button", "inputSm", "input", "inputLg"] as const)(
+    "makes a %s 32px in Newline's look",
+    (part) => {
+      expect(semanticTokens.sizes[part].value._newline).toBe("{spacing.3xl}");
+      expect(tokens.spacing["3xl"].value).toBe("32px");
+    },
+  );
+});
+
 describe("the corners", () => {
   // Newline's own, part for part (its `rounded-*` classes); the current look keeps the site's.
   it.each([
@@ -184,7 +194,7 @@ describe("the corners", () => {
     ["field", "sm", "lg"],
     ["row", "sm", "lg"],
     ["card", "md", "lg"],
-    ["toolbar", "md", "lg"],
+    ["toolbar", "md", "xl"],
     ["popover", "md", "xl"],
     ["dialog", "md", "3xl"],
   ] as const)(

@@ -29,6 +29,18 @@ describe("MenuButton", () => {
     stop();
   });
 
+  it("is a frosted circle, even over a bar with a fading backdrop", () => {
+    render(
+      <div style={{ position: "fixed", backgroundImage: "linear-gradient(white, transparent)" }}>
+        <MenuButton />
+      </div>,
+    );
+
+    const button = screen.getByRole("button", { name: "Menu" });
+    expect(button.className).toContain("shape_circle");
+    expect(button.hasAttribute("data-floating")).toBe(true);
+  });
+
   it("writes the shortcut with the key the platform actually types", () => {
     stubPlatform("Windows");
     render(<MenuButton />);

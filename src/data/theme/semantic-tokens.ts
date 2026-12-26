@@ -199,9 +199,19 @@ export const semanticTokens = defineSemanticTokens({
     field: byLook("{radii.sm}", "{radii.lg}"),
     row: byLook("{radii.sm}", "{radii.lg}"),
     card: byLook("{radii.md}", "{radii.lg}"),
-    toolbar: byLook("{radii.md}", "{radii.lg}"),
+    // Concentric with the icon buttons inside it.
+    toolbar: byLook("{radii.md}", "{radii.xl}"),
     popover: byLook("{radii.md}", "{radii.xl}"),
     dialog: byLook("{radii.md}", "{radii.3xl}"),
+  },
+
+  // Control heights. Newline's look has one for every control that stands alone.
+  sizes: {
+    toolbar: byLook("{spacing.4xl}", "{spacing.3xl}"),
+    button: byLook("{spacing.4xl}", "{spacing.3xl}"),
+    inputSm: byLook("{sizes.toolbarButton}", "{spacing.3xl}"),
+    input: byLook("{spacing.4xl}", "{spacing.3xl}"),
+    inputLg: byLook("calc({spacing.4xl} + {spacing.md})", "{spacing.3xl}"),
   },
 
   borderWidths: {

@@ -39,7 +39,7 @@ import { useIconLibrary } from "./use-icon-library";
 import { useIconMarquee } from "./use-icon-marquee";
 
 const BAR_INSET = "token(spacing.3xl)";
-const BAR_ROW = "token(spacing.4xl)";
+const BAR_ROW = "token(sizes.input)";
 const BAR_LEDGE = "token(sizes.toolbarButton)";
 /** How far the ledge tucks under the pill, hiding its square bottom corners. */
 const BAR_LEDGE_OVERLAP = "token(spacing.xxs)";

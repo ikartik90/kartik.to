@@ -85,7 +85,7 @@ const pageStyle = css({
   _bottomSheet: {
     "--sheet-space": "50dvh",
     "--chrome-band": "calc(token(spacing.md) + token(spacing.4xl))",
-    "--rail-space": "calc(token(spacing.4xl) + token(spacing.md))",
+    "--rail-space": "calc(token(sizes.toolbar) + token(spacing.md))",
     "--canvas-head": "var(--chrome-band)",
     "--canvas-foot": "max(var(--sheet-space), var(--presets-space))",
     "--card-gutter": "token(spacing.md)",
@@ -138,14 +138,14 @@ const panelReopenStyle = css({
   color: "ink.field.default",
 
   position: "absolute",
-  insetBlockStart: "calc((var(--chrome-band) - token(spacing.4xl)) / 2)",
+  insetBlockStart: "calc((var(--chrome-band) - token(sizes.toolbar)) / 2)",
   insetInline: 0,
   marginInline: "auto",
   // Both insets are 0, so without this the strip would fill the canvas.
   width: "max-content",
 
   "--entrance-from":
-    "calc(-100% - (var(--chrome-band) - token(spacing.4xl)) / 2)",
+    "calc(-100% - (var(--chrome-band) - token(sizes.toolbar)) / 2)",
 
   // Hidden, not unmounted, while it waits; `visibility` keeps it out of the tab order.
   visibility: "hidden",

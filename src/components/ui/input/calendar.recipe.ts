@@ -26,7 +26,7 @@ export const calendar = defineSlotRecipe({
     },
     search: {
       width: "token(spacing.full)",
-      height: "token(spacing.4xl)",
+      height: "token(sizes.input)",
       paddingInline: "md",
       paddingBlock: "none",
       border: "none",
@@ -180,19 +180,19 @@ export const calendar = defineSlotRecipe({
     size: {
       sm: {
         search: {
-          height: "calc(token(spacing.xxl) + token(spacing.md))",
+          height: "token(sizes.inputSm)",
           textStyle: "bodySmall",
         },
       },
       md: {
         search: {
-          height: "token(spacing.4xl)",
+          height: "token(sizes.input)",
           textStyle: "bodyLarge",
         },
       },
       lg: {
         search: {
-          height: "calc(token(spacing.4xl) + token(spacing.md))",
+          height: "token(sizes.inputLg)",
           textStyle: "subheading",
         },
       },

@@ -145,7 +145,7 @@ const wireButtonStyle = css({
   whiteSpace: "nowrap",
   display: "flex",
   alignItems: "center",
-  height: "token(spacing.4xl)",
+  height: "token(sizes.button)",
   paddingInline: "lg",
   borderRadius: "md",
 });
@@ -155,7 +155,7 @@ const wirePrimaryButtonStyle = css({
   color: "ink.field.placeholder",
   whiteSpace: "nowrap",
   paddingInline: "lg",
-  height: "token(spacing.4xl)",
+  height: "token(sizes.button)",
   display: "flex",
   alignItems: "center",
   borderRadius: "md",
