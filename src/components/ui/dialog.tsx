@@ -84,8 +84,11 @@ const dialogRecipe = cva({
         marginBlockEnd: "auto",
       },
       "top-center": {
-        marginBlockStart: "25dvh",
+        // A caller with a field sets `--visible-height` (`useVisibleHeight`), so a keyboard can't cover the panel.
+        marginBlockStart: "calc(var(--visible-height, 100dvh) * 0.25)",
         marginBlockEnd: "auto",
+        // The browser's own cap allows for no margin, so the panel's foot would run off screen.
+        maxHeight: "calc(var(--visible-height, 100dvh) * 0.75 - token(spacing.xl))",
       },
       center: {
         marginBlock: "auto",

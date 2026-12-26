@@ -196,7 +196,6 @@ describe("the corners", () => {
     ["card", "md", "lg"],
     ["toolbar", "md", "xl"],
     ["popover", "md", "xl"],
-    ["dialog", "md", "3xl"],
   ] as const)(
     "cuts a %s at %s, and at %s in Newline's look",
     (part, current, newline) => {
@@ -205,6 +204,11 @@ describe("the corners", () => {
       expect(value._newline).toBe(`{radii.${newline}}`);
     },
   );
+
+  it("cuts a dialog at 8px in both looks", () => {
+    expect(semanticTokens.radii.dialog.value).toBe("{radii.md}");
+    expect(tokens.spacing.md.value).toBe("8px");
+  });
 
   it("holds Newline's largest step", () => {
     expect(tokens.radii["3xl"].value).toBe("28px");

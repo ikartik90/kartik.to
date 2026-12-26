@@ -58,7 +58,7 @@ const messageStyle = css({
   textWrap: "pretty",
 });
 
-const itemStyle = menuItem();
+const itemStyle = menuItem({ surface: "dialog" });
 const iconStyle = menuIcon();
 
 const itemHotkeyStyle = cx(

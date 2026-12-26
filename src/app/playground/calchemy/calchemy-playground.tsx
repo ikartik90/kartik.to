@@ -126,7 +126,7 @@ function readableRows(
 
 const BAR_INSET = "token(spacing.3xl)";
 const BAR_WIDTH = "min(480px, calc(100dvw - 2 * token(spacing.3xl)))";
-const BAR_ROW_HEIGHT = "token(sizes.input)";
+const BAR_ROW_HEIGHT = "token(spacing.4xl)";
 const BAR_HEIGHT = `var(--bar-height, calc(2 * ${BAR_ROW_HEIGHT}))`;
 const SCRIM_CLEARANCE = "token(spacing.3xl)";
 

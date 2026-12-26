@@ -21,6 +21,7 @@ import {
 } from "@/components/confirm-dialog";
 import { useCommandPalette } from "@/hooks/use-command-palette";
 import { useHasCursor } from "@/hooks/use-has-cursor";
+import { useVisibleHeight } from "@/hooks/use-visible-height";
 import { useShortcutLabel } from "@/hooks/use-shortcut-label";
 import { subscribeCommandPalette } from "@/utils/command-palette-channel";
 import { takePaletteIntent } from "@/utils/palette-intent";
@@ -103,7 +104,7 @@ const groupHeadingStyle = css({
   color: "ink.paragraph/50",
 });
 
-const itemStyle = menuItem();
+const itemStyle = menuItem({ surface: "dialog" });
 
 const itemHotkeyStyle = cx(
   hotkey({ surface: "menu" }),
@@ -152,6 +153,7 @@ export function CommandPalette() {
 
   /** Gates `autoFocus`: `useHasCursor` settles after hydration, while the dialog is still closed. */
   const [isOpen, setIsOpen] = useState(false);
+  useVisibleHeight(dialogRef, isOpen);
 
   const [search, setSearch] = useState("");
 

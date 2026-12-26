@@ -11,7 +11,7 @@ const rowStyle = css({
   alignItems: "center",
   gap: "md",
   flexShrink: 0,
-  height: "token(sizes.input)",
+  height: "token(spacing.4xl)",
   paddingInline: "lg",
   "&:not(:first-child)": {
     borderTopWidth: "token(borderWidths.divider)",
