@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { css, cx } from "../../../../styled-system/css";
+import { menuItem } from "../../../../styled-system/recipes";
 import { token } from "../../../../styled-system/tokens";
 import { Button } from "@/components/ui/button";
-import { Popover } from "@/components/ui/popover";
 import { Tooltip } from "@/components/ui/tooltip";
+import EllipsisIcon from "@/assets/icons/ellipsis.svg";
 import PlayIcon from "@/assets/icons/play.svg";
+import { useDismiss } from "@/hooks/use-dismiss";
 import { DEMO, NAV } from "./copy";
 
 // The overlay's nav: the projects in a menu below the window (`ProjectDock`), the versions and Play above it
@@ -282,22 +284,52 @@ export function ProjectDock({
   );
 }
 
-const menuNavStyle = css({ position: "relative" });
+const menuNavStyle = css({ position: "relative", width: "token(spacing.4xl)", height: "token(spacing.4xl)" });
 
-// The dock's pills, stacked under its dots, each on one line however narrow the dots are.
-const menuStyle = css({
+// The button is the list, closed: one glass, clipped to the button's shape at its top left corner until it opens.
+const listStyle = css({
+  "--button-corner": "calc(token(spacing.4xl) / 2)",
+  "--list-corner": "token(radii.popover)",
+  // Clips are cut circular, and this much of a squircle's radius looks alike.
+  _newline: {
+    "--button-corner": "calc(token(spacing.4xl) / 2 * 0.6)",
+    "--list-corner": "calc(token(radii.popover) * 0.6)",
+  },
   position: "absolute",
-  insetBlockStart: "calc(100% + token(spacing.md))",
+  insetBlockStart: 0,
   insetInlineStart: 0,
   width: "max-content",
-  display: "flex",
-  flexDirection: "column",
-  alignItems: "flex-start",
-  gap: "md",
+  padding: "sm",
+  borderRadius: "popover",
+  backgroundColor: "bg.glass.default",
+  clipPath:
+    "inset(0 calc(100% - token(spacing.4xl)) calc(100% - token(spacing.4xl)) 0 round var(--button-corner))",
+  transition: "clip-path 200ms ease-out, background-color 200ms ease-out",
+  // Opaque, as the app's window shows through the glass behind the words.
+  "&[data-open]": { clipPath: "inset(0 0 0 0 round var(--list-corner))", backgroundColor: "bg.sheet" },
 });
 
-/** The projects' menu on a phone upright, which has no pointer to hover it open: its dots, a button that opens
- * the projects under it. */
+const listItemStyle = css({
+  height: "token(spacing.4xl)",
+  paddingInline: "lg",
+  whiteSpace: "nowrap",
+  opacity: 0,
+  transition: "opacity 100ms ease-out",
+  "[data-open] > &": { opacity: 1, transitionDuration: "200ms" },
+  "&:not([aria-current=true]):is(:hover, :active)": { backgroundColor: "bg.field.hover" },
+  "&[aria-current=true]": { backgroundColor: "bg.field.selected", color: "ink.field.selected" },
+});
+
+const listButtonStyle = css({
+  position: "absolute",
+  inset: 0,
+  transition: "opacity 100ms ease-out",
+  "&[aria-expanded=true]": { opacity: 0, pointerEvents: "none" },
+});
+
+const STEPS: Record<string, number> = { ArrowDown: 1, ArrowUp: -1 };
+
+/** The projects' menu on a phone, which has no pointer to hover it open: an icon button that expands into their list. */
 export function ProjectMenu({
   projects,
   value,
@@ -310,47 +342,70 @@ export function ProjectMenu({
   className?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const nav = useRef<HTMLElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const list = useRef<HTMLDivElement>(null);
+  const close = () => {
+    setOpen(false);
+    button.current?.focus({ preventScroll: true });
+  };
+  useDismiss({ ref: nav, onDismiss: close, enabled: open });
+
+  // Once the list is no longer inert.
+  useEffect(() => {
+    if (open) list.current?.querySelector<HTMLElement>("[aria-current=true]")?.focus({ preventScroll: true });
+  }, [open]);
+
+  const step = (event: KeyboardEvent) => {
+    const by = STEPS[event.key];
+    if (!by) return;
+    event.preventDefault();
+    const items = [...event.currentTarget.children] as HTMLElement[];
+    items.at((items.indexOf(document.activeElement as HTMLElement) + by) % items.length)?.focus();
+  };
+
   return (
-    <nav className={cx(menuNavStyle, className)} aria-label={NAV.label}>
-      <button
-        type="button"
-        className={dotsStyle}
+    <nav ref={nav} className={cx(menuNavStyle, className)} aria-label={NAV.label}>
+      <div
+        ref={list}
+        className={listStyle}
         style={FROSTED}
+        role="menu"
+        aria-label={NAV.label}
+        data-open={open ? "" : undefined}
+        inert={!open}
+        aria-hidden={!open}
+        onKeyDown={step}
+      >
+        {projects.map((each) => (
+          <button
+            key={each.id}
+            type="button"
+            role="menuitem"
+            className={cx(menuItem(), listItemStyle)}
+            aria-current={each.id === value.project || undefined}
+            onClick={() => {
+              close();
+              onChange(choiceOf(each, value));
+            }}
+          >
+            {each.label}
+          </button>
+        ))}
+      </div>
+      <Button
+        ref={button}
+        variant="icon"
+        shape="circle"
+        className={listButtonStyle}
         aria-label={NAV.label}
         aria-haspopup="menu"
         aria-expanded={open}
-        data-project-menu=""
-        onClick={() => setOpen(!open)}
+        tabIndex={open ? -1 : 0}
+        onClick={() => setOpen(true)}
       >
-        {projects.map((each) => (
-          <span key={each.id} className={dotStyle} data-dot="" data-current={each.id === value.project || undefined} />
-        ))}
-      </button>
-      {open && (
-        <Popover
-          className={menuStyle}
-          role="menu"
-          ariaLabel={NAV.label}
-          ignoreSelector="[data-project-menu]"
-          onDismiss={() => setOpen(false)}
-        >
-          {projects.map((each) => (
-            <Button
-              key={each.id}
-              role="menuitem"
-              className={cx(glassStyle, pillStyle)}
-              style={FROSTED}
-              aria-current={each.id === value.project || undefined}
-              onClick={() => {
-                setOpen(false);
-                onChange(choiceOf(each, value));
-              }}
-            >
-              {each.label}
-            </Button>
-          ))}
-        </Popover>
-      )}
+        <EllipsisIcon aria-hidden />
+      </Button>
     </nav>
   );
 }

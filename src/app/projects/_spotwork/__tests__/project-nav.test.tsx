@@ -202,11 +202,12 @@ describe("the project menu on a phone", () => {
     return { user, changes, trigger, menu, items };
   }
 
-  it("rests as the dots, the current project's marked, on a button that opens the projects' menu", async () => {
+  it("rests as an icon button that expands into the projects' list", async () => {
     const { user, trigger, menu } = setupMenu();
     expect(trigger.getAttribute("aria-haspopup")).toBe("menu");
     expect(trigger.getAttribute("aria-expanded")).toBe("false");
-    expect([...trigger.querySelectorAll("[data-dot]")].map((dot) => dot.hasAttribute("data-current"))).toEqual([false, true, false]);
+    expect(trigger.textContent).toBe("");
+    expect(trigger.querySelector("[data-dot]")).toBeNull();
     expect(menu()).toBeNull();
     await user.hover(trigger);
     expect(menu()).toBeNull();
@@ -231,18 +232,35 @@ describe("the project menu on a phone", () => {
     expect(trigger.getAttribute("aria-expanded")).toBe("false");
   });
 
-  it("closes on a second press of its button, a press elsewhere, or Escape", async () => {
+  it("closes on a press elsewhere, or on Escape, which hands the focus back to its button", async () => {
     const { user, changes, trigger, menu } = setupMenu();
-    await user.click(trigger);
-    await user.click(trigger);
-    expect(menu()).toBeNull();
     await user.click(trigger);
     await user.click(screen.getByRole("button", { name: "Elsewhere" }));
     expect(menu()).toBeNull();
     await user.click(trigger);
     await user.keyboard("{Escape}");
     expect(menu()).toBeNull();
+    expect(document.activeElement).toBe(trigger);
     expect(changes).toEqual([]);
+  });
+
+  it("opens on the current project and moves through the list by the arrow keys", async () => {
+    const { user, trigger, items } = setupMenu();
+    trigger.focus();
+    await user.keyboard("{Enter}");
+    const focused = () => items().indexOf(document.activeElement as HTMLElement);
+    expect(focused()).toBe(1);
+    await user.keyboard("{ArrowDown}");
+    expect(focused()).toBe(2);
+    await user.keyboard("{ArrowDown}");
+    expect(focused()).toBe(0);
+    await user.keyboard("{ArrowUp}");
+    expect(focused()).toBe(2);
+  });
+
+  it("is out of reach while it's closed", () => {
+    setupMenu();
+    expect(screen.getByRole("menu", { hidden: true }).hasAttribute("inert")).toBe(true);
   });
 });
 

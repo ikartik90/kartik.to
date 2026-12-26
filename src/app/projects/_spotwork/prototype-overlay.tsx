@@ -156,8 +156,7 @@ const PHONE = "screen and (width < 51.25rem), screen and (height < 31.25rem)";
 // A phone on its side, too short for a row of controls over the window.
 const SHORT = "screen and (height < 31.25rem)";
 
-// On a phone upright the dock's menu leads the controls' row; on a phone on its side or a tablet upright, the dock does,
-// level with Close.
+// On a phone the projects' menu leads the controls' row; on a tablet upright, the dock does. Both are level with Close.
 const menuStyle = css({
   gridColumn: 1,
   justifySelf: "start",
@@ -542,7 +541,7 @@ function OverlayContent({
       data-overlay-motion="controls"
     >
       {inRow &&
-        (phone && !sides ? (
+        (phone ? (
           <ProjectMenu className={cx(dockStyle, menuStyle)} projects={PROJECTS} value={choice} onChange={navigate} />
         ) : (
           <ProjectDock

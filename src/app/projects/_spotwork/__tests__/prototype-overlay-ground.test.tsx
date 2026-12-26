@@ -179,6 +179,18 @@ describe("the prototype overlay", () => {
       expect(within(sheet).getByRole("button", { name: SIDEBAR.hide })).toBeTruthy();
     });
 
+    it.each([
+      ["a phone upright", { width: 390, height: 844, coarse: true }, true],
+      ["a phone on its side", { width: 844, height: 390, coarse: true }, true],
+      ["a tablet upright", { width: 820, height: 1180, coarse: true }, false],
+      ["a desktop", { width: 1440, height: 900, coarse: false }, false],
+    ])("on %s, lists the projects from an icon button only on a phone", (_, size, listed) => {
+      screenOf(size);
+      render(<PrototypeOverlay open onClose={() => {}} themeClassName="" initial={{ project: "check-ins" }} />);
+      const nav = screen.getByRole("navigation", { name: NAV.label });
+      expect(within(nav).queryByRole("button", { name: NAV.label }) !== null).toBe(listed);
+    });
+
     it("keeps its docked sheet from 1440px, with no toggle to hide it", () => {
       screenOf({ width: 1440, height: 900, coarse: false });
       render(<PrototypeOverlay open onClose={() => {}} themeClassName="" initial={{ project: "check-ins" }} />);
