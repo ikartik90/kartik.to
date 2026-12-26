@@ -15,7 +15,7 @@ import { shiftStart } from "./data";
 import { BAR_HEIGHT, BrowserBar, type BarHistory } from "./browser-bar/browser-bar";
 import { TourProvider } from "./tour";
 import { EditCommentsToggle } from "./comment-editor";
-import { AboutSheet, useMedia, useStowable, useUpright, useWide } from "./about-sheet";
+import { AboutSheet, SheetHood, hoodShown, useMedia, useStowable, useUpright, useWide } from "./about-sheet";
 import { aboutOf } from "./about-stories";
 import { NAV, PROJECTS, SIDEBAR } from "./copy";
 import { glassStyle, ProjectDock, ProjectMenu, VersionBar, type Choice } from "./project-nav";
@@ -59,8 +59,8 @@ const layoutStyle = css({
   "&[data-dockable]": {
     "@media screen and (min-width: 90rem), screen and (orientation: landscape) and (any-pointer: coarse) and (min-width: 64rem)": { gridTemplateColumns: "minmax(0, 1fr) var(--sheet-room)" },
   },
-  // A touch screen upright scrolls the About sheet up over the window, which stays put with its ground and controls; all
-  // share the one cell.
+  // A touch screen upright scrolls the About sheet up behind the window, which stays put with its ground and controls;
+  // all share the one cell.
   "&[data-upright]": {
     gridTemplateColumns: "minmax(0, 1fr)",
     alignItems: "start",
@@ -98,6 +98,8 @@ const stageStyle = css({
     gridArea: "1 / 1",
     position: "sticky",
     insetBlockStart: 0,
+    // Over the About sheet and its hood, under the comments' pins.
+    zIndex: 3,
     gridTemplateRows: "auto",
     paddingBlockEnd: 0,
   },
@@ -127,7 +129,7 @@ const topRowStyle = css({
   "&[data-centred]": { display: "grid", gridTemplateColumns: "1fr auto minmax(max-content, 1fr)" },
   // On its side, its controls go to the stage's own columns.
   "&[data-centred][data-sides]": { display: "contents" },
-  // Upright, out of the window's stage and over the About sheet scrolled up under it.
+  // Upright, out of the window's stage and over the About sheet scrolled up behind it.
   "&[data-upright]": {
     gridArea: "1 / 1",
     position: "sticky",
@@ -506,7 +508,7 @@ function OverlayContent({
     const node = stage.current;
     if (!node) return;
     const observer = new ResizeObserver(() => setStageHeight(node.offsetHeight));
-    observer.observe(node);
+    observer.observe(node, { box: "border-box" });
     return () => observer.disconnect();
   }, []);
 
@@ -531,7 +533,7 @@ function OverlayContent({
     demo.play(live.demoOf(next, () => windowBox.current, name) ?? []);
   };
 
-  // Upright, the controls leave the window's stage, which the About sheet covers as it scrolls up.
+  // Upright, the controls leave the window's stage, to stand over the comments' pins.
   const controls = (
     <div
       className={topRowStyle}
@@ -607,6 +609,10 @@ function OverlayContent({
         }
         data-dockable={dockable ? "" : undefined}
         data-upright={upright ? "" : undefined}
+        onScroll={(event) => {
+          const { style, scrollTop } = event.currentTarget;
+          if (upright) style.setProperty("--hood-shown", `${hoodShown(scrollTop)}`);
+        }}
       >
         <PrismFold {...ground} className={groundStyle} data-overlay-motion="ground" />
         <div
@@ -689,6 +695,7 @@ function OverlayContent({
           )}
         </div>
         {upright && controls}
+        {upright && <SheetHood />}
 
         <AboutSheet
           open={about}

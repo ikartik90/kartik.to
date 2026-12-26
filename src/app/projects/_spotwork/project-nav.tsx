@@ -286,27 +286,28 @@ export function ProjectDock({
 
 const menuNavStyle = css({ position: "relative", width: "token(spacing.4xl)", height: "token(spacing.4xl)" });
 
-// The button is the list, closed: one glass, clipped to the button's shape at its top left corner until it opens.
+// The button is the list, closed: opening, it takes the button's place at its size and shape, and grows. No blur of its
+// own, which Safari may not clip with it.
 const listStyle = css({
-  "--button-corner": "calc(token(spacing.4xl) / 2)",
-  "--list-corner": "token(radii.popover)",
-  // Clips are cut circular, and this much of a squircle's radius looks alike.
-  _newline: {
-    "--button-corner": "calc(token(spacing.4xl) / 2 * 0.6)",
-    "--list-corner": "calc(token(radii.popover) * 0.6)",
-  },
+  "--button-corner": "calc(min(token(radii.roundButton), token(spacing.4xl) / 2) * var(--corner-arc))",
+  "--list-corner": "calc(token(radii.popover) * var(--corner-arc))",
   position: "absolute",
   insetBlockStart: 0,
   insetInlineStart: 0,
   width: "max-content",
   padding: "sm",
   borderRadius: "popover",
-  backgroundColor: "bg.glass.default",
+  backgroundColor: "bg.sheet",
+  opacity: 0,
   clipPath:
     "inset(0 calc(100% - token(spacing.4xl)) calc(100% - token(spacing.4xl)) 0 round var(--button-corner))",
-  transition: "clip-path 200ms ease-out, background-color 200ms ease-out",
-  // Opaque, as the app's window shows through the glass behind the words.
-  "&[data-open]": { clipPath: "inset(0 0 0 0 round var(--list-corner))", backgroundColor: "bg.sheet" },
+  // Closing, it leaves as it reaches the button.
+  transition: "clip-path 200ms ease-out, opacity 100ms ease-out 100ms",
+  "&[data-open]": {
+    opacity: 1,
+    clipPath: "inset(0 0 0 0 round var(--list-corner))",
+    transition: "clip-path 200ms ease-out, opacity 50ms ease-out",
+  },
 });
 
 const listItemStyle = css({
@@ -322,7 +323,8 @@ const listItemStyle = css({
 
 const listButtonStyle = css({
   position: "absolute",
-  inset: 0,
+  insetBlockStart: 0,
+  insetInlineStart: 0,
   transition: "opacity 100ms ease-out",
   "&[aria-expanded=true]": { opacity: 0, pointerEvents: "none" },
 });
@@ -369,7 +371,6 @@ export function ProjectMenu({
       <div
         ref={list}
         className={listStyle}
-        style={FROSTED}
         role="menu"
         aria-label={NAV.label}
         data-open={open ? "" : undefined}
@@ -396,6 +397,7 @@ export function ProjectMenu({
       <Button
         ref={button}
         variant="icon"
+        emphasis="glass"
         shape="circle"
         className={listButtonStyle}
         aria-label={NAV.label}

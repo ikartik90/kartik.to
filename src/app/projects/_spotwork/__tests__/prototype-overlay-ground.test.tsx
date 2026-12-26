@@ -191,6 +191,35 @@ describe("the prototype overlay", () => {
       expect(within(nav).queryByRole("button", { name: NAV.label }) !== null).toBe(listed);
     });
 
+    it("on a touch screen upright, lays a blur over the cards that go behind the window, and nowhere else", () => {
+      screenOf({ width: 390, height: 844, coarse: true });
+      const { unmount } = render(<PrototypeOverlay open onClose={() => {}} themeClassName="" initial={{ project: "check-ins" }} />);
+      expect(document.querySelector("[data-sheet-hood]")).not.toBeNull();
+      unmount();
+      screenOf({ width: 1440, height: 900, coarse: false });
+      render(<PrototypeOverlay open onClose={() => {}} themeClassName="" initial={{ project: "check-ins" }} />);
+      expect(document.querySelector("[data-sheet-hood]")).toBeNull();
+    });
+
+    it("brings that blur in as the cards leave their rest, so the ground is clear until then", () => {
+      screenOf({ width: 390, height: 844, coarse: true });
+      render(<PrototypeOverlay open onClose={() => {}} themeClassName="" initial={{ project: "check-ins" }} />);
+      const scroller = document.querySelector("[data-sheet-hood]")!.parentElement!;
+      const shownAt = (top: number) => {
+        scroller.scrollTop = top;
+        fireEvent.scroll(scroller);
+        return scroller.style.getPropertyValue("--hood-shown");
+      };
+      expect([0, 20, 40, 400, -30].map(shownAt)).toEqual(["0", "0.5", "1", "1", "0"]);
+    });
+
+    it("measures the window's stage with its padding, which changes as it turns upright", () => {
+      const observe = vi.spyOn(ResizeObserver.prototype, "observe");
+      render(<PrototypeOverlay open onClose={() => {}} themeClassName="" initial={{ project: "check-ins" }} />);
+      const stage = document.querySelector("[data-tour-bounds]");
+      expect(observe.mock.calls.filter(([node]) => node === stage)).toEqual([[stage, { box: "border-box" }]]);
+    });
+
     it("keeps its docked sheet from 1440px, with no toggle to hide it", () => {
       screenOf({ width: 1440, height: 900, coarse: false });
       render(<PrototypeOverlay open onClose={() => {}} themeClassName="" initial={{ project: "check-ins" }} />);

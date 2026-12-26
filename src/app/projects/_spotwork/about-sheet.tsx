@@ -12,6 +12,7 @@ import {
 } from "react";
 import { css, cx } from "../../../../styled-system/css";
 import { action } from "../../../../styled-system/recipes";
+import { token } from "../../../../styled-system/tokens";
 import { useActionTooltip } from "@/components/ui/action";
 import { Button } from "@/components/ui/button";
 import { Tooltip } from "@/components/ui/tooltip";
@@ -33,7 +34,7 @@ import { useCommentEditor } from "./tour";
 // A project's story over the overlay, as Notification Center draws its own: cards on a blur that thickens
 // toward the right edge, or down from its top edge under the window. From 1440px, and on a tablet on its side, a
 // dockable sheet stays open beside the window instead (the overlay gives it the room); on a touch screen upright, under
-// the window, scrolling up over it. Its blur, cards, column and motion read the variables its properties panel sets
+// the window, scrolling up behind it. Its blur, cards, column and motion read the variables its properties panel sets
 // (sheet-tuning.ts).
 
 // 1440px, or a touch screen on its side from 1024px, which docks it; the styles write the same query out, as Panda has
@@ -109,9 +110,10 @@ const sheetStyle = css({
       pointerEvents: "none",
     },
   },
-  // Under the window, in the overlay's scroll below the window, so it scrolls up over it; the window's inset is the
+  // Under the window, in the overlay's scroll below the window, so it scrolls up behind it; the window's inset is the
   // stage's.
   "&[data-upright]": {
+    zIndex: 1,
     "--window-inset": "token(spacing.4xl)",
     "@media screen and (width < 51.25rem), screen and (height < 31.25rem)": {
       "--window-inset": "token(spacing.lg)",
@@ -163,6 +165,50 @@ const blurStyle = css({
   },
   _motionReduce: { transitionDuration: "0s" },
 });
+
+// Over the cards from the top of the screen to the window's foot, thinning to clear by where the first card rests, each
+// layer sooner than the last.
+const hoodStyle = css({
+  gridArea: "1 / 1",
+  position: "sticky",
+  insetBlockStart: 0,
+  zIndex: 2,
+  height: "calc(var(--stage-height) + token(spacing.4xl))",
+  pointerEvents: "none",
+  "& > *": {
+    position: "absolute",
+    inset: 0,
+    opacity: "calc(var(--layer-opacity) * var(--hood-shown, 0))",
+    maskImage: "var(--hood-mask)",
+    WebkitMaskImage: "var(--hood-mask)",
+  },
+});
+
+const HOOD = BLUR.map(
+  (layer, i) =>
+    ({
+      ...layer,
+      "--hood-mask": `linear-gradient(to bottom, #000 var(--stage-height), transparent calc(var(--stage-height) + var(--spacing-4xl) * ${(BLUR.length - i) / BLUR.length}))`,
+    }) as CSSProperties,
+);
+
+// The first card's distance from the window at rest.
+const HOOD_REACH = parseFloat(token("spacing.4xl"));
+
+/** How much of the hood shows with the overlay scrolled to `scrollTop`: none at rest, all once a card is at the window. */
+export const hoodShown = (scrollTop: number) => Math.min(1, Math.max(0, scrollTop / HOOD_REACH));
+
+/** The blur the cards scroll up under as they go behind the window, on a touch screen upright. */
+export function SheetHood() {
+  const [tuning] = useSheetTuning();
+  return (
+    <div className={hoodStyle} style={sheetVars(tuning) as CSSProperties} aria-hidden data-sheet-hood="">
+      {HOOD.map((layer, i) => (
+        <div key={LAYERS[i]} style={layer} data-overlay-motion="ground" />
+      ))}
+    </div>
+  );
+}
 
 const columnStyle = css({
   position: "relative",

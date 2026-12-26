@@ -72,12 +72,15 @@ export default defineConfig({
     html: { colorScheme: "only light" },
     ":root": {
       "--corner-shape": "round",
+      // Of a radius, the circular arc that looks like it: for clips, which are always cut circular.
+      "--corner-arc": "1",
       "--global-color-focus-ring": "var(--colors-outline-focus)",
     },
-    '[data-look="newline"]': { "--corner-shape": "squircle" },
+    '[data-look="newline"]': { "--corner-shape": "squircle", "--corner-arc": "0.6" },
     // A circular arc reads rounder than a squircle of the same radius: 0.6 of it looks alike.
     "@supports not (corner-shape: squircle)": {
       '[data-look="newline"]': {
+        "--corner-arc": "1",
         "--radii-xs": "1px",
         "--radii-sm": "2px",
         "--radii-md": "5px",
