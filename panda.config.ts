@@ -6,7 +6,6 @@ import {
 } from "./src/data/media-queries";
 import { recipes, slotRecipes } from "./src/components/ui/recipes";
 import { COLOR_UTILITIES, MIX_SPACES } from "./src/data/theme/color-mix";
-import { HOUR_CHANGE, NIGHT } from "./src/data/theme/hours";
 import { keyframes } from "./src/data/theme/keyframes";
 import { LEVELS } from "./src/data/theme/levels";
 import { LOOK_CONDITIONS } from "./src/data/theme/looks";
@@ -76,18 +75,12 @@ export default defineConfig({
     ":root": {
       ...ROUND_CORNERS,
       "--mix-space": MIX_SPACES.current,
-      "--hour-change": HOUR_CHANGE,
       "--global-color-focus-ring": "var(--colors-outline-focus)",
     },
     '[data-look="newline"]': { "--mix-space": MIX_SPACES.newline },
     [SQUIRCLE_SUPPORT]: {
       ":root": SQUIRCLE_CORNERS,
       '[data-look="newline"]': { "--round-button-shape": "var(--corner-shape)" },
-    },
-    // The hero and the header over it, the only parts of the page the night glow is behind.
-    "[data-hero='gradient'][data-hour='night'] :is([data-site-header], [data-home-hero])": NIGHT,
-    "[data-hero='gradient'] :is([data-home-hero] :is(h1, p), [data-site-weather] > *)": {
-      transition: "color var(--hour-change)",
     },
     // Stops iOS anchoring a text selection on a dragged sheet's header.
     "[data-sheet-grip]": {

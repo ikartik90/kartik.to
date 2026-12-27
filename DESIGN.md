@@ -35,8 +35,6 @@ The site is light only: it has no dark theme, and `color-scheme` keeps a browser
 
 `current` is slate greys, a pink highlight, Switzer and hairline dividers. `newline` is neutral greys, a blue highlight, Overused Grotesk with EB Garamond for prose, 1px dividers and larger corners. `<html data-look="newline">` picks the second, and is how every page is served; `?look=current` on a page's address opens it in the first.
 
-The homepage's hero has a gradient variant at `?hero=gradient`: a glow for each of six times of day (`bg.hour`, `HOURS`), picked by Toronto's clock until the visitor picks one. Night alone inks the hero and the header light (`NIGHT`).
-
 ## Type
 
 `fonts.sans` is the interface and headings, `fonts.serif` an article's prose (`paragraph`, and a blockquote), `fonts.mono` code. In the current look the serif is Switzer too.

@@ -13,7 +13,6 @@ import { CommandPalette } from "@/components/command-palette";
 import { AUTHOR, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "@/data/site";
 import { siteCard } from "@/lib/post-metadata";
 import { SITE_URL } from "@/lib/site-url";
-import { HERO_SCRIPT } from "@/utils/hero-hour";
 import { LOOK_SCRIPT } from "@/utils/look";
 import { PALETTE_INTENT_SCRIPT } from "@/utils/palette-intent";
 import { PROJECT_INTENT_SCRIPT } from "@/utils/project-intent";
@@ -90,11 +89,6 @@ export default function RootLayout({
         <script
           suppressHydrationWarning
           dangerouslySetInnerHTML={{ __html: LOOK_SCRIPT }}
-        />
-        {/* The gradient hero, at `?hero=gradient`. */}
-        <script
-          suppressHydrationWarning
-          dangerouslySetInnerHTML={{ __html: HERO_SCRIPT }}
         />
         {/* Records a ⌘K pressed before hydration; the palette collects it on mount. */}
         <script

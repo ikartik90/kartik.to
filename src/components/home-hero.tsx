@@ -1,7 +1,6 @@
 import { Fragment, type CSSProperties } from "react";
 import { css, cx } from "../../styled-system/css";
 import { pageOpening } from "../../styled-system/recipes";
-import { HeroGlow } from "@/components/hero-glow";
 import { HOME_HERO } from "@/data/home-hero";
 import { HERO_OPENING_LINES, openingLineDelay, openingStepDelay } from "@/data/page-opening";
 import { tokens } from "@/data/theme/tokens";
@@ -20,7 +19,6 @@ const ledeOpening = {
 };
 
 const heroStyle = css({
-  position: "relative",
   // Under the header's 5xl, whose 4xl buttons it centres, the words sit 132px below the buttons; with main's 5xl gap
   // below, the cards sit 2 × 5xl under the words, or on a phone main's gap alone, so their top is in the first fold.
   paddingBlockStart: "5xl",
@@ -77,7 +75,7 @@ const ledeMeasure = { "--measure": `${ledeColumn / TYPE_SIZES.paragraph.desktop.
 
 export function HomeHero() {
   return (
-    <section data-home-hero className={heroStyle} aria-label="Introduction">
+    <section className={heroStyle} aria-label="Introduction">
       <div className={wordsStyle}>
         <h1 className={cx(headingStyle, lineOpening)} {...headingOpening}>
           {HEADINGS.map(({ lines, className }) => (
@@ -104,7 +102,6 @@ export function HomeHero() {
           </div>
         </div>
       </div>
-      <HeroGlow />
     </section>
   );
 }

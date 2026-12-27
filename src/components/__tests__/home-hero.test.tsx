@@ -42,12 +42,11 @@ describe("HomeHero", () => {
     expect(screen.queryAllByRole("link")).toHaveLength(0);
   });
 
-  it("holds its words first, then the glow and its times of day, hidden until the gradient hero is asked for", () => {
+  it("holds the words alone, with no shader behind them", () => {
     render(<HomeHero />);
     const section = screen.getByRole("region", { name: "Introduction" });
-    const [words, glow, picker] = section.children;
-    expect(words.querySelector("h1")).not.toBeNull();
-    for (const part of [glow, picker]) expect(part.className).toMatch(/(^| )d_none( |$)/);
+    expect(section.children).toHaveLength(1);
+    expect(section.firstElementChild?.querySelector("h1")).not.toBeNull();
   });
 
   it("opens the page: the heading at once, then the lede", () => {
