@@ -13,13 +13,16 @@ import { CommandPalette } from "@/components/command-palette";
 import { AUTHOR, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "@/data/site";
 import { siteCard } from "@/lib/post-metadata";
 import { SITE_URL } from "@/lib/site-url";
+import { LOOK_SCRIPT } from "@/utils/look";
 import { PALETTE_INTENT_SCRIPT } from "@/utils/palette-intent";
 import { PROJECT_INTENT_SCRIPT } from "@/utils/project-intent";
 
+// Not preloaded: only the current look asks for it.
 const switzer = localFont({
   src: "../../public/fonts/Switzer-Variable.woff2",
   variable: "--font-switzer",
   display: "swap",
+  preload: false,
 });
 
 const jetbrainsMono = localFont({
@@ -28,15 +31,14 @@ const jetbrainsMono = localFont({
   display: "swap",
 });
 
-// Newline's typefaces, not preloaded: only its look asks for them.
 const overusedGrotesk = localFont({
   src: "../../public/fonts/OverusedGrotesk-Variable.woff2",
   variable: "--font-overused-grotesk",
   weight: "200 900",
   display: "swap",
-  preload: false,
 });
 
+// Not preloaded: the two files are 580KB.
 const ebGaramond = localFont({
   src: [
     {
@@ -70,9 +72,6 @@ export const metadata: Metadata = {
   ...siteCard(SITE_DESCRIPTION),
 };
 
-// Puts Newline's look on from `?look=newline` before first paint, kept for the tab until `?look=current`.
-const lookScript = `(function(){try{var l=new URLSearchParams(location.search).get('look');if(l)sessionStorage.setItem('look',l);if((l||sessionStorage.getItem('look'))==='newline')document.documentElement.setAttribute('data-look','newline')}catch(e){}})()`;
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -81,6 +80,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-look="newline"
       className={`${switzer.variable} ${jetbrainsMono.variable} ${overusedGrotesk.variable} ${ebGaramond.variable}`}
       suppressHydrationWarning
     >
@@ -88,7 +88,7 @@ export default function RootLayout({
         {/* Raw inline script: next/script's beforeInteractive runs too late to prevent a flash of the other look. */}
         <script
           suppressHydrationWarning
-          dangerouslySetInnerHTML={{ __html: lookScript }}
+          dangerouslySetInnerHTML={{ __html: LOOK_SCRIPT }}
         />
         {/* Records a ⌘K pressed before hydration; the palette collects it on mount. */}
         <script

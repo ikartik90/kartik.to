@@ -33,7 +33,7 @@ The canvas is `bg.0` and a sheet (dialog, popover, toolbar, panel) is `bg.1`. Wh
 
 The site is light only: it has no dark theme, and `color-scheme` keeps a browser from making one.
 
-`current` is slate greys, a pink highlight, Switzer and hairline dividers. `newline` is neutral greys, a blue highlight, Overused Grotesk with EB Garamond for prose, 1px dividers and larger corners. `<html data-look="newline">` picks the second; `?look=newline` sets it for the tab and `?look=current` takes it off.
+`current` is slate greys, a pink highlight, Switzer and hairline dividers. `newline` is neutral greys, a blue highlight, Overused Grotesk with EB Garamond for prose, 1px dividers and larger corners. `<html data-look="newline">` picks the second, and is how every page is served; `?look=current` on a page's address opens it in the first.
 
 ## Type
 
