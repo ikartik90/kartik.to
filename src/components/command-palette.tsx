@@ -21,7 +21,10 @@ import {
 } from "@/components/confirm-dialog";
 import { useCommandPalette } from "@/hooks/use-command-palette";
 import { useHasCursor } from "@/hooks/use-has-cursor";
-import { useVisibleHeight } from "@/hooks/use-visible-height";
+import { useSheetDrag } from "@/hooks/use-sheet-drag";
+import { useTallestHeight } from "@/hooks/use-tallest-height";
+import { useVisibleViewport } from "@/hooks/use-visible-viewport";
+import { isBottomSheetLayout } from "@/data/media-queries";
 import { useShortcutLabel } from "@/hooks/use-shortcut-label";
 import { subscribeCommandPalette } from "@/utils/command-palette-channel";
 import { takePaletteIntent } from "@/utils/palette-intent";
@@ -53,7 +56,11 @@ import ShaderIcon from "@/assets/icons/shader.svg";
 import QuoteIcon from "@/assets/icons/quote.svg";
 import ConsoleIcon from "@/assets/icons/console.svg";
 
-const inputRowStyle = commandHeader({ divided: false });
+// Its margin is the panel's `cut`. The row is a sheet's grip: a browser would claim the drag as a scroll.
+const inputRowStyle = cx(
+  commandHeader({ divided: false }),
+  css({ marginBlockEnd: "xxs", _bottomSheet: { touchAction: "none" } }),
+);
 
 const inputStyle = css({
   flex: "1 0 0",
@@ -153,7 +160,13 @@ export function CommandPalette() {
 
   /** Gates `autoFocus`: `useHasCursor` settles after hydration, while the dialog is still closed. */
   const [isOpen, setIsOpen] = useState(false);
-  useVisibleHeight(dialogRef, isOpen);
+  useVisibleViewport(dialogRef, isOpen);
+  useTallestHeight(dialogRef, isOpen);
+  const { offset, dragHandlers } = useSheetDrag({
+    sheetRef: dialogRef,
+    onDismiss: close,
+    enabled: isBottomSheetLayout,
+  });
 
   const [search, setSearch] = useState("");
 
@@ -258,9 +271,11 @@ export function CommandPalette() {
     <>
       <Dialog
         ref={dialogRef}
-        align="top-center"
+        align="center-sheet"
         aria-label="Command palette"
-        className={dialogPanel({ size: "sm", bordered: false })}
+        className={dialogPanel({ size: "sm", bordered: false, cut: true })}
+        data-dragging={offset === null ? undefined : ""}
+        style={offset === null ? undefined : { translate: `0 ${offset}px` }}
         onClose={() => setIsOpen(false)}
       >
         <Command
@@ -270,7 +285,7 @@ export function CommandPalette() {
           shouldFilter={commandLine === null}
           className={css({ display: "contents" })}
         >
-          <div className={inputRowStyle} data-command-input-row>
+          <div className={inputRowStyle} data-command-input-row {...dragHandlers}>
             <SearchIcon className={iconStyle} />
             <Command.Input
               autoFocus={isOpen && hasCursor}

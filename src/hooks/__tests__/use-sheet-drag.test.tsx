@@ -82,6 +82,16 @@ describe("useSheetDrag", () => {
     expect(offset()).toBe("0");
   });
 
+  it("captures a mouse, and leaves a touch to the control it landed on", () => {
+    render(<Sheet onDismiss={vi.fn()} />);
+    const capture = vi.fn();
+    grip().setPointerCapture = capture;
+    fireEvent.pointerDown(grip(), { clientY: 100, pointerId: 1, pointerType: "touch" });
+    expect(capture).not.toHaveBeenCalled();
+    fireEvent.pointerDown(grip(), { clientY: 100, pointerId: 2, pointerType: "mouse" });
+    expect(capture).toHaveBeenCalledWith(2);
+  });
+
   it("ignores movement that no press started", () => {
     render(<Sheet onDismiss={vi.fn()} />);
 

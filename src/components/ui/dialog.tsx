@@ -19,6 +19,7 @@ export type DialogAlign =
   | "top"
   | "top-center"
   | "center"
+  | "center-sheet"
   | "bottom-center"
   | "bottom"
   | "stretch";
@@ -84,14 +85,42 @@ const dialogRecipe = cva({
         marginBlockEnd: "auto",
       },
       "top-center": {
-        // A caller with a field sets `--visible-height` (`useVisibleHeight`), so a keyboard can't cover the panel.
-        marginBlockStart: "calc(var(--visible-height, 100dvh) * 0.25)",
+        marginBlockStart: "25dvh",
         marginBlockEnd: "auto",
         // The browser's own cap allows for no margin, so the panel's foot would run off screen.
-        maxHeight: "calc(var(--visible-height, 100dvh) * 0.75 - token(spacing.xl))",
+        maxHeight: "calc(75dvh - token(spacing.xl))",
       },
       center: {
         marginBlock: "auto",
+      },
+      // Centred, or a bottom sheet on an upright phone, in what an on-screen keyboard leaves. Placed by the tallest it has
+      // been, so its head stays put as its contents filter down (`useVisibleViewport`, `useTallestHeight`).
+      "center-sheet": {
+        "--panel-cap": "calc(var(--visible-height, 100dvh) - token(spacing.xl) * 2)",
+        "--panel-height": "min(var(--tallest-height, 0px), var(--panel-cap))",
+        insetBlockStart:
+          "calc(var(--visible-top, 0px) + var(--visible-half, 50dvh) - var(--panel-height) / 2)",
+        insetBlockEnd: "auto",
+        marginBlock: "none",
+        maxHeight: "var(--panel-cap)",
+        _bottomSheet: {
+          "--panel-cap": "calc(var(--visible-height, 100dvh) - token(spacing.5xl))",
+          insetBlockStart: "auto",
+          insetBlockEnd: "calc(100% - var(--visible-top, 0px) - var(--visible-height, 100%))",
+          width: "token(spacing.full)",
+          maxWidth: "none",
+          minHeight: "var(--panel-height)",
+          borderBottomRadius: "0",
+          translate: "0 100%",
+          transform: "none",
+          transitionProperty: "translate, display, overlay",
+          transitionDuration: "200ms",
+          "&::backdrop": { transitionDuration: "200ms" },
+          "&[open]": { translate: "0 0", transform: "none" },
+          // Only while open: a sheet let go of far enough closes before its last drag is cleared.
+          "&[open][data-dragging]": { transition: "none" },
+          _starting: { "&[open]": { translate: "0 100%", transform: "none" } },
+        },
       },
       "bottom-center": {
         marginBlockStart: "auto",

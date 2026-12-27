@@ -213,6 +213,7 @@ describe("Dialog", () => {
       "top",
       "top-center",
       "center",
+      "center-sheet",
       "bottom-center",
       "bottom",
       "stretch",

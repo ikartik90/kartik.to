@@ -2,7 +2,7 @@ import { defineRecipe } from "@pandacss/dev";
 
 export const dialogPanel = defineRecipe({
   className: "dialog-panel",
-  description: "A dialog's panel, in three `size`s, `bordered` or not.",
+  description: "A dialog's panel, in three `size`s, `bordered` or not, its head `cut` from what follows or not.",
   base: {
     backgroundColor: "bg.sheet",
     level: "1",
@@ -38,10 +38,19 @@ export const dialogPanel = defineRecipe({
       },
       false: {},
     },
+    // See-through, as the gap in a slider's field is.
+    cut: {
+      true: {
+        maskImage:
+          "linear-gradient(to bottom, black token(spacing.4xl), transparent 0 calc(token(spacing.4xl) + token(spacing.xxs)), black 0)",
+      },
+      false: {},
+    },
   },
   defaultVariants: {
     size: "sm",
     bordered: true,
+    cut: false,
   },
 });
 

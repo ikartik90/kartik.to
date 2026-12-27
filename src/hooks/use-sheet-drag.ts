@@ -81,7 +81,9 @@ export function useSheetDrag({
           speed: 0,
         };
         setOffset(0);
-        event.currentTarget.setPointerCapture?.(event.pointerId);
+        // A touch is held already, by what it landed on, and taking it would cost a control in the grip its click.
+        if (event.pointerType !== "touch")
+          event.currentTarget.setPointerCapture?.(event.pointerId);
       },
 
       onPointerMove: (event) => {
