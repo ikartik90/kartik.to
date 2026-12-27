@@ -50,7 +50,6 @@ import SliderIcon from "@/assets/icons/slider.svg";
 import AddIcon from "@/assets/icons/add.svg";
 import EditIcon from "@/assets/icons/edit.svg";
 import { MenuButton } from "@/components/menu-button";
-import { WeatherBadge } from "@/components/weather-badge";
 import { ScrimBlur } from "@/components/scrim-blur";
 import { PackageCard } from "./package-card";
 
@@ -240,7 +239,6 @@ function PlaygroundChrome() {
       <ScrimBlur towards="bottom" />
       <div className={chromeRowStyle}>
         <MenuButton />
-        <WeatherBadge backed />
       </div>
     </div>
   );

@@ -31,13 +31,6 @@ const placeStyle = css({ textStyle: "sidenote", lineHeight: "1.2" });
 // A playground card's heading (`LinkCard`).
 const temperatureStyle = css({ textStyle: "bodyLarge", lineHeight: "1.2" });
 
-// The page's own colour, feathered: what scrolls under a fixed bar would show through the words.
-const backedStyle = css({
-  borderRadius: "button",
-  backgroundColor: "bg.canvas",
-  boxShadow: "0 0 token(spacing.md) token(spacing.sm) token(colors.bg.canvas)",
-});
-
 const drawingFrameStyle = css({
   display: "flex",
   alignItems: "center",
@@ -54,13 +47,7 @@ const drawingStyle = css({
   pointerEvents: "none",
 });
 
-interface WeatherBadgeProps {
-  className?: string;
-  /** For a bar the page scrolls under. */
-  backed?: boolean;
-}
-
-export function WeatherBadge({ className, backed = false }: WeatherBadgeProps) {
+export function WeatherBadge({ className }: { className?: string }) {
   const reading = useCurrentWeather();
   const now = useMinute();
   const time = useLocalTime(reading?.timeZone);
@@ -81,7 +68,7 @@ export function WeatherBadge({ className, backed = false }: WeatherBadgeProps) {
       <div
         role="img"
         aria-label={`Weather in ${reading.place} at ${time}: ${sky}`}
-        className={cx(badgeStyle, backed && backedStyle, className)}
+        className={cx(badgeStyle, className)}
         onPointerEnter={show}
         onPointerLeave={hide}
       >

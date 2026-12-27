@@ -308,7 +308,7 @@ describe("on a phone", () => {
   const panel = () => screen.queryByRole("dialog", { name: "Icon properties" });
   const dock = () => screen.queryByRole("button", { name: "Icon properties" });
 
-  it("folds into the bar the menu is in, so it stands level with it and clear of the weather", async () => {
+  it("folds into the bar the menu is in, so it stands level with it", async () => {
     await open();
     await userEvent.click(screen.getByRole("button", { name: "Close properties panel" }));
     await waitFor(() => expect(dock()).not.toBeNull());

@@ -2,6 +2,6 @@
 export const WEATHER_LOCATION = {
   latitude: 43.6532,
   longitude: -79.3832,
-  place: "Toronto",
+  place: "Toronto, ON",
   timeZone: "America/Toronto",
 } as const;

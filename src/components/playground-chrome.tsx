@@ -3,7 +3,6 @@
 import type { ReactNode } from "react";
 import { css } from "../../styled-system/css";
 import { MenuButton } from "@/components/menu-button";
-import { WeatherBadge } from "@/components/weather-badge";
 import { ScrimBlur } from "@/components/scrim-blur";
 
 // Its height comes from the page's `--chrome-band`; the page reserves that room itself.
@@ -43,19 +42,14 @@ const chromeRowStyle = css({
   "& > *": { pointerEvents: "auto" },
 });
 
-const endStyle = css({ display: "flex", alignItems: "center", gap: "lg" });
-
-/** The bar over a playground: the menu, then the weather and, after it, the page's own `children`. */
+/** The bar over a playground: the menu, then the page's own `children`. */
 export function PlaygroundChrome({ children }: { children?: ReactNode }) {
   return (
     <div className={chromeStyle}>
       <ScrimBlur towards="bottom" />
       <div className={chromeRowStyle}>
         <MenuButton />
-        <div className={endStyle}>
-          <WeatherBadge backed />
-          {children}
-        </div>
+        {children}
       </div>
     </div>
   );

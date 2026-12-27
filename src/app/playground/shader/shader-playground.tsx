@@ -22,7 +22,6 @@ import { PresetsPane } from "./presets-pane";
 import { ShaderStage } from "@/components/shaders/shader-stage";
 import { useDraftHistory } from "./use-draft-history";
 import { MenuButton } from "@/components/menu-button";
-import { WeatherBadge } from "@/components/weather-badge";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/input/field";
 import { Slider } from "@/components/ui/input/slider";
@@ -503,7 +502,6 @@ export function ShaderPlayground({ preset }: { preset?: OpenedShaderPreset }) {
 
         <div className={canvasChromeStyle}>
           <MenuButton />
-          <WeatherBadge />
         </div>
 
         {dismissed && (

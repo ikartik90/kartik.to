@@ -1,7 +1,7 @@
 import { isCurrentReading, nextReadingAt } from "@/domain/weather";
 import { getCurrentWeather } from "@/lib/weather";
 
-// Public: the weather where the author is, for the badge at the top of every page.
+// Public: the weather where the author is, for the homepage's badge and card.
 
 /** Until asking again is worthwhile, when the answer is missing or late. */
 const RETRY_SECONDS = 60;

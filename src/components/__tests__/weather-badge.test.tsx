@@ -11,7 +11,7 @@ const reading: WeatherReading = {
     { sunrise: Date.parse("2026-12-27T12:50:00Z"), sunset: Date.parse("2026-12-27T21:47:00Z") },
   ],
   temperatureC: 2.6,
-  place: "Toronto",
+  place: "Toronto, ON",
   timeZone: "America/Toronto",
 };
 
@@ -42,8 +42,8 @@ describe("WeatherBadge", () => {
 
   it("names the place, then its time and temperature, then draws its sky", async () => {
     const { container } = await mount();
-    const badge = screen.getByRole("img", { name: "Weather in Toronto at 10:43 AM: 3°C, cloudy" });
-    expect(badge.textContent).toBe("Toronto10:43 AM · 3°C");
+    const badge = screen.getByRole("img", { name: "Weather in Toronto, ON at 10:43 AM: 3°C, cloudy" });
+    expect(badge.textContent).toBe("Toronto, ON10:43 AM · 3°C");
     const drawing = container.querySelector("[data-variant]")!;
     expect(
       screen.getByText("10:43 AM · 3°C").compareDocumentPosition(drawing) & Node.DOCUMENT_POSITION_FOLLOWING,
@@ -66,7 +66,7 @@ describe("WeatherBadge", () => {
   it("says the whole reading under the cursor", async () => {
     await mount();
     fireEvent.pointerEnter(screen.getByRole("img"), { pointerType: "mouse" });
-    expect(document.querySelector("[data-visible]")?.textContent).toBe("Toronto, 3°C, cloudy");
+    expect(document.querySelector("[data-visible]")?.textContent).toBe("Toronto, ON, 3°C, cloudy");
   });
 
   it.each([
