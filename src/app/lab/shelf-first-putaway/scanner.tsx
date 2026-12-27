@@ -100,7 +100,7 @@ export function Scanner({ aim, onAim, onScan, unreadable, scenario, onScenario, 
       <PropertiesPanel.Group
         title="Scenarios"
         actions={
-          <Button variant="icon" aria-label="Restart" onClick={onRestart}>
+          <Button variant="icon" size="field" aria-label="Restart" onClick={onRestart}>
             <ResetIcon />
             <Button.Tooltip>
               <Tooltip.Text>Restart</Tooltip.Text>

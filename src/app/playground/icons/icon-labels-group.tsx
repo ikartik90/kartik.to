@@ -60,6 +60,7 @@ export function IconLabelsGroup({ icons, onSave }: IconLabelsGroupProps) {
       actions={
         <Button
           variant="icon"
+          size="field"
           aria-label="Add alias"
           disabled={aliases.length >= MAX_ICON_ALIASES}
           onClick={() => setAliases((current) => [...current, ""])}
@@ -111,6 +112,7 @@ export function IconLabelsGroup({ icons, onSave }: IconLabelsGroupProps) {
 
           <Button
             variant="icon"
+            size="field"
             aria-label={`Remove alias ${index + 1}`}
             onClick={() => removeAlias(index)}
           >

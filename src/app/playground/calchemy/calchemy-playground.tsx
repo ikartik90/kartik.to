@@ -626,6 +626,7 @@ function NamedDateForm({
               {last ? (
                 <Button
                   variant="icon"
+                  size="field"
                   aria-label="Add an alias"
                   onClick={() => setAliases((current) => [...current, ""])}
                 >
@@ -1219,6 +1220,7 @@ export function CalchemyPlayground() {
                     </Typography>
                     <Button
                       variant="icon"
+                      size="field"
                       aria-label={`Edit ${entry.name}`}
                       aria-expanded={definition?.entry?.id === entry.id}
                       onClick={(event) =>

@@ -112,10 +112,11 @@ export const action = defineRecipe({
       glass: {},
       accent: {},
     },
-    // Empty: `md` is what `text` draws and `sm` is a compound. Inert for `icon` and `link`.
+    // Empty: `md` is what `text` draws, `sm` its compound and `field` an icon's. Inert for `link`.
     size: {
       md: {},
       sm: {},
+      field: {},
     },
     // Empty: `circle` is a compound. Inert for `text` and `link`; secondary and accent icons are always circles.
     shape: {
@@ -188,6 +189,15 @@ export const action = defineRecipe({
         color: "ink.button.secondary.default",
         // Not on touch, where a tapped button, or one put in its place, stays hovered.
         _hover: { "@media (hover: hover)": { backgroundColor: "bg.sheet" } },
+      },
+    },
+    {
+      variant: "icon",
+      size: "field",
+      css: {
+        width: "token(sizes.inputSm)",
+        height: "token(sizes.inputSm)",
+        flexShrink: 0,
       },
     },
     {

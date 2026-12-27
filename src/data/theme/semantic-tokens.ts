@@ -212,6 +212,13 @@ export const semanticTokens = defineSemanticTokens({
     inputSm: byLook("{sizes.toolbarButton}", "{spacing.3xl}"),
     input: byLook("{spacing.4xl}", "{spacing.3xl}"),
     inputLg: byLook("calc({spacing.4xl} + {spacing.md})", "{spacing.3xl}"),
+    // A properties-panel row's action column, sized to the button it holds open.
+    propertyRowAction: { value: "{sizes.inputSm}" },
+    // The row plus the panel's inset on both sides.
+    propertiesPanelWidth: {
+      value:
+        "calc({sizes.propertyRowLabel} + {sizes.propertyRowField} + {sizes.propertyRowAction} + 2 * {spacing.md} + 2 * {spacing.lg})",
+    },
   },
 
   borderWidths: {

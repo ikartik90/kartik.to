@@ -183,9 +183,9 @@ export const propertiesPanel = defineSlotRecipe({
         "&::before, &::after": {
           content: '""',
           position: "absolute",
-          right: "calc(token(sizes.toolbarButton) / 2)",
+          right: "calc(token(sizes.propertyRowAction) / 2)",
           width:
-            "calc(token(spacing.md) + token(sizes.toolbarButton) / 2)",
+            "calc(token(spacing.md) + token(sizes.propertyRowAction) / 2)",
           height: "token(spacing.sm)",
           borderColor: "border.field.default",
           borderRightWidth: "token(spacing.xxs)",

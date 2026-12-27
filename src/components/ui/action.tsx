@@ -18,7 +18,7 @@ export type ActionVariant = "text" | "icon" | "link";
 export type ActionEmphasis = "secondary" | "tertiary" | "glass" | "accent";
 
 /** `md` is the 40px chip, `sm` the 32px one; only the `text` variant has both. */
-export type ActionSize = "md" | "sm";
+export type ActionSize = "md" | "sm" | "field";
 
 /** An icon button's corners: `circle` is the 40px circle secondary icons always are. */
 export type ActionShape = "square" | "circle";

@@ -543,6 +543,7 @@ export function ShaderPlayground({ preset }: { preset?: OpenedShaderPreset }) {
             <div className={headerActionsStyle}>
               <Button
                 variant="icon"
+                size="field"
                 aria-label="Close properties"
                 onClick={() => setDismissed(true)}
               >
@@ -562,6 +563,7 @@ export function ShaderPlayground({ preset }: { preset?: OpenedShaderPreset }) {
                 {canDelete ? (
                   <Button
                     variant="icon"
+                    size="field"
                     aria-label="Delete preset"
                     disabled={deleting}
                     onClick={() => setPendingDelete(true)}
@@ -574,6 +576,7 @@ export function ShaderPlayground({ preset }: { preset?: OpenedShaderPreset }) {
                 ) : (
                   <Button
                     variant="icon"
+                    size="field"
                     aria-label="Reset"
                     onClick={resetParamsInStore}
                   >
@@ -587,6 +590,7 @@ export function ShaderPlayground({ preset }: { preset?: OpenedShaderPreset }) {
                 {isAdmin && (
                   <Button
                     variant="icon"
+                    size="field"
                     aria-label={publishedAt ? "Unpublish" : "Publish"}
                     disabled={!savedShaderPresetId || publishing}
                     onClick={() => void togglePublished()}

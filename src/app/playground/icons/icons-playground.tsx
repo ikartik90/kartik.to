@@ -295,7 +295,7 @@ export function IconsPlayground({ prerendered = [] }: IconsPlaygroundProps) {
     >
       <PlaygroundChrome>
         {!open && !sheet && (
-          <Button variant="icon" aria-label="Icon properties" onClick={() => setOpen(true)}>
+          <Button variant="icon" size="field" aria-label="Icon properties" onClick={() => setOpen(true)}>
             <PropertiesPanel.DockIcon />
             <Button.Tooltip>
               <Tooltip.Text>Icon properties</Tooltip.Text>

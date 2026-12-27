@@ -27,7 +27,7 @@ const selectionRowStyle = css({
   alignItems: "center",
   justifyContent: "space-between",
   gap: "sm",
-  minHeight: "token(sizes.toolbarButton)",
+  minHeight: "token(sizes.propertyRowAction)",
 });
 
 const rowActionsStyle = css({
@@ -131,6 +131,7 @@ export function IconsPanel({
           isAdmin ? (
             <Button
               variant="icon"
+              size="field"
               aria-label="Add icons"
               disabled={busy}
               onClick={openFilePicker}
@@ -152,6 +153,7 @@ export function IconsPanel({
             {(shown > 0 || selected > 0) && (
               <Button
                 variant="icon"
+                size="field"
                 aria-label={downloadName}
                 onClick={onDownload}
               >
@@ -165,6 +167,7 @@ export function IconsPanel({
             {isAdmin && selectedHeld > 0 && (
               <Button
                 variant="icon"
+                size="field"
                 aria-label={publishName}
                 disabled={busy}
                 onClick={onPublish}
@@ -179,6 +182,7 @@ export function IconsPanel({
             {isAdmin && selected > 0 && (
               <Button
                 variant="icon"
+                size="field"
                 aria-label={deleteName}
                 disabled={busy}
                 onClick={onDelete}
@@ -229,6 +233,7 @@ export function IconsPanel({
           action={
             <Button
               variant="icon"
+              size="field"
               aria-pressed={locked}
               aria-label={
                 locked ? "Unlink size and stroke" : "Link size and stroke"

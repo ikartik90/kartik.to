@@ -186,7 +186,7 @@ function PropertiesPanelHeader({
       </Typography>
       <div className={headerActionsStyle}>
         {actions}
-        <Button aria-label={closeLabel} onClick={onDismiss}>
+        <Button size="field" aria-label={closeLabel} onClick={onDismiss}>
           <PropertiesPanelDockIcon />
         </Button>
       </div>
@@ -276,6 +276,7 @@ function PropertiesPanelSectionHeader({
         </Typography>
       </div>
       <Button
+        size="field"
         aria-label={`${enabled ? "Remove" : "Add"} ${children.toLowerCase()}`}
         aria-expanded={enabled}
         aria-controls={enabled ? panelId : undefined}

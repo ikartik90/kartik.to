@@ -29,7 +29,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ActionVariant;
   /** Defaults to `secondary` for text buttons, `tertiary` for icon buttons. */
   emphasis?: ActionEmphasis;
-  /** Applies to the `text` variant only. */
+  /** `md` and `sm` are a text button's; `field` is an icon button as tall as the small field it stands beside. */
   size?: ActionSize;
   /** Applies to the `icon` variant only. */
   shape?: ActionShape;

@@ -216,6 +216,7 @@ function RailContents({
         actions={
           <Button
             variant="icon"
+            size="field"
             aria-label={published ? "Unpublish" : "Publish"}
             onClick={() => onPublishedChange(!published)}
           >

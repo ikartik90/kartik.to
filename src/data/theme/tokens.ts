@@ -61,16 +61,9 @@ export const tokens = defineTokens({
     sidenoteStackedInset: { value: "80px" },
     sidenoteMinWidth: { value: "320px" },
     sidenoteMaxWidth: { value: "480px" },
-    // Properties-panel row: label ∣ field ∣ action; the panel width is derived from it.
+    // Properties-panel row: label ∣ field; `semantic-tokens.ts` adds the action and the panel's width.
     propertyRowLabel: { value: "80px" },
     propertyRowField: { value: "212px" },
-    // The row's action column, sized to the toolbar chip it holds open.
-    propertyRowAction: { value: "{sizes.toolbarButton}" },
-    // The row plus the panel's inset on both sides (12 + 80 + 8 + 212 + 8 + 28 + 12).
-    propertiesPanelWidth: {
-      value:
-        "calc({sizes.propertyRowLabel} + {sizes.propertyRowField} + {sizes.propertyRowAction} + 2 * {spacing.md} + 2 * {spacing.lg})",
-    },
   },
 
   colors: {
