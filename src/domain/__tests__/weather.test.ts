@@ -3,7 +3,9 @@ import {
   WEATHER_CONDITIONS,
   HAZE_VISIBILITY_M,
   conditionFromWeatherCode,
-  timeOfDayFromIsDay,
+  isCurrentReading,
+  nextReadingAt,
+  timeOfDayAt,
   WeatherConditionSchema,
   WeatherReadingSchema,
   formatDegrees,
@@ -182,17 +184,44 @@ describe("conditionFromWeatherCode — haze", () => {
   });
 });
 
-describe("timeOfDayFromIsDay", () => {
-  it("takes the API's own answer rather than guessing from a clock", () => {
-    expect(timeOfDayFromIsDay(1)).toBe("day");
-    expect(timeOfDayFromIsDay(0)).toBe("night");
+describe("timeOfDayAt", () => {
+  // Toronto, 26 and 27 December.
+  const daylight = [
+    { sunrise: Date.parse("2026-12-26T12:50:00Z"), sunset: Date.parse("2026-12-26T21:46:00Z") },
+    { sunrise: Date.parse("2026-12-27T12:50:00Z"), sunset: Date.parse("2026-12-27T21:47:00Z") },
+  ];
+
+  it.each([
+    ["before sunrise", "2026-12-26T12:49:59Z", "night"],
+    ["at sunrise", "2026-12-26T12:50:00Z", "day"],
+    ["just before sunset", "2026-12-26T21:45:59Z", "day"],
+    ["at sunset", "2026-12-26T21:46:00Z", "night"],
+    ["in the evening", "2026-12-27T01:42:00Z", "night"],
+    ["the next morning", "2026-12-27T13:00:00Z", "day"],
+  ])("tells day from night %s", (_, at, time) => {
+    expect(timeOfDayAt(daylight, Date.parse(at))).toBe(time);
+  });
+});
+
+describe("the age of a reading", () => {
+  const at = (time: string) => Date.parse(`2026-12-26T${time}Z`);
+
+  it("is current until the next quarter hour starts", () => {
+    expect(isCurrentReading({ readAt: at("15:30:00") }, at("15:44:59"))).toBe(true);
+    expect(isCurrentReading({ readAt: at("15:30:00") }, at("15:45:00"))).toBe(false);
+  });
+
+  it("is due again on the quarter hour", () => {
+    expect(nextReadingAt(at("15:43:20"))).toBe(at("15:45:00"));
+    expect(nextReadingAt(at("15:45:00"))).toBe(at("16:00:00"));
   });
 });
 
 describe("WeatherReadingSchema", () => {
   const reading = {
     condition: "cloudy",
-    time: "night",
+    readAt: 1798299900000,
+    daylight: [{ sunrise: 1798289400000, sunset: 1798321560000 }],
     temperatureC: 22.6,
     place: "Toronto",
     timeZone: "America/Toronto",

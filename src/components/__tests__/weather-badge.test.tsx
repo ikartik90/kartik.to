@@ -5,7 +5,11 @@ import type { WeatherReading } from "@/domain/weather";
 
 const reading: WeatherReading = {
   condition: "cloudy",
-  time: "night",
+  readAt: Date.parse("2026-12-26T15:30:00Z"),
+  daylight: [
+    { sunrise: Date.parse("2026-12-26T12:50:00Z"), sunset: Date.parse("2026-12-26T21:46:00Z") },
+    { sunrise: Date.parse("2026-12-27T12:50:00Z"), sunset: Date.parse("2026-12-27T21:47:00Z") },
+  ],
   temperatureC: 2.6,
   place: "Toronto",
   timeZone: "America/Toronto",
@@ -45,7 +49,7 @@ describe("WeatherBadge", () => {
       screen.getByText("10:43 AM · 3°C").compareDocumentPosition(drawing) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
     expect(drawing.getAttribute("data-variant")).toBe(
-      "Weather=Cloudy, Time=Night",
+      "Weather=Cloudy, Time=Day",
     );
   });
 
@@ -87,12 +91,48 @@ describe("WeatherBadge", () => {
 
   it("keeps up with the sky while the page stays open, holding the last reading if one fails", async () => {
     await mount();
-    vi.stubGlobal("fetch", answer({ ...reading, temperatureC: 5 }));
-    await act(async () => void (await vi.advanceTimersByTimeAsync(15 * 60_000)));
+    expect(fetch).toHaveBeenCalledOnce();
+    vi.stubGlobal(
+      "fetch",
+      answer({ ...reading, readAt: Date.parse("2026-12-26T15:45:00Z"), temperatureC: 5 }),
+    );
+    await act(async () => void (await vi.advanceTimersByTimeAsync(99_000)));
+    expect(fetch).not.toHaveBeenCalled();
+    // On the quarter hour, not a quarter of an hour after the page opened.
+    await act(async () => void (await vi.advanceTimersByTimeAsync(1_000)));
     expect(screen.getByRole("img", { name: /5°C/ })).toBeDefined();
+    await act(async () => void (await vi.advanceTimersByTimeAsync(14 * 60_000)));
+    expect(fetch).toHaveBeenCalledOnce();
 
     vi.stubGlobal("fetch", answer(null));
-    await act(async () => void (await vi.advanceTimersByTimeAsync(15 * 60_000)));
+    await act(async () => void (await vi.advanceTimersByTimeAsync(5 * 60_000)));
     expect(screen.getByRole("img", { name: /5°C/ })).toBeDefined();
+  });
+
+  it("changes the sun for the moon at sunset, whatever the reading's age", async () => {
+    vi.setSystemTime("2026-12-26T21:44:30Z");
+    const { container } = await mount();
+    const sky = () => container.querySelector("[data-variant]")?.getAttribute("data-variant");
+    vi.stubGlobal("fetch", answer(null));
+    await act(async () => void (await vi.advanceTimersByTimeAsync(60_000)));
+    expect(sky()).toBe("Weather=Cloudy, Time=Day");
+    await act(async () => void (await vi.advanceTimersByTimeAsync(30_000)));
+    expect(sky()).toBe("Weather=Cloudy, Time=Night");
+  });
+
+  it("catches up the moment a page left in the background is looked at again", async () => {
+    await mount();
+    vi.stubGlobal(
+      "fetch",
+      answer({ ...reading, readAt: Date.parse("2026-12-27T01:30:00Z"), temperatureC: -4 }),
+    );
+    // The clock moves on with no timer having run, as in a sleeping tab.
+    vi.setSystemTime("2026-12-27T01:42:00Z");
+    await act(async () => {
+      document.dispatchEvent(new Event("visibilitychange"));
+      await vi.advanceTimersByTimeAsync(0);
+    });
+    expect(screen.getByRole("img", { name: /at 8:42 PM: -4°C/ })).toBeDefined();
+    expect(document.querySelector("[data-variant]")?.getAttribute("data-variant")).toContain("Time=Night");
   });
 });

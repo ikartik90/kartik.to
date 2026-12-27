@@ -5,13 +5,29 @@ import { WeatherWidget } from "../weather-widget";
 import { DEGREE_RING, type WeatherReading } from "@/domain/weather";
 import { WEATHER_LOCATION } from "@/data/weather-location";
 
+const NOW = Date.parse("2026-12-27T01:42:00Z");
+
 const reading: WeatherReading = {
   condition: "cloudy",
-  time: "night",
+  readAt: Date.parse("2026-12-27T01:30:00Z"),
+  daylight: [
+    { sunrise: Date.parse("2026-12-26T12:50:00Z"), sunset: Date.parse("2026-12-26T21:46:00Z") },
+  ],
   temperatureC: 22.6,
   place: WEATHER_LOCATION.place,
   timeZone: WEATHER_LOCATION.timeZone,
 };
+
+// The clock alone, so the timers and frames each test drives stay its own.
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ["Date"], now: NOW });
+  vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
+});
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
 
 function drawnSky(container: HTMLElement): string | null | undefined {
   return container.querySelector("[data-variant]")?.getAttribute("data-variant");
@@ -168,6 +184,26 @@ describe("WeatherWidget", () => {
   });
 });
 
+describe("a reading kept with the page", () => {
+  // Read in the afternoon, served in the evening.
+  const old = { ...reading, readAt: Date.parse("2026-12-26T20:30:00Z"), temperatureC: 5 };
+
+  it("gives way to a fresh one, under tonight's sky", async () => {
+    prefersReducedMotion(true);
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({ ok: true, json: async () => ({ ...reading, condition: "clear" }) })),
+    );
+    // Its own copy of the module that remembers the reading.
+    vi.resetModules();
+    const { WeatherWidget } = await import("../weather-widget");
+    const { container } = render(<WeatherWidget reading={old} />);
+    expect(drawnSky(container)).toBe("Weather=Cloudy, Time=Night");
+    await vi.waitFor(() => expect(temperatureLine("23°")).toBeTruthy());
+    expect(drawnSky(container)).toBe("Weather=Clear, Time=Night");
+  });
+});
+
 describe("when the service is down", () => {
   it("stops the drawing short of being a claim about the sky", () => {
     const { container } = render(<WeatherWidget reading={null} />);
@@ -185,7 +221,7 @@ describe("when the service is down", () => {
 });
 
 describe("when no animation frames arrive", () => {
-  beforeEach(() => vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] }));
+  beforeEach(() => vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "Date"], now: NOW }));
   afterEach(() => vi.useRealTimers());
 
   it("settles anyway, on a timer", () => {

@@ -1,45 +1,49 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { WeatherReadingSchema, type WeatherReading } from "@/domain/weather";
+import { useEffect, useSyncExternalStore } from "react";
+import { isCurrentReading, WeatherReadingSchema, type WeatherReading } from "@/domain/weather";
+import { useMinute } from "@/hooks/use-minute";
 
-/** How often the service has a new reading. */
-const REFRESH_MS = 15 * 60_000;
+// Shared by everything that shows the weather, so moving between pages neither asks again nor blinks.
+let latest: WeatherReading | null = null;
+let asking = false;
+const listeners = new Set<() => void>();
 
-// Shared by every page of a visit, so moving between them neither asks again nor blinks.
-let latest: { reading: WeatherReading; at: number } | null = null;
+function subscribe(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => void listeners.delete(listener);
+}
 
-async function askWeather(): Promise<WeatherReading | null> {
-  if (latest && Date.now() - latest.at < REFRESH_MS) return latest.reading;
+/** Keeps the last reading if there is no new one. */
+async function askWeather(): Promise<void> {
+  if (asking) return;
+  asking = true;
   try {
-    const response = await fetch("/api/weather");
-    if (!response.ok) return null;
-    const reading = WeatherReadingSchema.nullable().parse(await response.json());
-    if (reading) latest = { reading, at: Date.now() };
-    return reading;
+    const response = await fetch("/api/weather", { cache: "no-store" });
+    if (!response.ok) return;
+    latest = WeatherReadingSchema.nullable().parse(await response.json()) ?? latest;
+    listeners.forEach((listener) => listener());
   } catch {
-    return null;
+    // Asked again within the minute.
+  } finally {
+    asking = false;
   }
 }
 
-/** The author's weather, kept current while the page is open; `null` until there is a reading. */
-export function useCurrentWeather(): WeatherReading | null {
-  // Null on the server, and in a first client render too: nothing is remembered before one has asked.
-  const [reading, setReading] = useState(() => latest?.reading ?? null);
+/**
+ * The author's weather, a new reading every quarter hour while the page is open.
+ * `served` is one that came with the page, shown until there is a newer.
+ */
+export function useCurrentWeather(served: WeatherReading | null = null): WeatherReading | null {
+  const now = useMinute();
+  const asked = useSyncExternalStore(subscribe, () => latest, () => null);
+  const reading = served && asked ? (asked.readAt >= served.readAt ? asked : served) : asked ?? served;
+  const due = now !== null && !(reading && isCurrentReading(reading, now));
 
+  // By the minute too, so a failure or a late reading is asked for again.
   useEffect(() => {
-    let left = false;
-    const ask = async () => {
-      const next = await askWeather();
-      if (next && !left) setReading(next);
-    };
-    void ask();
-    const timer = setInterval(ask, REFRESH_MS);
-    return () => {
-      left = true;
-      clearInterval(timer);
-    };
-  }, []);
+    if (due) void askWeather();
+  }, [due, now]);
 
   return reading;
 }

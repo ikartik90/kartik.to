@@ -3,7 +3,8 @@
 import { css, cx } from "../../styled-system/css";
 import { useCurrentWeather } from "@/hooks/use-current-weather";
 import { useLocalTime } from "@/hooks/use-local-time";
-import { DEGREE_RING, formatDegrees, weatherLabel } from "@/domain/weather";
+import { useMinute } from "@/hooks/use-minute";
+import { DEGREE_RING, formatDegrees, timeOfDayAt, weatherLabel } from "@/domain/weather";
 import { useActionTooltip } from "./ui/action";
 import { Tooltip } from "./ui/tooltip";
 import { WeatherGraphic } from "./weather-graphic";
@@ -61,6 +62,7 @@ interface WeatherBadgeProps {
 
 export function WeatherBadge({ className, backed = false }: WeatherBadgeProps) {
   const reading = useCurrentWeather();
+  const now = useMinute();
   const time = useLocalTime(reading?.timeZone);
   const degrees = reading && `${formatDegrees(reading.temperatureC)}${DEGREE_RING}C`;
   const sky = reading && `${degrees}, ${weatherLabel(reading.condition).toLowerCase()}`;
@@ -72,7 +74,7 @@ export function WeatherBadge({ className, backed = false }: WeatherBadgeProps) {
     ),
   );
 
-  if (!reading) return null;
+  if (!reading || now === null) return null;
 
   return (
     <>
@@ -89,7 +91,11 @@ export function WeatherBadge({ className, backed = false }: WeatherBadgeProps) {
         </span>
         <span className={drawingFrameStyle}>
           <span className={drawingStyle}>
-            <WeatherGraphic condition={reading.condition} time={reading.time} label={null} />
+            <WeatherGraphic
+              condition={reading.condition}
+              time={timeOfDayAt(reading.daylight, now)}
+              label={null}
+            />
           </span>
         </span>
       </div>

@@ -1,25 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useMinute } from "@/hooks/use-minute";
 
-const MINUTE_MS = 60_000;
-
-/** The time now in a zone, "10:43 AM", kept to the minute. For what is drawn after hydration: a server's minute may differ. */
+/** The time now in a zone, "10:43 AM", kept to the minute; empty until the browser's clock is read. */
 export function useLocalTime(timeZone: string | undefined): string {
-  const [now, setNow] = useState(() => Date.now());
-
-  useEffect(() => {
-    let timer: ReturnType<typeof setTimeout>;
-    // Each minute from the clock itself, so a timer a sleeping tab held back sets the rest right.
-    const tick = () => {
-      timer = setTimeout(() => {
-        setNow(Date.now());
-        tick();
-      }, MINUTE_MS - (Date.now() % MINUTE_MS));
-    };
-    tick();
-    return () => clearTimeout(timer);
-  }, []);
+  const now = useMinute();
+  if (now === null) return "";
 
   return new Intl.DateTimeFormat("en-US", { timeZone, hour: "numeric", minute: "2-digit" })
     .format(now)

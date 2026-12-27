@@ -4,9 +4,12 @@ import { useEffect, useLayoutEffect, useState } from "react";
 import { weatherWidget } from "../../styled-system/recipes";
 import { WeatherGraphic } from "@/components/weather-graphic";
 import { WEATHER_LOCATION } from "@/data/weather-location";
+import { useCurrentWeather } from "@/hooks/use-current-weather";
+import { useMinute } from "@/hooks/use-minute";
 import {
   DEGREE_RING,
   formatDegrees,
+  timeOfDayAt,
   weatherLabel,
   type WeatherReading,
 } from "@/domain/weather";
@@ -25,25 +28,27 @@ function motionIsUnwanted(): boolean {
 }
 
 export interface WeatherWidgetProps {
-  /** `null` when the service could not supply one. */
+  /** What to open on, `null` when the service could not supply one. A fresh one takes over if it is old. */
   reading: WeatherReading | null;
 }
 
-export function WeatherWidget({ reading }: WeatherWidgetProps) {
-  const classes = weatherWidget({ available: reading !== null });
+export function WeatherWidget({ reading: served }: WeatherWidgetProps) {
+  const reading = useCurrentWeather(served);
+  const now = useMinute();
+  const available = reading !== null;
+  const classes = weatherWidget({ available });
 
-  // From the reading only: the visitor's clock is in the wrong timezone.
-  const time = reading?.time ?? "day";
+  const time = reading ? timeOfDayAt(reading.daylight, now ?? reading.readAt) : "day";
 
   // True from the first render, so the server's markup is the real sky.
   const [settled, setSettled] = useState(true);
 
   useLayoutEffect(() => {
-    if (!reading || motionIsUnwanted()) return;
+    if (!available || motionIsUnwanted()) return;
     // Deliberately disagrees with the server's commit, before paint, to start the entry.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setSettled(false);
-  }, [reading]);
+  }, [available]);
 
   useEffect(() => {
     if (settled) return;
@@ -63,7 +68,7 @@ export function WeatherWidget({ reading }: WeatherWidgetProps) {
   const condition = settled ? reading?.condition ?? "clear" : "clear";
 
   return (
-    <div className={classes.root} data-available={reading !== null}>
+    <div className={classes.root} data-available={available}>
       {/* The place leads, so the temperature is not read as the visitor's own. */}
       <p className={classes.place}>{WEATHER_LOCATION.place}</p>
 

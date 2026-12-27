@@ -10,13 +10,17 @@ function currentPayload(over: Record<string, unknown> = {}) {
     timezone: "America/Toronto",
     current_units: { temperature_2m: "°C", weather_code: "wmo code" },
     current: {
-      time: "2026-09-02T13:00",
+      time: 1788368400,
       interval: 900,
       temperature_2m: 23.7,
-      is_day: 1,
       weather_code: 3,
       visibility: 13100,
       ...over,
+    },
+    daily: {
+      time: [1788321600, 1788408000],
+      sunrise: [1788345900, 1788432360],
+      sunset: [1788392940, 1788479220],
     },
   };
 }
@@ -35,14 +39,18 @@ describe("getCurrentWeather", () => {
   it("reads the current sky at the configured place", async () => {
     expect(await getCurrentWeather()).toEqual({
       condition: "cloudy",
-      time: "day",
+      readAt: 1788368400_000,
+      daylight: [
+        { sunrise: 1788345900_000, sunset: 1788392940_000 },
+        { sunrise: 1788432360_000, sunset: 1788479220_000 },
+      ],
       temperatureC: 23.7,
       place: WEATHER_LOCATION.place,
       timeZone: "America/Toronto",
     });
   });
 
-  it("asks for exactly the four fields it uses, at the configured coordinates", async () => {
+  it("asks for exactly the fields it uses, at the configured coordinates", async () => {
     await getCurrentWeather();
     const url = new URL(vi.mocked(fetch).mock.calls[0][0] as string);
     expect(url.origin + url.pathname).toBe(
@@ -55,16 +63,22 @@ describe("getCurrentWeather", () => {
       String(WEATHER_LOCATION.longitude),
     );
     expect(url.searchParams.get("current")?.split(",").sort()).toEqual([
-      "is_day",
       "temperature_2m",
       "visibility",
       "weather_code",
     ]);
+    // Today's and tomorrow's by the place's own calendar, so a reading outlives midnight.
+    expect(url.searchParams.get("daily")).toBe("sunrise,sunset");
+    expect(url.searchParams.get("forecast_days")).toBe("2");
+    expect(url.searchParams.get("timezone")).toBe("America/Toronto");
+    expect(url.searchParams.get("timeformat")).toBe("unixtime");
   });
 
-  it("takes the hour from the service rather than from a clock", async () => {
-    vi.stubGlobal("fetch", respondWith(currentPayload({ is_day: 0 })));
-    expect((await getCurrentWeather())?.time).toBe("night");
+  it("lets a page be kept, and goes to the service itself when asked for a fresh one", async () => {
+    await getCurrentWeather();
+    expect(vi.mocked(fetch).mock.calls[0][1]).toEqual({ next: { revalidate: 900 } });
+    await getCurrentWeather({ fresh: true });
+    expect(vi.mocked(fetch).mock.calls[1][1]).toEqual({ cache: "no-store" });
   });
 
   it("lets visibility pick out haze from an otherwise open sky", async () => {

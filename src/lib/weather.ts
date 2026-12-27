@@ -2,7 +2,6 @@ import { z } from "zod";
 import { WEATHER_LOCATION } from "@/data/weather-location";
 import {
   conditionFromWeatherCode,
-  timeOfDayFromIsDay,
   type WeatherReading,
 } from "@/domain/weather";
 
@@ -13,20 +12,24 @@ const ENDPOINT = "https://api.open-meteo.com/v1/forecast";
 /** `visibility` isn't shown; it infers haze, which has no weather code. */
 const CURRENT_FIELDS = [
   "temperature_2m",
-  "is_day",
   "weather_code",
   "visibility",
 ] as const;
 
-/** Matches the API's own 900s model refresh interval. */
+/** For a page that is kept: a stale one is still handed out first, so the browser asks for a fresh one. */
 const REVALIDATE_SECONDS = 900;
 
-const OpenMeteoCurrentSchema = z.object({
+/** Times are in seconds. */
+const OpenMeteoSchema = z.object({
   current: z.object({
     temperature_2m: z.number(),
-    is_day: z.number(),
+    time: z.number(),
     weather_code: z.number(),
     visibility: z.number().optional(),
+  }),
+  daily: z.object({
+    sunrise: z.array(z.number()),
+    sunset: z.array(z.number()),
   }),
 });
 
@@ -35,25 +38,35 @@ function endpointUrl(): string {
   url.searchParams.set("latitude", String(WEATHER_LOCATION.latitude));
   url.searchParams.set("longitude", String(WEATHER_LOCATION.longitude));
   url.searchParams.set("current", CURRENT_FIELDS.join(","));
+  url.searchParams.set("daily", "sunrise,sunset");
+  url.searchParams.set("forecast_days", "2");
+  url.searchParams.set("timezone", WEATHER_LOCATION.timeZone);
+  url.searchParams.set("timeformat", "unixtime");
   return url.toString();
 }
 
-export async function getCurrentWeather(): Promise<WeatherReading | null> {
+/** `fresh` goes to the service every time, which would also make a page that asks for it dynamic. */
+export async function getCurrentWeather({ fresh = false } = {}): Promise<WeatherReading | null> {
   try {
-    const response = await fetch(endpointUrl(), {
-      next: { revalidate: REVALIDATE_SECONDS },
-    });
+    const response = await fetch(
+      endpointUrl(),
+      fresh ? { cache: "no-store" } : { next: { revalidate: REVALIDATE_SECONDS } },
+    );
     if (!response.ok) return null;
 
-    const parsed = OpenMeteoCurrentSchema.safeParse(await response.json());
+    const parsed = OpenMeteoSchema.safeParse(await response.json());
     if (!parsed.success) return null;
 
-    const { temperature_2m, is_day, weather_code, visibility } =
-      parsed.data.current;
+    const { current, daily } = parsed.data;
+    const { temperature_2m, time, weather_code, visibility } = current;
 
     return {
       condition: conditionFromWeatherCode(weather_code, visibility),
-      time: timeOfDayFromIsDay(is_day),
+      readAt: time * 1000,
+      daylight: daily.sunrise.map((sunrise, day) => ({
+        sunrise: sunrise * 1000,
+        sunset: daily.sunset[day] * 1000,
+      })),
       temperatureC: temperature_2m,
       place: WEATHER_LOCATION.place,
       timeZone: WEATHER_LOCATION.timeZone,

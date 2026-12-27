@@ -102,13 +102,20 @@ export function conditionFromWeatherCode(
     : condition;
 }
 
-export function timeOfDayFromIsDay(isDay: number): TimeOfDay {
-  return isDay ? "day" : "night";
+/** Every time is an instant in milliseconds, so it reads the same in any visitor's timezone. */
+const DaylightSchema = z.array(z.object({ sunrise: z.number(), sunset: z.number() }));
+export type Daylight = z.infer<typeof DaylightSchema>;
+
+export function timeOfDayAt(daylight: Daylight, now: number): TimeOfDay {
+  return daylight.some(({ sunrise, sunset }) => now >= sunrise && now < sunset) ? "day" : "night";
 }
 
 export const WeatherReadingSchema = z.object({
   condition: WeatherConditionSchema,
-  time: TimeOfDaySchema,
+  /** The quarter hour it describes. */
+  readAt: z.number(),
+  /** The place's daylight, today's and tomorrow's. */
+  daylight: DaylightSchema,
   /** Celsius, unrounded. */
   temperatureC: z.number(),
   place: z.string().min(1),
@@ -116,6 +123,18 @@ export const WeatherReadingSchema = z.object({
   timeZone: z.string().min(1),
 });
 export type WeatherReading = z.infer<typeof WeatherReadingSchema>;
+
+/** The service has a new reading on every quarter hour. */
+const READING_MS = 15 * 60_000;
+
+/** When the reading after the one for `now` is due. */
+export function nextReadingAt(now: number): number {
+  return (Math.floor(now / READING_MS) + 1) * READING_MS;
+}
+
+export function isCurrentReading({ readAt }: Pick<WeatherReading, "readAt">, now: number): boolean {
+  return nextReadingAt(readAt) >= nextReadingAt(now);
+}
 
 /** Rendered as its own element so the digits, not the whole string, centre on the axis. */
 export const DEGREE_RING = "°";
