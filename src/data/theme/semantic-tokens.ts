@@ -1,5 +1,6 @@
 import { defineSemanticTokens } from "@pandacss/dev";
 import { MIX_SPACE } from "./color-mix";
+import { HOUR_GLOWS } from "./hours";
 import { byLook } from "./looks";
 
 // Two layers. Primitives are numbered scales, or `highlight`, and are all that changes with the look.
@@ -48,6 +49,8 @@ export const semanticTokens = defineSemanticTokens({
         "linear-gradient(135deg, {colors.orange.200} 0%, {colors.pink.400} 60%)",
         "linear-gradient({colors.sky.500} 0 0)",
       ),
+      // The gradient hero's, laid with `background` too.
+      hour: HOUR_GLOWS,
       // The chip a list's number stands on; Newline's stand on nothing.
       listMarker: byLook("{colors.bg.1}", "transparent"),
       button: {
