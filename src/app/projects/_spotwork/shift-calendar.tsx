@@ -606,8 +606,8 @@ export const Calendar = Object.assign(CalendarRoot, {
   Date: ownPart(CalendarDate),
 });
 
-// A month as the app's calendars show it.
-const PERIOD = (
+/** A month as the app's calendars show it. */
+export const PERIOD = (
   <Calendar.Period>
     <Calendar.Month />
     <Calendar.Week>

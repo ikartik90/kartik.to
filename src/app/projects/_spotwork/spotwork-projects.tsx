@@ -4,7 +4,9 @@ import { useEffect, useRef } from "react";
 import { cx } from "../../../../styled-system/css";
 import { subscribeProjectSheet } from "@/utils/project-sheet-channel";
 import { takeProjectIntent } from "@/utils/project-intent";
+import { Bento } from "./landing/bento";
 import { LandingCards } from "./landing/landing-cards";
+import { useWorkView } from "./landing/work-view";
 import { PrototypeOverlay, type OverlayHandle } from "./prototype-overlay";
 import { manrope, poppins, spotworkTheme } from "./theme";
 import { useProjectAddress } from "./use-project-address";
@@ -15,7 +17,7 @@ const THEME = cx(poppins.variable, manrope.variable, spotworkTheme);
 const VERSIONS: Record<string, string | undefined> = { "check-ins": "company", "activation-and-retention": "activation" };
 
 /**
- * The homepage's work: a card per project, each opening Spotwork's prototype over the page at the project's address.
+ * The homepage's work: a mosaic of its features or a card per project (`useWorkView`), each opening Spotwork's prototype over the page at the project's address.
  * `project`: the one the page was served for. `base`: as for `projectPath`.
  */
 export function SpotworkProjects({ id, project, base }: { id?: string; project?: string; base?: string }) {
@@ -30,9 +32,11 @@ export function SpotworkProjects({ id, project, base }: { id?: string; project?:
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const Work = useWorkView() === "mosaic" ? Bento : LandingCards;
+
   return (
     <>
-      <LandingCards id={id} paused={openId !== null} base={base} themeClassName={THEME} onOpen={open} />
+      <Work id={id} paused={openId !== null} base={base} themeClassName={THEME} onOpen={open} />
       <PrototypeOverlay
         ref={overlay}
         open={openId !== null}
