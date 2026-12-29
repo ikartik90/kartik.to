@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { ArticleIntro } from "@/components/article-intro";
 import { ArticleRenderer } from "@/components/article-renderer";
 import { JsonLd } from "@/components/json-ld";
+import { SiteHeading } from "@/components/site-heading";
 import { ABOUT_SLUG } from "@/data/page-slugs";
 import { ABOUT_TITLE } from "@/data/site";
 import { isAdmin } from "@/lib/auth/server";
@@ -28,6 +29,7 @@ export default async function AboutPage() {
 
   return (
     <>
+      <SiteHeading />
       <main>
         <JsonLd data={postJsonLd(page, SITE_URL)} />
         <article>

@@ -14,6 +14,7 @@ import {
   useActionTooltip,
   type ActionVariant,
   type ActionEmphasis,
+  type ActionShape,
 } from "./action";
 import { Tooltip } from "./tooltip";
 import { WireframeContent } from "./wireframe";
@@ -34,6 +35,8 @@ export interface LinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   variant?: ActionVariant;
   /** Defaults to `secondary` for text links, `tertiary` for icon links. */
   emphasis?: ActionEmphasis;
+  /** Applies to the `icon` variant only. */
+  shape?: ActionShape;
   /** Force a plain <a>; automatic for absolute, mailto: and tel: hrefs, or any `target`. */
   external?: boolean;
 }
@@ -43,6 +46,7 @@ function LinkRoot(
     href,
     variant,
     emphasis,
+    shape = "square",
     external,
     className,
     children,
@@ -64,7 +68,7 @@ function LinkRoot(
   const safeRel =
     rel ?? (target === "_blank" ? "noopener noreferrer" : undefined);
   const classes = cx(
-    action({ variant: resolvedVariant, emphasis: resolvedEmphasis }),
+    action({ variant: resolvedVariant, emphasis: resolvedEmphasis, shape }),
     className,
   );
 

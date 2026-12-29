@@ -83,7 +83,7 @@ const pageStyle = css({
   // On a phone the foot holds the larger of the sheet and the strip, which the sheet covers.
   _bottomSheet: {
     "--sheet-space": "50dvh",
-    "--chrome-band": "calc(token(spacing.md) + token(spacing.4xl))",
+    "--chrome-band": { base: "calc(token(spacing.md) + token(spacing.4xl))", _newline: "token(spacing.5xl)" },
     "--rail-space": "calc(token(sizes.toolbar) + token(spacing.md))",
     "--canvas-head": "var(--chrome-band)",
     "--canvas-foot": "max(var(--sheet-space), var(--presets-space))",
@@ -125,7 +125,7 @@ const canvasChromeStyle = css({
   gridTemplateColumns: "minmax(0, 1fr) auto",
   alignItems: "center",
 
-  _bottomSheet: { paddingBlockStart: "md" },
+  _bottomSheet: { paddingBlockStart: { base: "md", _newline: 0 } },
 });
 
 const panelReopenStyle = css({
@@ -501,7 +501,7 @@ export function ShaderPlayground({ preset }: { preset?: OpenedShaderPreset }) {
         )}
 
         <div className={canvasChromeStyle}>
-          <SiteHeading />
+          <SiteHeading inBar />
         </div>
 
         {dismissed && (

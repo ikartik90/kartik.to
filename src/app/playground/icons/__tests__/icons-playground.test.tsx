@@ -308,11 +308,11 @@ describe("on a phone", () => {
   const panel = () => screen.queryByRole("dialog", { name: "Icon properties" });
   const dock = () => screen.queryByRole("button", { name: "Icon properties" });
 
-  it("folds into the bar the site's name is in, so it stands level with it", async () => {
+  it("folds into the bar the way back is in, so it stands level with it", async () => {
     await open();
     await userEvent.click(screen.getByRole("button", { name: "Close properties panel" }));
     await waitFor(() => expect(dock()).not.toBeNull());
-    const heading = screen.getByRole("link", { name: "Kartik Iyer" }).closest("[data-site-heading]")!;
+    const heading = screen.getByRole("link", { name: "Return to homepage" }).closest("[data-site-heading]")!;
     expect(heading.parentElement!.contains(dock())).toBe(true);
   });
 

@@ -235,21 +235,13 @@ body[data-properties-panel-instant] {
     );
   }
 
-  /* `left` or `right`, never both: a full-width box would cover the other and swallow its clicks. */
-  [data-site-menu],
+  /* `right` alone: a full-width box would cover the menu and swallow its clicks. */
   [data-site-weather] {
     position: absolute;
     bottom: 100%;
     height: var(--spacing-5xl);
     display: flex;
     align-items: center;
-  }
-
-  [data-site-menu] {
-    left: 0;
-  }
-
-  [data-site-weather] {
     right: 0;
   }
 

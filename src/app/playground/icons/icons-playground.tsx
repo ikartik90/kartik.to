@@ -59,7 +59,7 @@ const pageStyle = css({
   position: "relative",
   "--chrome-band": "token(spacing.5xl)",
   _bottomSheet: {
-    "--chrome-band": "calc(token(spacing.md) + token(spacing.4xl))",
+    "--chrome-band": { base: "calc(token(spacing.md) + token(spacing.4xl))", _newline: "token(spacing.5xl)" },
   },
   scrollPaddingTop: `calc(var(--chrome-band) + ${SCRIM_CLEARANCE})`,
 });

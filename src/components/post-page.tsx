@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ArticleIntro } from "@/components/article-intro";
 import { ArticleRenderer } from "@/components/article-renderer";
 import { JsonLd } from "@/components/json-ld";
+import { SiteHeading } from "@/components/site-heading";
 import { POST_CATEGORIES } from "@/data/post-categories";
 import type { PostCategory } from "@/domain/post";
 import { isAdmin } from "@/lib/auth/server";
@@ -39,6 +40,7 @@ export async function PostPage({
 
   return (
     <>
+      <SiteHeading />
       <main>
         <JsonLd data={postJsonLd(post, SITE_URL)} />
         <article>

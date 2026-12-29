@@ -143,7 +143,7 @@ const stageStyle = css({
   scrollSnapType: "y proximity",
   "--chrome-band": "token(spacing.5xl)",
   _bottomSheet: {
-    "--chrome-band": "calc(token(spacing.md) + token(spacing.4xl))",
+    "--chrome-band": { base: "calc(token(spacing.md) + token(spacing.4xl))", _newline: "token(spacing.5xl)" },
   },
   scrollPaddingTop: `calc(${CHROME_BAND} + token(spacing.3xl))`,
   scrollPaddingBottom: `calc(${BAR_INSET} + ${BAR_HEIGHT} + ${SCRIM_CLEARANCE})`,
@@ -229,7 +229,7 @@ const chromeRowStyle = css({
   display: "grid",
   gridTemplateColumns: "minmax(0, 1fr) auto",
   alignItems: "center",
-  _bottomSheet: { paddingBlockStart: "md" },
+  _bottomSheet: { paddingBlockStart: { base: "md", _newline: 0 } },
   "& > *": { pointerEvents: "auto" },
 });
 
@@ -238,7 +238,7 @@ function PlaygroundChrome() {
     <div className={chromeStyle}>
       <ScrimBlur towards="bottom" />
       <div className={chromeRowStyle}>
-        <SiteHeading />
+        <SiteHeading inBar />
       </div>
     </div>
   );

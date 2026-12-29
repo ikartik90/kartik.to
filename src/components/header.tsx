@@ -30,13 +30,13 @@ export function Header() {
   if (!isHome) return null;
 
   return (
-    <header data-site-header className={headerStyle} style={headingDelay}>
-      <div data-site-menu>
-        <SiteHeading className={fadeOpening} />
-      </div>
-      <div data-site-weather>
-        <WeatherBadge className={fadeOpening} />
-      </div>
-    </header>
+    <div style={headingDelay}>
+      <SiteHeading home className={fadeOpening} />
+      <header data-site-header className={headerStyle}>
+        <div data-site-weather>
+          <WeatherBadge className={fadeOpening} />
+        </div>
+      </header>
+    </div>
   );
 }

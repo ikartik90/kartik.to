@@ -38,7 +38,7 @@ const chromeRowStyle = css({
   display: "grid",
   gridTemplateColumns: "minmax(0, 1fr) auto",
   alignItems: "center",
-  _bottomSheet: { paddingBlockStart: "md" },
+  _bottomSheet: { paddingBlockStart: { base: "md", _newline: 0 } },
   "& > *": { pointerEvents: "auto" },
 });
 
@@ -48,7 +48,7 @@ export function PlaygroundChrome({ children }: { children?: ReactNode }) {
     <div className={chromeStyle}>
       <ScrimBlur towards="bottom" />
       <div className={chromeRowStyle}>
-        <SiteHeading />
+        <SiteHeading inBar />
         {children}
       </div>
     </div>
