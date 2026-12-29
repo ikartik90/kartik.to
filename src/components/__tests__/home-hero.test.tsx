@@ -30,6 +30,13 @@ describe("HomeHero", () => {
     ]);
   });
 
+  it("keeps the two paragraphs to the current look: Newline's has the heading alone", () => {
+    render(<HomeHero />);
+    const lede = screen.getByText(/designer and builder/).closest('[class*="newline:d_none"]');
+    expect(lede).not.toBeNull();
+    expect(lede!.contains(screen.getByRole("heading", { level: 1 }))).toBe(false);
+  });
+
   it("opens on the heading, with no badge over it", () => {
     render(<HomeHero />);
     expect(screen.queryByText("Available for work")).toBeNull();

@@ -38,6 +38,8 @@ const wordsStyle = css({
     gridTemplateAreas: '"heading lede"',
     columnGap: "3xl",
   },
+  // `justify-items` reaches a block's children too.
+  _newline: { display: "block", justifyItems: "stretch", textAlign: "center" },
 });
 
 const headingStyle = css({ gridArea: "heading", textStyle: "title", color: "ink.title", textWrap: "balance", margin: 0 });
@@ -57,7 +59,12 @@ const HEADINGS = [
 // type, trimmed to its baseline and pulled up by its `1ex`, is as tall as the heading's top-to-x-height; the first
 // paragraph is trimmed to its cap height to sit under it. From md it keeps its measure against the showcase's right
 // edge.
-const ledeStyle = css({ gridArea: "lede", alignSelf: "start", md: { justifySelf: "end" } });
+const ledeStyle = css({
+  gridArea: "lede",
+  alignSelf: "start",
+  md: { justifySelf: "end" },
+  _newline: { display: "none" },
+});
 const ledeGaugeStyle = css({
   display: "none",
   textStyle: "title",

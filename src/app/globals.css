@@ -34,16 +34,7 @@ body {
 /* Room for a docked properties panel (`usePropertiesPanelInset`), from md (820px) up. */
 body {
   /* For fixed elements, which the padding below does not move. */
-  --page-inset-start: 0px;
   --page-inset-end: 0px;
-}
-
-/* Room for the side rail (`SiteRail`), where `SITE_RAIL_QUERY` shows it. */
-@media (orientation: landscape), (min-width: 820px) {
-  [data-look="newline"]:has([data-site-heading]) body {
-    padding-inline-start: var(--sizes-site-rail);
-    --page-inset-start: var(--sizes-site-rail);
-  }
 }
 
 @media (min-width: 820px) {
@@ -260,21 +251,6 @@ body[data-properties-panel-instant] {
 
   [data-site-weather] {
     right: 0;
-  }
-
-  /* On a phone the name and the search stand at the row's two ends, the weather between them. */
-  @media (orientation: portrait) and (max-width: 819px) {
-    [data-look="newline"] [data-site-menu] {
-      right: 0;
-    }
-
-    [data-look="newline"] [data-site-menu] > * {
-      flex: 1;
-    }
-
-    [data-look="newline"] [data-site-weather] {
-      right: calc(var(--spacing-4xl) + var(--spacing-xs));
-    }
   }
 
   [data-article-intro] {

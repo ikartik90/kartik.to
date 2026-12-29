@@ -193,7 +193,7 @@ const scrimStyle = css({
   backgroundImage:
     "linear-gradient(to top, token(colors.bg.canvas), transparent)",
   position: "fixed",
-  left: "var(--page-inset-start, 0px)",
+  insetInline: 0,
   bottom: 0,
   height: `calc(${BAR_INSET} + ${BAR_HEIGHT} + ${SCRIM_CLEARANCE})`,
   pointerEvents: "none",
@@ -206,7 +206,7 @@ const scrimStyle = css({
 const chromeStyle = css({
   position: "fixed",
   insetBlockStart: 0,
-  insetInlineStart: "var(--page-inset-start, 0px)",
+  insetInlineStart: 0,
   height: `calc(${CHROME_BAND} + ${SCRIM_CLEARANCE})`,
   backgroundImage:
     "linear-gradient(to bottom, token(colors.bg.canvas), transparent)",
@@ -277,7 +277,7 @@ const barStyle = css({
   level: "1",
   boxShadow: "0 4px 16px var(--colors-shadow-sheet)",
   color: "ink.field.default",
-  left: "calc(50% + (var(--page-inset-start, 0px) - var(--page-inset-end, 0px)) / 2)",
+  left: "calc(50% - var(--page-inset-end, 0px) / 2)",
   transition: "left 200ms ease-out",
 });
 

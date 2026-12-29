@@ -1,7 +1,6 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
-import { subscribeCommandPalette } from "@/utils/command-palette-channel";
+import { cleanup, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
 import { SiteHeading } from "../site-heading";
 
 describe("SiteHeading", () => {
@@ -15,12 +14,10 @@ describe("SiteHeading", () => {
     expect(name.getAttribute("href")).toBe("/");
   });
 
-  it("opens the command palette from the search a phone has in place of the rail", () => {
-    const open = vi.fn();
-    const stop = subscribeCommandPalette(open);
+  it("offers no way to the command palette but the current look's menu, which Newline's hides", () => {
     render(<SiteHeading />);
-    fireEvent.click(screen.getByRole("button", { name: "Search" }));
-    expect(open).toHaveBeenCalledTimes(1);
-    stop();
+    const menu = screen.getByRole("button");
+    expect(menu.getAttribute("aria-label")).toBe("Menu");
+    expect(menu.closest('[class*="newline:d_none"]')).not.toBeNull();
   });
 });

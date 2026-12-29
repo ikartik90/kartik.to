@@ -14,7 +14,7 @@ const SCRIM_CLEARANCE = "token(spacing.3xl)";
 const chromeStyle = css({
   position: "fixed",
   insetBlockStart: 0,
-  insetInlineStart: "var(--page-inset-start, 0px)",
+  insetInlineStart: 0,
   height: `calc(${CHROME_BAND} + ${SCRIM_CLEARANCE})`,
   backgroundImage:
     "linear-gradient(to bottom, token(colors.bg.canvas), transparent)",

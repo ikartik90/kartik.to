@@ -43,7 +43,7 @@ export const carousel = defineSlotRecipe({
     // The page's width, less a docked properties panel. Keep the snap geometry in step with
     // `carouselRestOffsets`.
     scroller: {
-      "--carousel-half": "calc((100vw - var(--page-inset-start, 0px) - var(--page-inset-end, 0px)) / 2)",
+      "--carousel-half": "calc((100vw - var(--page-inset-end, 0px)) / 2)",
       "--carousel-inset":
         "max(token(spacing.xxl), calc(var(--carousel-half) - token(sizes.articleContent) / 2))",
       // The snapport's width. A slide wider than it may rest anywhere across its overflow, which a

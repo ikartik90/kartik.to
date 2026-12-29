@@ -28,12 +28,11 @@ describe("Header", () => {
     delete (navigator as { userAgentData?: unknown }).userAgentData;
   });
 
-  it("holds only the menu, and the name and search in its place in Newline's look", () => {
+  it("holds only the menu, and the name in its place in Newline's look", () => {
     render(<Header />);
     expect(screen.getByRole("banner")).toBeDefined();
     expect(screen.getAllByRole("button")).toEqual([
       screen.getByRole("button", { name: "Menu" }),
-      screen.getByRole("button", { name: "Search" }),
     ]);
     expect(screen.getByRole("link").textContent).toBe("Kartik Iyer");
     expect(document.querySelector("img")).toBeNull();

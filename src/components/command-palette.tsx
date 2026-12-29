@@ -30,8 +30,8 @@ import { subscribeCommandPalette } from "@/utils/command-palette-channel";
 import { takePaletteIntent } from "@/utils/palette-intent";
 import { parseCommandLine } from "@/utils/palette-command";
 import { resolvePaletteCommand } from "@/data/palette-commands";
-import { SITE_PAGES } from "@/data/site-paths";
-import { SITE_LINKS } from "@/data/site-links";
+import { RESUME_PATH, SITE_PAGES } from "@/data/site-paths";
+import { SOCIAL_PROFILES } from "@/data/site";
 import { POST_CATEGORIES } from "@/data/post-categories";
 import type { PostCategory } from "@/domain/post";
 import { hasShortcutModifier } from "@/utils/keyboard-shortcut";
@@ -42,6 +42,10 @@ import MetadataIcon from "@/assets/icons/metadata.svg";
 import WriteIcon from "@/assets/icons/write.svg";
 import WorkIcon from "@/assets/icons/work.svg";
 import PageIcon from "@/assets/icons/page.svg";
+import ResumeIcon from "@/assets/icons/resume.svg";
+import TwitterIcon from "@/assets/icons/twitter.svg";
+import OctocatIcon from "@/assets/icons/octocat.svg";
+import LinkedInIcon from "@/assets/icons/linkedin.svg";
 import PublishIcon from "@/assets/icons/publish.svg";
 import SaveIcon from "@/assets/icons/save.svg";
 import TrashIcon from "@/assets/icons/trash.svg";
@@ -132,6 +136,13 @@ const NEW_POST_ROWS = (
 ).flatMap(([category, { Icon, create }]) =>
   create ? [{ category, Icon, label: create }] : [],
 );
+
+const LINK_ROWS = [
+  { label: "Resume", href: RESUME_PATH, Icon: ResumeIcon },
+  { label: "X", href: SOCIAL_PROFILES.twitter, Icon: TwitterIcon },
+  { label: "GitHub", href: SOCIAL_PROFILES.github, Icon: OctocatIcon },
+  { label: "LinkedIn", href: SOCIAL_PROFILES.linkedin, Icon: LinkedInIcon },
+];
 
 function CategoryIcon({ category }: { category: PostCategory }) {
   const { Icon } = CATEGORY_ROWS[category];
@@ -538,7 +549,7 @@ export function CommandPalette() {
                 {offersDestinations && (
                   <Command.Group className={groupStyle}>
                     <div className={groupHeadingStyle}>Links</div>
-                    {SITE_LINKS.map(({ label, href, Icon }) => (
+                    {LINK_ROWS.map(({ label, href, Icon }) => (
                       <Command.Item
                         key={label}
                         className={itemStyle}
