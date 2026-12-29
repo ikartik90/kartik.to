@@ -28,7 +28,7 @@ describe("Header", () => {
     delete (navigator as { userAgentData?: unknown }).userAgentData;
   });
 
-  it("holds only the menu, and the name in its place in Newline's look", () => {
+  it("holds only the menu and the name", () => {
     render(<Header />);
     expect(screen.getByRole("banner")).toBeDefined();
     expect(screen.getAllByRole("button")).toEqual([

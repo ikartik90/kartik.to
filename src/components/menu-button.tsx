@@ -13,6 +13,8 @@ import { Tooltip } from "./ui/tooltip";
 const shortcutStyle = css({
   display: "none",
   _hasCursor: { display: "flex" },
+  // The site's name stands here.
+  _newline: { display: "none" },
   transitionProperty: "opacity, visibility",
   transitionDuration: "150ms",
   transitionDelay: "150ms",

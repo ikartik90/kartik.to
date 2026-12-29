@@ -6,7 +6,7 @@ import { AUTHOR } from "@/data/site";
 import { leaveByLink } from "@/utils/leave-link";
 import { MenuButton } from "./menu-button";
 
-const menuStyle = css({ _newline: { display: "none" } });
+const rowStyle = css({ display: "flex", alignItems: "center", gap: "md" });
 
 // The canvas behind it, soft at the edge, keeps the name readable where a playground's content passes under it.
 const nameStyle = css({
@@ -24,13 +24,11 @@ const nameStyle = css({
   },
 });
 
-/** The top of every page: the site's name in Newline's look, where a logo would be, and the menu in the current one. */
+/** The top of every page: the menu, and in Newline's look the site's name after it, where a logo would be. */
 export function SiteHeading({ className }: { className?: string }) {
   return (
-    <div data-site-heading>
-      <div className={menuStyle}>
-        <MenuButton className={className} />
-      </div>
+    <div data-site-heading className={rowStyle}>
+      <MenuButton className={className} />
       <NextLink href="/" onClick={(event) => leaveByLink(event)} className={cx(nameStyle, className)}>
         {AUTHOR.name}
       </NextLink>

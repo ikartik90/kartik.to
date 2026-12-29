@@ -44,4 +44,4 @@ The site is light only: it has no dark theme, and `color-scheme` keeps a browser
 - Padding, margin and gap take `spacing` tokens; corners take `radii`. A part with a corner of its own in each look has a token named for it (`button`, `field`, `popover`, `dialog`); anything else takes a step. In both looks a corner is a squircle where the browser draws `corner-shape`, its radius grown so it cuts as much as the token's circle would; elsewhere it is that circle. A radius computed by hand multiplies by `--corner-grow` and takes `--corner-shape`; clips and SVG use the token as it is. `full` stays round.
 - A divider is `token(borderWidths.divider)` wide.
 - An article is `sizes.articleShowcase` wide and its text `sizes.articleContent`.
-- Every page opens with a `SiteHeading`: in the `newline` look the site's name, with no button for the command palette, which ⌘K opens; in the `current` look the Menu button.
+- Every page opens with a `SiteHeading`: the Menu button, then the site's name in the `newline` look or the ⌘K chip in the `current` one.
