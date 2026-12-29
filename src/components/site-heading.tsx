@@ -26,7 +26,7 @@ const nameStyle = css({
   bg: "bg.canvas",
   boxShadow: "0 0 8px 8px var(--colors-bg-canvas)",
   borderRadius: "sm",
-  "html[data-keyboard-focus] &:focus-visible": {
+  "&:focus-visible:is(html[data-keyboard-focus] *)": {
     boxShadow: "0 0 0 1.5px var(--colors-outline-focus), 0 0 8px 8px var(--colors-bg-canvas)",
   },
 });
