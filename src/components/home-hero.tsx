@@ -1,12 +1,14 @@
 import { Fragment, type CSSProperties } from "react";
 import { css, cx } from "../../styled-system/css";
 import { pageOpening } from "../../styled-system/recipes";
+import { ButtonLink } from "@/components/button-link";
 import { HOME_HERO } from "@/data/home-hero";
 import { HERO_OPENING_LINES, openingLineDelay, openingStepDelay } from "@/data/page-opening";
+import { RESUME_PATH } from "@/data/site-paths";
 import { tokens } from "@/data/theme/tokens";
 import { TYPE_SIZES } from "@/data/theme/type-sizes";
 
-// The page's opening starts here: the heading, then the lede.
+// The page's opening starts here: the heading, then the lede or the button in its place.
 const lineOpening = pageOpening({ part: "line" });
 const stepOpening = pageOpening({ part: "step" });
 const headingOpening = {
@@ -70,6 +72,8 @@ const ledeGaugeStyle = css({
   textStyle: "title",
   md: { display: "block", visibility: "hidden", textBox: "trim-end text alphabetic", marginBlockEnd: "-1ex" },
 });
+// Stands in the lede's place in Newline's look.
+const actionRowStyle = css({ display: "none", _newline: { display: "flex" }, justifyContent: "center", marginBlockStart: "3xl" });
 const paragraphsStyle = css({
   display: "grid",
   rowGap: "xl",
@@ -107,6 +111,11 @@ export function HomeHero() {
               </p>
             ))}
           </div>
+        </div>
+        <div className={cx(actionRowStyle, stepOpening)} {...ledeOpening}>
+          <ButtonLink href={RESUME_PATH} color="accent" newTab>
+            {HOME_HERO.action}
+          </ButtonLink>
         </div>
       </div>
     </section>
