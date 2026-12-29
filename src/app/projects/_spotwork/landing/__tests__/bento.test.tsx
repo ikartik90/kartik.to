@@ -4,18 +4,37 @@ import { firstFoldHeld } from "@/utils/first-fold";
 import { Bento } from "../bento";
 import { BENTO_TILES } from "../bento-tiles";
 
+vi.mock("../../live-app", () => ({
+  LiveDemo: (props: { project: string; near: boolean; scene: { version: string; name?: string } }) => (
+    <i data-scene={[props.project, props.scene.version, props.scene.name].filter(Boolean).join(" ")} data-near={props.near} />
+  ),
+  ComponentsMontage: () => <i data-scene="montage" />,
+  RiskScene: () => <i data-scene="risk" />,
+}));
+vi.mock("@/utils/site-styles", () => ({ loadSiteStyles: () => Promise.resolve() }));
+
 let views: { callback: IntersectionObserverCallback; node: Element }[] = [];
 let reduced = false;
 
 /** Tells the `i`th tile's scene how much of it is on screen. */
 const show = (i: number, ratio: number) =>
   act(() => {
-    const view = views.filter(({ node }) => node.matches("[data-stage]"))[i];
-    view.callback(
-      [{ intersectionRatio: ratio, boundingClientRect: { height: 200 }, rootBounds: { height: 900 } } as unknown as IntersectionObserverEntry],
-      {} as IntersectionObserver,
-    );
+    const stage = document.querySelectorAll("[data-stage]")[i];
+    for (const { callback, node } of views)
+      if (node === stage)
+        callback(
+          [{ isIntersecting: ratio > 0, intersectionRatio: ratio, boundingClientRect: { height: 200 }, rootBounds: { height: 900 } } as unknown as IntersectionObserverEntry],
+          {} as IntersectionObserver,
+        );
   });
+/** Every tile near the window, or none. */
+const near = (isIntersecting: boolean) =>
+  act(() => {
+    for (const { callback, node } of views)
+      if (node.matches("[data-stage]"))
+        callback([{ isIntersecting, intersectionRatio: 0, boundingClientRect: { height: 200 }, rootBounds: { height: 900 } } as unknown as IntersectionObserverEntry], {} as IntersectionObserver);
+  });
+const scenes = () => [...document.querySelectorAll("[data-scene]")].map((scene) => scene.getAttribute("data-scene"));
 const stages = () => [...document.querySelectorAll("[data-stage]")];
 const playing = () => stages().map((stage) => stage.hasAttribute("data-playing"));
 
@@ -58,13 +77,31 @@ describe("Bento", () => {
     await waitFor(() => expect(onOpen).toHaveBeenCalledExactlyOnceWith("activation-and-retention"));
   });
 
-  it("draws every scene, out of reach of the keys and the pointer, then lets the rest of the page go on", async () => {
+  it("plays the prototype's own scenes, out of reach of the keys and the pointer, then lets the rest of the page go on", async () => {
     render(<Bento paused={false} onOpen={() => {}} />);
-    expect(firstFoldHeld()).toBe(true);
-    await waitFor(() => expect(stages().every((stage) => stage.childElementCount === 1)).toBe(true), { timeout: 15_000 });
+    await waitFor(() => expect(scenes()).toContain("risk"));
+    near(true);
+    expect(scenes()).toEqual([
+      "montage",
+      "check-ins company geofence",
+      "check-ins admin",
+      "risk",
+      "activation-and-retention activation",
+      "activation-and-retention final schedule",
+    ]);
     expect(stages().every((stage) => stage.hasAttribute("inert"))).toBe(true);
     expect(firstFoldHeld()).toBe(false);
-  }, 20_000);
+  });
+
+  it("keeps only the tiles near the window built", async () => {
+    render(<Bento paused={false} onOpen={() => {}} />);
+    await waitFor(() => expect(scenes()).toContain("risk"));
+    near(true);
+    expect(document.querySelectorAll("[data-near=true]")).toHaveLength(4);
+    near(false);
+    expect(document.querySelectorAll("[data-near=true]")).toHaveLength(0);
+    expect(scenes()).not.toContain("montage");
+  });
 
   it("plays only the tiles on screen, and none while a project is open", () => {
     const { rerender } = render(<Bento paused={false} onOpen={() => {}} />);

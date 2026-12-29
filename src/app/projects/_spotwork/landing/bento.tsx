@@ -1,20 +1,21 @@
 "use client";
 
-import { useCallback, useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { css, cva, cx } from "../../../../../styled-system/css";
 import { pageOpening } from "../../../../../styled-system/recipes";
 import { useReducedMotion } from "@/components/shaders/use-shader-policy";
 import { HERO_OPENING_LINES, HERO_OPENING_STEPS, openingStepDelay } from "@/data/page-opening";
 import { projectCard, projectPath } from "@/data/project-cards";
 import { useInView } from "@/hooks/use-in-view";
+import { useNearView } from "@/hooks/use-near-view";
 import { holdFirstFold } from "@/utils/first-fold";
 import { BENTO_TILES, type BentoTile } from "./bento-tiles";
 import { pressStyle } from "./landing-card";
-import { useBentoScenes } from "./use-bento-scenes";
+import { useLiveApp } from "../use-live-app";
 import { useCardPress } from "./use-card-press";
 
-// The homepage's work under the hero, as a mosaic: a tile per feature of Spotwork's prototype, each playing a short loop
-// of the prototype's own components and opening its project. Newline's look only.
+// The homepage's work under the hero, as a mosaic: a tile per key feature of Spotwork's prototype, each playing the
+// prototype's own scene of it and opening its project. Newline's look only.
 
 const sectionStyle = css({
   display: "none",
@@ -25,10 +26,10 @@ const sectionStyle = css({
   containerType: "inline-size",
 });
 
-// By the mosaic's own width: two tiles across on a tablet, three on a laptop, four on a display.
+// By the mosaic's own width: two tiles across on a tablet, then three, and taller on a display.
 const TWO_ACROSS = "@container (min-width: 600px)";
 const THREE_ACROSS = "@container (min-width: 860px)";
-const FOUR_ACROSS = "@container (min-width: 1440px)";
+const ROOMY = "@container (min-width: 1440px)";
 
 const gridStyle = css({
   "--bento-row": "22rem",
@@ -38,7 +39,7 @@ const gridStyle = css({
   gap: "lg",
   [TWO_ACROSS]: { gridTemplateColumns: "repeat(2, minmax(0, 1fr))" },
   [THREE_ACROSS]: { gridTemplateColumns: "repeat(3, minmax(0, 1fr))" },
-  [FOUR_ACROSS]: { "--bento-row": "25rem", gridTemplateColumns: "repeat(4, minmax(0, 1fr))" },
+  [ROOMY]: { "--bento-row": "28rem" },
 });
 
 const tileStyle = cva({
@@ -55,8 +56,8 @@ const tileStyle = cva({
   },
   variants: {
     span: {
-      large: { gridRow: "span 2", [TWO_ACROSS]: { gridColumn: "span 2" } },
-      wide: { [TWO_ACROSS]: { gridColumn: "span 2" } },
+      large: { [TWO_ACROSS]: { gridColumn: "span 2", gridRow: "span 2" } },
+      last: { [TWO_ACROSS]: { gridColumn: "span 2" }, [THREE_ACROSS]: { gridColumn: "auto" } },
     },
   },
 });
@@ -91,13 +92,14 @@ const stageStyle = css({
 const arriveStyle = css({
   position: "absolute",
   inset: 0,
+  display: "grid",
   transition: "opacity 400ms ease",
   _starting: { opacity: 0 },
 });
 
 function Tile({
   tile,
-  scenes,
+  live,
   paused,
   reduced,
   base,
@@ -106,7 +108,7 @@ function Tile({
   onOpen,
 }: {
   tile: BentoTile;
-  scenes: ReturnType<typeof useBentoScenes>;
+  live: ReturnType<typeof useLiveApp>;
   paused: boolean;
   reduced: boolean;
   base?: string;
@@ -117,7 +119,7 @@ function Tile({
   const stage = useRef<HTMLDivElement>(null);
   const seen = useInView(stage, { enter: 0.4, exit: 0.2 });
   const press = useCardPress(() => onOpen(tile.project));
-  const Scene = scenes?.SCENES[tile.scene];
+  const near = useNearView(stage, { once: false });
   const title = projectCard(tile.project)?.title;
   const playing = seen && !paused;
   return (
@@ -137,10 +139,16 @@ function Tile({
         <span className={projectStyle}>{title}</span>
         <span className={sentenceStyle({ size: tile.span === "large" ? "large" : "small" })}>{tile.sentence}</span>
       </div>
-      <div ref={stage} className={stageStyle} data-stage="" data-playing={playing && !reduced ? "" : undefined} aria-hidden inert>
-        {Scene && (
+      <div ref={stage} className={stageStyle} data-stage="" data-cover="" data-playing={playing && !reduced ? "" : undefined} aria-hidden inert>
+        {live && (
           <div className={cx(themeClassName, arriveStyle)} style={{ background: "none" }}>
-            <Scene playing={playing} reduced={reduced} />
+            {tile.plays === "RiskScene" ? (
+              <live.RiskScene playing={playing} reduced={reduced} />
+            ) : tile.plays === "ComponentsMontage" ? (
+              near && <live.ComponentsMontage />
+            ) : (
+              <live.LiveDemo project={tile.project} scene={tile.plays} paused={paused} near={near} />
+            )}
           </div>
         )}
       </div>
@@ -170,16 +178,19 @@ export function Bento({
     release.current = holdFirstFold(FIRST_FOLD_HOLD_MS);
     return () => release.current?.();
   }, []);
-  const scenes = useBentoScenes(useCallback(() => release.current?.(), []));
+  const live = useLiveApp();
+  useEffect(() => {
+    if (live) release.current?.();
+  }, [live]);
   const reduced = useReducedMotion();
   return (
     <section id={id} className={sectionStyle} aria-label="Work">
       <div className={gridStyle}>
         {BENTO_TILES.map((tile, i) => (
           <Tile
-            key={tile.scene}
+            key={tile.id}
             tile={tile}
-            scenes={scenes}
+            live={live}
             paused={paused}
             reduced={reduced}
             base={base}

@@ -21,6 +21,9 @@ import { WEEKDAYS, addDays, isoOf, seedSeries, weekOf, weekdayOf, type Iso } fro
 
 type Root = () => HTMLElement | null;
 
+/** A demo in turn: the presses that open what it's about, what it does there, and what it goes on to do elsewhere. */
+export type Acts = { opening: Step[]; scene: Step[]; ending?: Step[] };
+
 function finders(root: Root) {
   const all = (selector: string) => [...(root()?.querySelectorAll<HTMLElement>(selector) ?? [])];
   const named = (element: Element) => element.getAttribute("aria-label") ?? element.textContent?.trim();
@@ -112,7 +115,7 @@ function schedulingShift(root: Root, version: string): Step[] {
  * Wednesday and Friday cancelled, then the two weeks after its last day swept in, a drag a month. Each month is brought
  * to the calendar's middle, the only one in full view, before it's touched.
  */
-function editSchedule(root: Root): Step[] {
+function editSchedule(root: Root): Acts {
   const { all, button, date, visit } = finders(root);
   const dialog = '[role=dialog][aria-label="Edit schedule"]';
   const today = isoOf(new Date());
@@ -150,16 +153,20 @@ function editSchedule(root: Root): Step[] {
       { at: still(date(days[0])), on: corner(byWeekday[0], days[0]), to: corner(byWeekday.at(-1)!, days.at(-1)!), hold: 900 },
     ];
   };
-  return [
-    ...visit("Shifts"),
-    { at: () => (shift() ? null : button("Next week")()), optional: true, hold: 700 },
-    { at: shift, hold: 1200 },
-    { at: button("Edit schedule..."), hold: 900 },
-    ...centre(cancelled[0]),
-    ...cancelled.map((day): Step => ({ at: still(date(day)), hold: 600 })),
-    ...months.flatMap(sweep),
-    { at: button("Save changes", dialog) },
-  ];
+  return {
+    opening: [
+      ...visit("Shifts"),
+      { at: () => (shift() ? null : button("Next week")()), optional: true, hold: 700 },
+      { at: shift, hold: 1200 },
+      { at: button("Edit schedule..."), hold: 900 },
+    ],
+    scene: [
+      ...centre(cancelled[0]),
+      ...cancelled.map((day): Step => ({ at: still(date(day)), hold: 600 })),
+      ...months.flatMap(sweep),
+    ],
+    ending: [{ at: button("Save changes", dialog) }],
+  };
 }
 
 const row = (worker: string) => `[data-worker="${worker}"]`;
@@ -169,7 +176,7 @@ const row = (worker: string) => `[data-worker="${worker}"]`;
  * her 20th, then back to when she left the job site, and the time it shows put in the note sent with the message asking
  * if she's coming back.
  */
-function checkIns(root: Root, version: string): Step[] {
+function checkIns(root: Root, version: string): Acts {
   const { button, field, visit } = finders(root);
   if (version === "admin") {
     const location = '[role=dialog][aria-label^="View location"]';
@@ -186,20 +193,24 @@ function checkIns(root: Root, version: string): Step[] {
       return box && at ? { x: box.left + (index / (reports - 1)) * box.width, y: at.top + at.height / 2 } : null;
     };
     let time = "";
-    return [
-      ...visit("Check-ins dashboard"),
-      { at: () => [...(root()?.querySelectorAll(`${row("Brittany Pilz")} button`) ?? [])].find((each) => /km$/.test(each.textContent?.trim() ?? "")) as HTMLElement ?? null, hold: 1800 },
+    return {
+      opening: [
+        ...visit("Check-ins dashboard"),
+        { at: () => [...(root()?.querySelectorAll(`${row("Brittany Pilz")} button`) ?? [])].find((each) => /km$/.test(each.textContent?.trim() ?? "")) as HTMLElement ?? null, hold: 1800 },
+      ],
       // One press: forward a report each of Play's steps, so the map keeps up with where she went, then quickly back to
       // when she left.
-      { at: track, on: report(12), to: report(19), ms: 7 * PLAY_STEP, then: [{ to: report(left) }], hold: 2400 },
-      { at: () => ((time = handle()?.getAttribute("aria-valuetext") ?? time), button("Close", location)()) },
-      { at: button("Send message", row("Brittany Pilz")), hold: 700 },
-      { at: button("Are you on site?"), hold: 600 },
-      { at: field("Note"), type: () => leftSiteNote(time) },
-      { at: button("Send message") },
-    ];
+      scene: [{ at: track, on: report(12), to: report(19), ms: 7 * PLAY_STEP, then: [{ to: report(left) }], hold: 2400 }],
+      ending: [
+        { at: () => ((time = handle()?.getAttribute("aria-valuetext") ?? time), button("Close", location)()) },
+        { at: button("Send message", row("Brittany Pilz")), hold: 700 },
+        { at: button("Are you on site?"), hold: 600 },
+        { at: field("Note"), type: () => leftSiteNote(time) },
+        { at: button("Send message") },
+      ],
+    };
   }
-  return [
+  const scene: Step[] = [
     ...visit("Overview"),
     { at: button("Check in...", row("Maria Franci")), hold: 700 },
     { at: field("Excuse late check-in") },
@@ -211,6 +222,7 @@ function checkIns(root: Root, version: string): Step[] {
     { at: field("Notes"), hold: 1600 },
     { at: button("Mark absent") },
   ];
+  return { opening: [], scene };
 }
 
 /**
@@ -280,7 +292,7 @@ const LOGO_ZOOM = 1.6;
  * uploaded and cropped, then given a team at its Guelph farm, the team's templates duplicated from Spotwork's presets,
  * and the workers round the farm with the templates' skills added to its pool all at once.
  */
-function activation(root: Root): Step[] {
+function activation(root: Root): Acts {
   const { all, button, option, field, visit } = finders(root);
   const prospect = '[data-prospect="Anika Septimus"]';
   const settings = '[role=dialog][aria-label="Company settings"]';
@@ -309,38 +321,44 @@ function activation(root: Root): Step[] {
   const skills = [
     ...new Set(presetsSeed().flatMap((preset) => (GOODLEAF_TEMPLATES.includes(preset.title) ? preset.skills : []))),
   ].sort();
-  return [
-    ...visit("Companies"),
-    { at: button("GoodLeaf Farms", prospect), hold: 900 },
-    { at: button("Approve", settings), hold: 700 },
-    { at: button("Send invitation", settings), hold: 900 },
-    { at: button("Edit company...", settings), hold: 700 },
-    { at: button("Update company logo", company), hold: 900 },
-    { at: zoom, to: zoomed, ms: 900, hold: 700 },
-    { at: button("Save logo", crop), hold: 700 },
-    { at: button("Save changes", company), hold: 900 },
-    { at: button("Add team...", settings), hold: 700 },
-    { at: field("Team Name"), type: "GoodLeaf Farms Guelph" },
-    { at: field(`Team ${ADDRESS}`), type: "35 Cooper Drive Guelph" },
-    { at: suggested, hold: 600 },
-    { at: zoned, hold: 900 },
-    { at: record("Manage templates"), hold: 700 },
-    { at: button("Template presets", templates), hold: 600 },
-    ...GOODLEAF_TEMPLATES.map((title): Step => ({ at: button(title, templates) })),
-    { at: act("Duplicate", templates), hold: 700 },
-    { at: button("Team's templates", templates), hold: 900 },
-    { at: button("Close", templates), hold: 500 },
-    { at: record("Manage worker pool"), hold: 700 },
-    { at: button("Find workers", pool), hold: 600 },
-    { at: button("Search", pool), hold: 900 },
-    { at: skillsFilter, hold: 600 },
-    ...skills.map((skill): Step => ({ at: option(skill), optional: true })),
-    { at: skillsFilter, hold: 700 },
-    { at: button("Select all", `${pool} [aria-label="Find workers"]`), hold: 600 },
-    { at: act("Add to pool", pool), hold: 700 },
-    { at: button("Team's worker pool", pool), hold: 900 },
-    { at: button("Close", pool) },
-  ];
+  return {
+    opening: [
+      ...visit("Companies"),
+      { at: button("GoodLeaf Farms", prospect), hold: 900 },
+    ],
+    scene: [
+      { at: button("Approve", settings), hold: 700 },
+      { at: button("Send invitation", settings), hold: 900 },
+      { at: button("Edit company...", settings), hold: 700 },
+      { at: button("Update company logo", company), hold: 900 },
+      { at: zoom, to: zoomed, ms: 900, hold: 700 },
+      { at: button("Save logo", crop), hold: 700 },
+      { at: button("Save changes", company), hold: 900 },
+      { at: button("Add team...", settings), hold: 700 },
+      { at: field("Team Name"), type: "GoodLeaf Farms Guelph" },
+      { at: field(`Team ${ADDRESS}`), type: "35 Cooper Drive Guelph" },
+      { at: suggested, hold: 600 },
+      { at: zoned, hold: 900 },
+    ],
+    ending: [
+      { at: record("Manage templates"), hold: 700 },
+      { at: button("Template presets", templates), hold: 600 },
+      ...GOODLEAF_TEMPLATES.map((title): Step => ({ at: button(title, templates) })),
+      { at: act("Duplicate", templates), hold: 700 },
+      { at: button("Team's templates", templates), hold: 900 },
+      { at: button("Close", templates), hold: 500 },
+      { at: record("Manage worker pool"), hold: 700 },
+      { at: button("Find workers", pool), hold: 600 },
+      { at: button("Search", pool), hold: 900 },
+      { at: skillsFilter, hold: 600 },
+      ...skills.map((skill): Step => ({ at: option(skill), optional: true })),
+      { at: skillsFilter, hold: 700 },
+      { at: button("Select all", `${pool} [aria-label="Find workers"]`), hold: 600 },
+      { at: act("Add to pool", pool), hold: 700 },
+      { at: button("Team's worker pool", pool), hold: 900 },
+      { at: button("Close", pool) },
+    ],
+  };
 }
 
 /** CCLS's building at First Gulf, outlined on Google's map: Picker Packer's fence once its demo is done. */
@@ -376,7 +394,7 @@ const LEVEL = 80;
  * building, and the near corner added and moved there. Zoomed out, and in on the south: the bend in the south-west
  * wall added where the wall passes nearest, and the south corner moved. Then saved.
  */
-function geofence(root: Root): Step[] {
+function geofence(root: Root): Acts {
   const { all, button, visit } = finders(root);
   const drawing = () => root()?.querySelector<SVGPolygonElement>("[data-map][data-size=wide] polygon")?.ownerSVGElement ?? null;
   const cornersOf = (svg: SVGSVGElement) =>
@@ -470,22 +488,28 @@ function geofence(root: Root): Step[] {
   const satellite: Target = () =>
     all("[data-map][data-size=wide] [aria-label=View] button").find((each) => each.textContent?.startsWith("Satellite")) ?? null;
 
-  return [
-    ...visit("Manage templates"),
-    { at: edit, hold: 900 },
-    { at: formStep("Address & wage"), hold: 1500 },
-    { at: satellite, hold: 1200 },
-    zoom(1.5, (svg) => [cornersOf(svg)[5], ...BUILDING.slice(6).map((place) => drawnAt(svg, place))]),
-    addNear(5, BUILDING[8]),
-    move(5, BUILDING[6]),
-    ...add(5, BUILDING[7]),
-    zoom(-1.5, cornersOf),
-    zoom(3, (svg) => [cornersOf(svg)[1], ...BUILDING.slice(1, 3).map((place) => drawnAt(svg, place))]),
-    addNear(0, BUILDING[1]),
-    move(2, BUILDING[2]),
-    { at: formStep("Review template summary"), hold: 1500 },
-    { at: button(PRESETS.save) },
-  ];
+  return {
+    opening: [
+      ...visit("Manage templates"),
+      { at: edit, hold: 900 },
+      { at: formStep("Address & wage"), hold: 1500 },
+    ],
+    scene: [
+      { at: satellite, hold: 1200 },
+      zoom(1.5, (svg) => [cornersOf(svg)[5], ...BUILDING.slice(6).map((place) => drawnAt(svg, place))]),
+      addNear(5, BUILDING[8]),
+      move(5, BUILDING[6]),
+      ...add(5, BUILDING[7]),
+      zoom(-1.5, cornersOf),
+      zoom(3, (svg) => [cornersOf(svg)[1], ...BUILDING.slice(1, 3).map((place) => drawnAt(svg, place))]),
+      addNear(0, BUILDING[1]),
+      move(2, BUILDING[2]),
+    ],
+    ending: [
+      { at: formStep("Review template summary"), hold: 1500 },
+      { at: button(PRESETS.save) },
+    ],
+  };
 }
 
 /** The templates' fences, by id, a demo starts the app with where its story starts one off its building. */
@@ -493,16 +517,23 @@ export function demoFencesOf(choice: Choice, name?: string): Record<string, Geof
   return choice.project === "check-ins" && name === "geofence" ? { picker: PICKER_FENCE } : undefined;
 }
 
-/** The steps Play takes for a project and its version, if it has a demo; `name` picks another of the version's. */
-export function demoOf(choice: Choice, root: Root, name?: string): Step[] | undefined {
+/** A project's demo on its version, in its acts, if it has one; `name` picks another of the version's. */
+export function actsOf(choice: Choice, root: Root, name?: string): Acts | undefined {
+  const whole = (scene: Step[]): Acts => ({ opening: [], scene });
   if (choice.project === "activation-and-retention") {
     if (name === "schedule") return editSchedule(root);
-    return !choice.version || choice.version === "activation" ? activation(root) : schedulingShift(root, choice.version);
+    return !choice.version || choice.version === "activation" ? activation(root) : whole(schedulingShift(root, choice.version));
   }
   if (choice.project === "check-ins") {
-    if (name === "timesheet") return timesheet(root);
+    if (name === "timesheet") return whole(timesheet(root));
     if (name === "geofence") return geofence(root);
-    return name === "risk" ? riskSignals(root) : checkIns(root, choice.version ?? "company");
+    return name === "risk" ? whole(riskSignals(root)) : checkIns(root, choice.version ?? "company");
   }
   return undefined;
+}
+
+/** The steps Play takes: `actsOf`'s, one after another. */
+export function demoOf(choice: Choice, root: Root, name?: string): Step[] | undefined {
+  const acts = actsOf(choice, root, name);
+  return acts && [...acts.opening, ...acts.scene, ...(acts.ending ?? [])];
 }

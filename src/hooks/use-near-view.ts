@@ -11,13 +11,16 @@ function scrollerOf(element: HTMLElement): Element | null {
   return null;
 }
 
-/** True from the first time the element comes within a screen's height of the screen, and for good after. */
-export function useNearView(ref: RefObject<HTMLElement | null>): boolean {
+/**
+ * True from the first time the element comes within a screen's height of the screen, and for good after, or without
+ * `once` only while it's that near.
+ */
+export function useNearView(ref: RefObject<HTMLElement | null>, { once = true } = {}): boolean {
   const [near, setNear] = useState(false);
 
   useEffect(() => {
     const element = ref.current;
-    if (near || !element) return;
+    if ((once && near) || !element) return;
     if (typeof IntersectionObserver === "undefined") {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setNear(true);
@@ -26,13 +29,14 @@ export function useNearView(ref: RefObject<HTMLElement | null>): boolean {
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) setNear(true);
+        if (!once) setNear(entries.at(-1)!.isIntersecting);
+        else if (entries.some((entry) => entry.isIntersecting)) setNear(true);
       },
       { root: scrollerOf(element), rootMargin: "100% 0px" },
     );
     observer.observe(element);
     return () => observer.disconnect();
-  }, [ref, near]);
+  }, [ref, once, near]);
 
   return near;
 }

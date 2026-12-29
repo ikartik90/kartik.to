@@ -2,7 +2,7 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { useRef, useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { isSyntheticPointer } from "@/utils/synthetic-pointer";
-import { stillScrollers, useDemo, type Step } from "../demo";
+import { openOn, stillScrollers, useDemo, type Step } from "../demo";
 
 beforeEach(() => vi.useFakeTimers());
 afterEach(() => {
@@ -376,5 +376,31 @@ describe("the demo's cursor", () => {
     expect(log()).toEqual(["first"]);
     expect(screen.getByTestId("cursor").hasAttribute("data-visible")).toBe(false);
     expect(screen.getByTestId("cursor").hasAttribute("data-playing")).toBe(false);
+  });
+});
+
+describe("openOn", () => {
+  it("presses each step's target as it comes, passes over an optional one, and resolves with what they opened", async () => {
+    const stage = document.createElement("div");
+    stage.innerHTML = "<button>Open</button>";
+    const sheet = document.createElement("div");
+    sheet.id = "sheet";
+    vi.spyOn(sheet, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 100, 100));
+    vi.spyOn(stage, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 100, 100));
+    stage.querySelector("button")!.onclick = () => setTimeout(() => stage.append(sheet), 300);
+    const opened = openOn(
+      stage,
+      [{ at: () => null, optional: true }, { at: () => stage.querySelector("button") }],
+      "#sheet",
+      () => false,
+    );
+    await vi.advanceTimersByTimeAsync(1000);
+    await expect(opened).resolves.toBe(sheet);
+  });
+
+  it("resolves with nothing once it's cancelled", async () => {
+    const opened = openOn(document.createElement("div"), [{ at: () => null }], "#sheet", () => true);
+    await vi.advanceTimersByTimeAsync(100);
+    await expect(opened).resolves.toBeNull();
   });
 });

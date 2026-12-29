@@ -128,7 +128,7 @@ function frameOf(target: Element, stage: Element) {
 }
 
 /** Scrolls the stage's boxes round it till it shows whole in its room, its top first; whether any moved. */
-function scrollIn(element: Element, stage: Element) {
+function scrollIn(element: Element, stage: Element, behavior: ScrollBehavior = "smooth") {
   const room = roomOf(element, stage);
   const box = element.getBoundingClientRect();
   const clearance = Math.min(CLEARANCE, Math.max(0, (room.bottom - room.top - box.height) / 2));
@@ -142,7 +142,7 @@ function scrollIn(element: Element, stage: Element) {
     const from = node.scrollTop;
     const to = Math.min(Math.max(from + by / scale, 0), node.scrollHeight - node.clientHeight);
     if (Math.abs(to - from) < 1) continue;
-    node.scrollTo({ top: to, behavior: "smooth" });
+    node.scrollTo({ top: to, behavior });
     by -= (to - from) * scale;
     moved = true;
   }
@@ -164,6 +164,53 @@ function pointer(type: string, at: Point, relatedTarget: Element | null = null, 
       ? new PointerEvent(type, { ...init, pointerId: 1, pointerType: "mouse", isPrimary: true })
       : new MouseEvent(type, init);
   return markSyntheticPointer(event);
+}
+
+const OPEN_WAIT_MS = 5000;
+const OPEN_STEP_MS = 100;
+// Read in the same place this many times over, it has come to rest: a busy page can hold a slide still between two.
+const OPEN_READS = 4;
+
+/**
+ * `steps`' presses made in turn in `stage` with no cursor, each once its target's there, then `shown` brought into its
+ * scroller's view. Resolves with it once it has come to rest, or with null if it never came or `cancelled` says to stop.
+ */
+export async function openOn(stage: HTMLElement, steps: Step[], shown: string, cancelled: () => boolean) {
+  const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+  const find = async (target: Target, optional?: boolean) => {
+    for (let waited = 0; !cancelled(); waited += POLL_MS) {
+      const found = target();
+      if (found || optional || waited >= OPEN_WAIT_MS) return found;
+      await wait(POLL_MS);
+    }
+    return null;
+  };
+  for (const step of steps) {
+    if (typeof step === "number") continue;
+    const target = await find(step.at, step.optional);
+    if (cancelled()) return null;
+    if (!target) continue;
+    target.click();
+    await wait(OPEN_STEP_MS);
+  }
+  let last = "";
+  let reads = 0;
+  for (let waited = 0; waited < OPEN_WAIT_MS && !cancelled(); waited += OPEN_STEP_MS) {
+    // Asked for each time, as what's opening can be drawn afresh.
+    const element = stage.querySelector<HTMLElement>(shown);
+    if (element) {
+      scrollIn(element, stage, "instant");
+      const { x, y, width, height, right } = element.getBoundingClientRect();
+      const room = stage.getBoundingClientRect();
+      const now = [x, y, width, height].map(Math.round).join();
+      reads = now === last ? reads + 1 : 1;
+      last = now;
+      // A sheet waits past the window's edge before it slides in.
+      if (reads >= OPEN_READS && width && height && right > room.left && x < room.right) return element;
+    }
+    await wait(OPEN_STEP_MS);
+  }
+  return null;
 }
 
 export function useDemo(stage: RefObject<HTMLElement | null>) {

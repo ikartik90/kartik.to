@@ -15,7 +15,7 @@ import { css } from "../../../../styled-system/css";
 import { pageScrollStyle } from "./check-ins-app";
 import { DESIGN_SYSTEM } from "./copy";
 import { ColorsPage, EffectsPage, IconPage, LayoutPage, RadiusPage, TextStylesPage } from "./ds-foundations";
-import { GuidelinesPage, OverviewPage } from "./ds-overview";
+import { GuidelinesPage, Montage, OverviewPage } from "./ds-overview";
 import { CTA_STORIES, TOOLTIP } from "./ds-cta";
 import { CHIP, PILL, SPOTSCORE } from "./ds-form-more";
 import { FORM_NAVIGATION, FORM_PRIMITIVES, FORM_STORIES, SEARCH } from "./ds-form";
@@ -113,6 +113,9 @@ export const CATEGORIES: { label: string; stories: Story[] }[] = [
 ].map(({ label, stories }) => ({ label, stories: stories.toSorted((a, b) => a.id.localeCompare(b.id)) }));
 
 const STORIES = CATEGORIES.flatMap((category) => category.stories);
+
+/** The Overview's montage of the components on its own, filling a grid cell. */
+export const ComponentsMontage = () => <Montage components={STORIES} />;
 /** A page's name as the sidebar writes it, in sentence case; its title keeps Figma's capitals. */
 const sentenceCase = (name: string) => name[0] + name.slice(1).toLowerCase();
 const isFoundation = (id: string) => FOUNDATIONS.some((section) => section.id === id);

@@ -485,7 +485,7 @@ function placeOf({ key, x, y }: Pick<Placed, "key" | "x" | "y">, offset: Point =
  * Figma's cover, its whole window scaled into its pane, travelling up its columns with `components` flowing in after
  * it and coming round again; still for reduced motion and on a phone.
  */
-function Montage({ components }: { components: Story[] }) {
+export function Montage({ components }: { components: Story[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const phone = useMedia(PHONE);
