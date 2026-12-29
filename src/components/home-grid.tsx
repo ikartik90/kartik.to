@@ -43,6 +43,7 @@ const containerStyle = css({
 // padding and, with a cursor, the card's `sm` resting crop (`project-stacks.tsx`, `sheet-card.tsx`).
 const headingStyle = css({
   maxWidth: "calc(token(sizes.articleShowcase) * 2 / 3)",
+  _newline: { maxWidth: "calc(token(sizes.articleContent) * 5 / 4)" },
   textStyle: "subheadingLarge",
   textWrap: "balance",
   color: "ink.title",
@@ -214,6 +215,10 @@ const masonryGridStyle = css({
   "@container projectsGrid (min-width: 960px)": {
     width: "min(100%, token(sizes.listingGrid3Up))",
     "&[data-columns='2'], &[data-columns='3']": { "--columns": "3" },
+  },
+  // Three `playgroundCard`s: any wider and three would outgrow it.
+  "@container projectsGrid (min-width: 1441px)": {
+    _newline: { "&[data-columns='2'], &[data-columns='3']": { "--columns": "4" } },
   },
 });
 

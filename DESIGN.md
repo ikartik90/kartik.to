@@ -41,6 +41,7 @@ The site is light only: it has no dark theme, and `color-scheme` keeps a browser
 
 ## Spacing, borders and layout
 
+- In Newline's look the homepage runs to the window's edges, up to `homeShowcase`, which `globals.css` makes four `playgroundCard`s; the menu on every other page follows it.
 - Padding, margin and gap take `spacing` tokens; corners take `radii`. A part with a corner of its own in each look has a token named for it (`button`, `field`, `popover`, `dialog`); anything else takes a step. In both looks a corner is a squircle where the browser draws `corner-shape`, its radius grown so it cuts as much as the token's circle would; elsewhere it is that circle. A radius computed by hand multiplies by `--corner-grow` and takes `--corner-shape`; clips and SVG use the token as it is. `full` stays round.
 - A divider is `token(borderWidths.divider)` wide.
 - An article is `sizes.articleShowcase` wide and its text `sizes.articleContent`.

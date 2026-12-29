@@ -58,6 +58,12 @@ body[data-properties-panel-instant] {
   --sizes-listing-grid3-up: var(--sizes-home-showcase);
 }
 
+/* Newline's homepage runs to the window's edges, until four playground cards are at their widest. The menu's place on
+   every other page follows it. */
+:root[data-look="newline"] {
+  --sizes-home-showcase: calc(4 * var(--sizes-playground-card));
+}
+
 /* PNG, not SVG: Safari ignores SVG cursors. `1 3` is the hotspot. */
 @media (pointer: fine) and (hover: hover) {
   html {
