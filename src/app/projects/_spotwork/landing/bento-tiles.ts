@@ -21,9 +21,9 @@ const squareOn = (side: number) => (piece: Box): Box => ({
   height: side,
 });
 
-// A map's ground greyed and paled under what's drawn on it.
+// A map's ground greyed and faded until what's drawn on it is all that stands out.
 const paleMap = css.raw({
-  "& [data-map] > img, & [data-map] > div:has(> .gm-style)": { filter: "grayscale(1) contrast(0.7) brightness(1.12)" },
+  "& [data-map] > img, & [data-map] > div:has(> .gm-style)": { filter: "grayscale(1) contrast(0.22) brightness(1.5)" },
 });
 // The whole tile is the map, its toolbar left out.
 const fenceStyle = css(paleMap, {
@@ -39,8 +39,17 @@ const companyStyle = css({
   "& [role=dialog] div:has(> h3), & [role=dialog] div:has(> div > h3) ~ *": { display: "none" },
   "& [role=dialog] div:has(> div > h3) > :first-child": { boxShadow: "none", borderBlockEnd: "none" },
 });
-// The months run off both sides.
-const monthsStyle = css({ "& [data-solo]": { backgroundColor: "var(--sw-surface-default)" } });
+// The middle month alone, cut from the strip as a card of its own. Its posted days are grey, so the drag's stand out.
+const monthStyle = css({
+  "& [data-solo]": {
+    "--sw-surface-success": "var(--sw-surface-disabled)",
+    "--sw-glyph-success": "var(--sw-glyph-default)",
+    "--sw-surface-alert": "transparent",
+    "--sw-glyph-alert": "var(--sw-glyph-placeholder)",
+    backgroundColor: "var(--sw-surface-default)",
+    clipPath: "inset(0 calc(50% - 10.75rem) round 0.75rem)",
+  },
+});
 
 export const BENTO_TILES: BentoTile[] = [
   { id: "components", project: "design-system", title: "One set of components behind every screen", plays: "ComponentsMontage" },
@@ -89,8 +98,8 @@ export const BENTO_TILES: BentoTile[] = [
       version: "final",
       name: "schedule",
       shown: "[role=dialog][aria-label='Edit schedule'] :has(> * > [data-toggle])",
-      className: monthsStyle,
-      frame: squareOn(500),
+      className: monthStyle,
+      frame: squareOn(580),
     },
   },
 ];

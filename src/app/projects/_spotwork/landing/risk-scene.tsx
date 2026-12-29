@@ -17,18 +17,20 @@ const centredStyle = css({
   display: "flex",
   alignItems: "safe center",
   justifyContent: "center",
-  "@container (max-width: 330px)": { "& > *": { zoom: "0.8" } },
+  "@container (max-width: 420px)": { "& > *": { zoom: "0.75" } },
+  "@container (max-width: 330px)": { "& > *": { zoom: "0.6" } },
   "@container (min-width: 1440px)": { "& > *": { zoom: "1.25" } },
 });
 
 const RISK_BEATS = [2200, 2200, 2200];
 const AT_RISK: Person[] = [PEOPLE.angel, PEOPLE.sikander, PEOPLE.brittany];
-// On the tile itself, which is darker than the cards the chart is drawn for.
 const riskStyle = css({
-  "--sw-glyph-subdued": "var(--sw-glyph-default)",
-  "--sw-border-subdued": "var(--sw-border-default)",
-  width: "18.75rem",
-  "& [role=img]": { paddingBlock: "1.75rem 0" },
+  width: "21.5rem",
+  padding: "var(--sw-padding-xl)",
+  borderRadius: "var(--sw-radius-md)",
+  backgroundColor: "var(--sw-surface-default)",
+  "& h3": { font: "var(--sw-text-style-8)!" },
+  "& [role=img]": { paddingBlock: "1.75rem" },
 });
 
 export function RiskScene(props: SceneProps) {
