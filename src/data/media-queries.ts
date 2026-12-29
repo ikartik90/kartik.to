@@ -8,6 +8,9 @@ export const BOTTOM_SHEET_QUERY =
 export const NARROW_RAIL_QUERY =
   "(orientation: landscape) and (max-width: 819px)";
 
+/** Everywhere else, where the side rail fits. */
+export const SITE_RAIL_QUERY = "(orientation: landscape), (min-width: 820px)";
+
 export function isBottomSheetLayout(): boolean {
   return (
     typeof window !== "undefined" &&

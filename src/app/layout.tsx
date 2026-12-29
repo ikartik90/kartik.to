@@ -9,6 +9,7 @@ import { KeyboardFocusProvider } from "@/components/keyboard-focus-provider";
 import { IosFocusZoomGuard } from "@/components/ios-focus-zoom-guard";
 import { SiteStyles } from "@/components/site-styles";
 import { AdminLoginBootstrap } from "@/components/admin-login-bootstrap";
+import { SiteRail } from "@/components/site-rail";
 import { CommandPalette } from "@/components/command-palette";
 import { AUTHOR, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "@/data/site";
 import { siteCard } from "@/lib/post-metadata";
@@ -107,6 +108,7 @@ export default function RootLayout({
         <IosFocusZoomGuard />
         <AdminLoginBootstrap />
         <CommandPalette />
+        <SiteRail />
         <Header />
         {children}
         <Analytics />

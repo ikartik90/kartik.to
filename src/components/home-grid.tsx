@@ -37,6 +37,7 @@ import UnpublishIcon from "@/assets/icons/unpublish.svg";
 const containerStyle = css({
   containerType: "inline-size",
   containerName: "projectsGrid",
+  scrollMarginBlockStart: "5xl",
 });
 
 // As far from its cards as the project carousel's headline is from its: the section's `xl` gap, the slide's `md`
@@ -339,6 +340,7 @@ export function HomeGrid({
 
   return (
     <section
+      id="playgrounds"
       aria-label={heading ? undefined : "Work"}
       aria-labelledby={heading ? headingId : undefined}
       className={containerStyle}

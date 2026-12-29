@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { css } from "../../styled-system/css";
-import { MenuButton } from "@/components/menu-button";
+import { SiteHeading } from "@/components/site-heading";
 import { ScrimBlur } from "@/components/scrim-blur";
 
 // Its height comes from the page's `--chrome-band`; the page reserves that room itself.
@@ -14,7 +14,7 @@ const SCRIM_CLEARANCE = "token(spacing.3xl)";
 const chromeStyle = css({
   position: "fixed",
   insetBlockStart: 0,
-  insetInlineStart: 0,
+  insetInlineStart: "var(--page-inset-start, 0px)",
   height: `calc(${CHROME_BAND} + ${SCRIM_CLEARANCE})`,
   backgroundImage:
     "linear-gradient(to bottom, token(colors.bg.canvas), transparent)",
@@ -48,7 +48,7 @@ export function PlaygroundChrome({ children }: { children?: ReactNode }) {
     <div className={chromeStyle}>
       <ScrimBlur towards="bottom" />
       <div className={chromeRowStyle}>
-        <MenuButton />
+        <SiteHeading />
         {children}
       </div>
     </div>

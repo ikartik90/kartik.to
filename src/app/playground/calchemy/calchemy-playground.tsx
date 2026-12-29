@@ -49,7 +49,7 @@ import { CalchemySuggestion } from "@/components/calchemy-suggestion";
 import SliderIcon from "@/assets/icons/slider.svg";
 import AddIcon from "@/assets/icons/add.svg";
 import EditIcon from "@/assets/icons/edit.svg";
-import { MenuButton } from "@/components/menu-button";
+import { SiteHeading } from "@/components/site-heading";
 import { ScrimBlur } from "@/components/scrim-blur";
 import { PackageCard } from "./package-card";
 
@@ -193,7 +193,7 @@ const scrimStyle = css({
   backgroundImage:
     "linear-gradient(to top, token(colors.bg.canvas), transparent)",
   position: "fixed",
-  insetInline: 0,
+  left: "var(--page-inset-start, 0px)",
   bottom: 0,
   height: `calc(${BAR_INSET} + ${BAR_HEIGHT} + ${SCRIM_CLEARANCE})`,
   pointerEvents: "none",
@@ -206,7 +206,7 @@ const scrimStyle = css({
 const chromeStyle = css({
   position: "fixed",
   insetBlockStart: 0,
-  insetInlineStart: 0,
+  insetInlineStart: "var(--page-inset-start, 0px)",
   height: `calc(${CHROME_BAND} + ${SCRIM_CLEARANCE})`,
   backgroundImage:
     "linear-gradient(to bottom, token(colors.bg.canvas), transparent)",
@@ -238,7 +238,7 @@ function PlaygroundChrome() {
     <div className={chromeStyle}>
       <ScrimBlur towards="bottom" />
       <div className={chromeRowStyle}>
-        <MenuButton />
+        <SiteHeading />
       </div>
     </div>
   );
@@ -277,7 +277,7 @@ const barStyle = css({
   level: "1",
   boxShadow: "0 4px 16px var(--colors-shadow-sheet)",
   color: "ink.field.default",
-  left: "calc(50% - var(--page-inset-end, 0px) / 2)",
+  left: "calc(50% + (var(--page-inset-start, 0px) - var(--page-inset-end, 0px)) / 2)",
   transition: "left 200ms ease-out",
 });
 

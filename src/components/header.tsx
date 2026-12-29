@@ -7,7 +7,7 @@ import { pageOpening } from "../../styled-system/recipes";
 import { openingLineDelay } from "@/data/page-opening";
 import { PROJECT_CARDS, projectPath } from "@/data/project-cards";
 import { REVIEW_BASE, reviewBase } from "@/utils/review-path";
-import { MenuButton } from "./menu-button";
+import { SiteHeading } from "./site-heading";
 import { WeatherBadge } from "./weather-badge";
 
 // Over the homepage hero's dithering, which runs up behind it to the page top.
@@ -32,7 +32,7 @@ export function Header() {
   return (
     <header data-site-header className={headerStyle} style={headingDelay}>
       <div data-site-menu>
-        <MenuButton className={fadeOpening} />
+        <SiteHeading className={fadeOpening} />
       </div>
       <div data-site-weather>
         <WeatherBadge className={fadeOpening} />

@@ -89,7 +89,7 @@ const emptyStyle = css({
 
 const barScrimStyle = css({
   position: "fixed",
-  insetInlineStart: 0,
+  insetInlineStart: "var(--page-inset-start, 0px)",
   insetBlockEnd: 0,
   right: "var(--page-inset-end, 0px)",
   height: BAR_SPACE,
@@ -103,7 +103,7 @@ const barScrimStyle = css({
 const barStyle = css({
   position: "fixed",
   insetBlockEnd: BAR_INSET,
-  left: "calc(50% - var(--page-inset-end, 0px) / 2)",
+  left: "calc(50% + (var(--page-inset-start, 0px) - var(--page-inset-end, 0px)) / 2)",
   translate: "-50% 0",
   zIndex: 2,
   display: "flex",
@@ -174,7 +174,7 @@ const dropOverlayStyle = css({
   position: "fixed",
   insetBlockStart: "var(--chrome-band)",
   insetBlockEnd: 0,
-  insetInlineStart: 0,
+  insetInlineStart: "var(--page-inset-start, 0px)",
   right: "var(--page-inset-end, 0px)",
   zIndex: 3,
   display: "flex",

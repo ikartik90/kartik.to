@@ -3,6 +3,7 @@ import {
   BOTTOM_SHEET_QUERY,
   HAS_CURSOR_QUERY,
   NARROW_RAIL_QUERY,
+  SITE_RAIL_QUERY,
 } from "./src/data/media-queries";
 import { recipes, slotRecipes } from "./src/components/ui/recipes";
 import { COLOR_UTILITIES, MIX_SPACES } from "./src/data/theme/color-mix";
@@ -28,6 +29,7 @@ export default defineConfig({
       // Queries shared with JS are imported so the stylesheet and the script cannot drift.
       hasCursor: `@media ${HAS_CURSOR_QUERY}`,
       bottomSheet: `@media ${BOTTOM_SHEET_QUERY}`,
+      siteRail: `@media ${SITE_RAIL_QUERY}`,
       narrowRail: `@media ${NARROW_RAIL_QUERY}`,
       demoFrameNarrow: "@container demoFrame (max-width: 760px)",
       demoFrameCompact: "@container demoFrame (max-width: 535px)",
