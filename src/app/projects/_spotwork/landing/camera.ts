@@ -1,4 +1,4 @@
-// How a tile frames part of the prototype's window (live-demo.tsx).
+// How a tile frames a piece of the prototype's window (live-demo.tsx).
 
 export type Size = { width: number; height: number };
 export type Box = Size & { x: number; y: number };
@@ -11,18 +11,12 @@ export const wholeView = (room: Size, window: Size): View => ({
   y: 0,
 });
 
-/**
- * `window` scaled and moved for `part` of it to show whole and centred in `room`, `margin` round it, never larger than
- * life, nor with the window's edge inside the room.
- */
-export function viewOf(room: Size, window: Size, part: Box, margin = 0): View {
-  const fit = Math.min((room.width - 2 * margin) / part.width, (room.height - 2 * margin) / part.height, 1);
-  const scale = Math.max(fit, wholeView(room, window).scale);
-  const along = (roomSize: number, windowSize: number, start: number, size: number) =>
-    Math.min(0, Math.max(roomSize - windowSize * scale, roomSize / 2 - (start + size / 2) * scale));
+/** The window scaled and moved for `part` of it to show whole and centred in `room`. */
+export function viewOf(room: Size, part: Box): View {
+  const scale = Math.min(room.width / part.width, room.height / part.height);
   return {
     scale,
-    x: along(room.width, window.width, part.x, part.width),
-    y: along(room.height, window.height, part.y, part.height),
+    x: room.width / 2 - (part.x + part.width / 2) * scale,
+    y: room.height / 2 - (part.y + part.height / 2) * scale,
   };
 }

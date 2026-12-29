@@ -72,12 +72,15 @@ const layerStyle = css({
   "&[data-first]": { transition: "opacity 300ms ease" },
 });
 
+// Of the app, only the piece shown is drawn, on the tile's own ground.
+const soloStyle = css({ visibility: "hidden", "& [data-solo]": { visibility: "visible" } });
+
 /**
- * One scene of a demo in place of the whole: opened unseen up to `shown`, a selector, then played over and over with the
- * window framed on it, `margin` round it, or on the part of the window `frame` gives. `rolls` when it can play again
- * from where it ends, without the app started afresh.
+ * One scene of a demo in place of the whole: opened unseen up to `shown`, a selector, then played over and over with
+ * that piece alone drawn, dressed by `className`. `frame` gives what the tile frames round it, in the window's own px.
+ * `rolls` when it can play again from where it ends, without the app started afresh.
  */
-export type Scene = { version: string; name?: string; shown: string; frame?: Box; margin?: number; rolls?: boolean };
+export type Scene = { version: string; name?: string; shown: string; className?: string; frame: (piece: Box) => Box; rolls?: boolean };
 
 /** The first demo the project's About sheet lists, on its version; the design system has none, so its site stands still. */
 function coverOf(project: string): { choice?: Choice; name?: string } {
@@ -189,7 +192,7 @@ export function LiveDemo({
 
   // What the scene is framed on, in the window's own px, and the run it was opened for.
   const [opened, setOpened] = useState<{ run: number; frame: Box }>();
-  const view = !room ? undefined : opened ? viewOf(room, WINDOW, opened.frame, scene?.margin) : wholeView(room, WINDOW);
+  const view = !room ? undefined : opened ? viewOf(room, opened.frame) : wholeView(room, WINDOW);
   const scale = view?.scale ?? 0;
 
   const [built, setBuilt] = useState(false);
@@ -235,7 +238,7 @@ export function LiveDemo({
   useEffect(() => {
     if (!live || !choice || !open) return;
     const steps = scene ? actsOf(choice, () => layerOf(box.current, run), name)?.scene : demoOf(choice, () => box.current, name);
-    play(steps ?? [], untilStill);
+    play(steps ?? [], untilStill, !scene);
     return stop;
   }, [live, open, run, runs, scene, choice, name, play, stop]);
 
@@ -271,7 +274,8 @@ export function LiveDemo({
       const at = part.getBoundingClientRect();
       const scale = page.width / WINDOW.width;
       const own = { x: (at.x - page.x) / scale, y: (at.y - page.y) / scale, width: at.width / scale, height: at.height / scale };
-      setOpened({ run, frame: scene.frame ?? own });
+      part.setAttribute("data-solo", "");
+      setOpened({ run, frame: scene.frame(own) });
     });
     return () => {
       gone = true;
@@ -285,7 +289,7 @@ export function LiveDemo({
           {layers.map((layer) => (
             <div
               key={layer}
-              className={cx(scaledStyle, scene && layerStyle, THEME)}
+              className={cx(scaledStyle, scene && cx(layerStyle, soloStyle, scene.className), THEME)}
               data-app-run={layer}
               data-opening={scene && layer !== opened?.run ? "" : undefined}
               data-first={scene && layer === 0 ? "" : undefined}

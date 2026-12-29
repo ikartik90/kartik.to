@@ -83,10 +83,10 @@ describe("Bento", () => {
     near(true);
     expect(scenes()).toEqual([
       "montage",
-      "check-ins company geofence",
+      "check-ins company geofence-map",
       "check-ins admin",
       "risk",
-      "activation-and-retention activation",
+      "activation-and-retention activation new-company",
       "activation-and-retention final schedule",
     ]);
     expect(stages().every((stage) => stage.hasAttribute("inert"))).toBe(true);

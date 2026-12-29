@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties } from "react";
-import { css, cva, cx } from "../../../../../styled-system/css";
+import { css, cx } from "../../../../../styled-system/css";
 import { pageOpening } from "../../../../../styled-system/recipes";
 import { useReducedMotion } from "@/components/shaders/use-shader-policy";
 import { HERO_OPENING_LINES, HERO_OPENING_STEPS, openingStepDelay } from "@/data/page-opening";
@@ -26,68 +26,41 @@ const sectionStyle = css({
   containerType: "inline-size",
 });
 
-// By the mosaic's own width: two tiles across on a tablet, then three, and taller on a display.
-const TWO_ACROSS = "@container (min-width: 600px)";
-const THREE_ACROSS = "@container (min-width: 860px)";
-const ROOMY = "@container (min-width: 1440px)";
-
+// By the mosaic's own width: two tiles across on a tablet, then three.
 const gridStyle = css({
-  "--bento-row": "22rem",
   display: "grid",
   gridTemplateColumns: "minmax(0, 1fr)",
-  gridAutoRows: "var(--bento-row)",
-  gap: "lg",
-  [TWO_ACROSS]: { gridTemplateColumns: "repeat(2, minmax(0, 1fr))" },
-  [THREE_ACROSS]: { gridTemplateColumns: "repeat(3, minmax(0, 1fr))" },
-  [ROOMY]: { "--bento-row": "28rem" },
+  columnGap: "xl",
+  rowGap: "4xl",
+  "@container (min-width: 600px)": { gridTemplateColumns: "repeat(2, minmax(0, 1fr))" },
+  "@container (min-width: 860px)": { gridTemplateColumns: "repeat(3, minmax(0, 1fr))" },
 });
 
-const tileStyle = cva({
-  base: {
-    level: "1",
-    position: "relative",
-    display: "flex",
-    flexDirection: "column",
-    minWidth: 0,
-    borderRadius: "xl",
-    backgroundColor: "bg.sheet",
-    transition: "transform 150ms cubic-bezier(0.4, 0, 0.2, 1)",
-    "&:has(> a:active)": { transform: "scale(0.99)" },
-  },
-  variants: {
-    span: {
-      large: { [TWO_ACROSS]: { gridColumn: "span 2", gridRow: "span 2" } },
-      last: { [TWO_ACROSS]: { gridColumn: "span 2" }, [THREE_ACROSS]: { gridColumn: "auto" } },
-    },
-  },
-});
-
-const wordsStyle = css({
+const tileStyle = css({
+  position: "relative",
   display: "flex",
   flexDirection: "column",
-  padding: "xl",
-  paddingBlockEnd: "lg",
+  gap: "lg",
+  minWidth: 0,
+  transition: "transform 150ms cubic-bezier(0.4, 0, 0.2, 1)",
+  "&:has(> a:active)": { transform: "scale(0.99)" },
 });
+
+const wordsStyle = css({ display: "flex", flexDirection: "column", textStyle: "bodyLarge" });
+const titleStyle = css({ color: "ink.title" });
 const projectStyle = css({
-  textStyle: "caption",
   color: "ink.paragraph",
   transition: "color 300ms ease",
   "a:is(:hover, :focus-visible) ~ * > &": { color: "ink.accent.default" },
 });
-const sentenceStyle = cva({
-  base: { textWrap: "balance", color: "ink.title" },
-  variants: {
-    size: { small: { textStyle: "bodyLarge" }, large: { textStyle: "subheading", maxWidth: "24em" } },
-  },
-});
 
 const stageStyle = css({
+  level: "1",
   position: "relative",
-  flexGrow: 1,
-  minHeight: 0,
+  aspectRatio: "1",
   overflow: "hidden",
-  borderEndStartRadius: "xl",
-  borderEndEndRadius: "xl",
+  borderRadius: "xl",
+  backgroundColor: "bg.sheet",
 });
 const arriveStyle = css({
   position: "absolute",
@@ -95,6 +68,8 @@ const arriveStyle = css({
   display: "grid",
   transition: "opacity 400ms ease",
   _starting: { opacity: 0 },
+  // The montage on the tile's own ground, without its dots.
+  "& > [data-montage]": { background: "none" },
 });
 
 function Tile({
@@ -124,21 +99,17 @@ function Tile({
   const playing = seen && !paused;
   return (
     <div
-      className={cx(tileStyle({ span: tile.span }), pageOpening({ part: "step" }))}
+      className={cx(tileStyle, pageOpening({ part: "step" }))}
       style={{ "--opening-delay": `${openingDelay}ms` } as CSSProperties}
       data-sheet-card={tile.project}
     >
       <a
         href={projectPath(tile.project, base)}
         className={pressStyle}
-        aria-label={`${title}: ${tile.sentence}`}
+        aria-label={`${title}: ${tile.title}`}
         aria-haspopup="dialog"
         onClick={press}
       />
-      <div className={wordsStyle}>
-        <span className={projectStyle}>{title}</span>
-        <span className={sentenceStyle({ size: tile.span === "large" ? "large" : "small" })}>{tile.sentence}</span>
-      </div>
       <div ref={stage} className={stageStyle} data-stage="" data-cover="" data-playing={playing && !reduced ? "" : undefined} aria-hidden inert>
         {live && (
           <div className={cx(themeClassName, arriveStyle)} style={{ background: "none" }}>
@@ -151,6 +122,10 @@ function Tile({
             )}
           </div>
         )}
+      </div>
+      <div className={wordsStyle}>
+        <span className={titleStyle}>{tile.title}</span>
+        <span className={projectStyle}>{title}</span>
       </div>
     </div>
   );

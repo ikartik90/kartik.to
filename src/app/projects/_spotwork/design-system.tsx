@@ -114,8 +114,8 @@ export const CATEGORIES: { label: string; stories: Story[] }[] = [
 
 const STORIES = CATEGORIES.flatMap((category) => category.stories);
 
-/** The Overview's montage of the components on its own, filling a grid cell. */
-export const ComponentsMontage = () => <Montage components={STORIES} />;
+/** The Overview's montage of the components on its own, filling a grid cell, close enough to take in a few at a time. */
+export const ComponentsMontage = () => <Montage components={STORIES} zoom={2.1} />;
 /** A page's name as the sidebar writes it, in sentence case; its title keeps Figma's capitals. */
 const sentenceCase = (name: string) => name[0] + name.slice(1).toLowerCase();
 const isFoundation = (id: string) => FOUNDATIONS.some((section) => section.id === id);

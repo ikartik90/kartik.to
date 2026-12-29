@@ -339,8 +339,6 @@ function activation(root: Root): Acts {
       { at: field(`Team ${ADDRESS}`), type: "35 Cooper Drive Guelph" },
       { at: suggested, hold: 600 },
       { at: zoned, hold: 900 },
-    ],
-    ending: [
       { at: record("Manage templates"), hold: 700 },
       { at: button("Template presets", templates), hold: 600 },
       ...GOODLEAF_TEMPLATES.map((title): Step => ({ at: button(title, templates) })),
@@ -356,7 +354,21 @@ function activation(root: Root): Acts {
       { at: button("Select all", `${pool} [aria-label="Find workers"]`), hold: 600 },
       { at: act("Add to pool", pool), hold: 700 },
       { at: button("Team's worker pool", pool), hold: 900 },
-      { at: button("Close", pool) },
+    ],
+    ending: [{ at: button("Close", pool) }],
+  };
+}
+
+/** A company sales adds before it signs up: its name typed into New company, then how many work there. */
+function newCompany(root: Root): Acts {
+  const { all, button, field, visit } = finders(root);
+  const segment = (label: string): Target => () =>
+    all('[role=dialog][aria-label="New company"] button').find((each) => each.textContent?.startsWith(label)) ?? null;
+  return {
+    opening: [...visit("Companies"), { at: button("Add new company...") }],
+    scene: [
+      { at: field("Company Name"), type: "GoodLeaf Farms", hold: 700 },
+      { at: segment("250+"), hold: 1600 },
     ],
   };
 }
@@ -392,9 +404,10 @@ const LEVEL = 80;
  * Picker Packer's geofence put on its building from the template's Address & wage map, turned to Satellite. Zoomed in
  * on the north-west wall's step: its far corner added where the wall passes nearest, the north corner moved onto the
  * building, and the near corner added and moved there. Zoomed out, and in on the south: the bend in the south-west
- * wall added where the wall passes nearest, and the south corner moved. Then saved.
+ * wall added where the wall passes nearest, and the south corner moved. Then saved. Left on the street map without
+ * `onSatellite`.
  */
-function geofence(root: Root): Acts {
+function geofence(root: Root, onSatellite = true): Acts {
   const { all, button, visit } = finders(root);
   const drawing = () => root()?.querySelector<SVGPolygonElement>("[data-map][data-size=wide] polygon")?.ownerSVGElement ?? null;
   const cornersOf = (svg: SVGSVGElement) =>
@@ -493,9 +506,9 @@ function geofence(root: Root): Acts {
       ...visit("Manage templates"),
       { at: edit, hold: 900 },
       { at: formStep("Address & wage"), hold: 1500 },
+      ...(onSatellite ? [{ at: satellite, hold: 1200 }] : []),
     ],
     scene: [
-      { at: satellite, hold: 1200 },
       zoom(1.5, (svg) => [cornersOf(svg)[5], ...BUILDING.slice(6).map((place) => drawnAt(svg, place))]),
       addNear(5, BUILDING[8]),
       move(5, BUILDING[6]),
@@ -514,7 +527,7 @@ function geofence(root: Root): Acts {
 
 /** The templates' fences, by id, a demo starts the app with where its story starts one off its building. */
 export function demoFencesOf(choice: Choice, name?: string): Record<string, Geofence> | undefined {
-  return choice.project === "check-ins" && name === "geofence" ? { picker: PICKER_FENCE } : undefined;
+  return choice.project === "check-ins" && name?.startsWith("geofence") ? { picker: PICKER_FENCE } : undefined;
 }
 
 /** A project's demo on its version, in its acts, if it has one; `name` picks another of the version's. */
@@ -522,11 +535,13 @@ export function actsOf(choice: Choice, root: Root, name?: string): Acts | undefi
   const whole = (scene: Step[]): Acts => ({ opening: [], scene });
   if (choice.project === "activation-and-retention") {
     if (name === "schedule") return editSchedule(root);
+    if (name === "new-company") return newCompany(root);
     return !choice.version || choice.version === "activation" ? activation(root) : whole(schedulingShift(root, choice.version));
   }
   if (choice.project === "check-ins") {
     if (name === "timesheet") return whole(timesheet(root));
     if (name === "geofence") return geofence(root);
+    if (name === "geofence-map") return geofence(root, false);
     return name === "risk" ? whole(riskSignals(root)) : checkIns(root, choice.version ?? "company");
   }
   return undefined;

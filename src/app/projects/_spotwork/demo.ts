@@ -221,9 +221,10 @@ export function useDemo(stage: RefObject<HTMLElement | null>) {
   const stop = useCallback(() => quit.current?.(), []);
   useEffect(() => stop, [stop]);
 
-  // `before`, awaited as the cursor reaches each target and before it acts there.
+  // `before`, awaited as the cursor reaches each target and before it acts there. Without `scrolls`, what's framed on
+  // one piece of the app stays put.
   const play = useCallback(
-    (steps: Step[], before?: () => Promise<void>) => {
+    (steps: Step[], before?: () => Promise<void>, scrolls = true) => {
       quit.current?.();
       const node = stage.current;
       if (!node) return;
@@ -347,7 +348,7 @@ export function useDemo(stage: RefObject<HTMLElement | null>) {
           if (!target || (step.to && !far)) continue;
 
           const frame = frameOf(target, node);
-          if (scrollIn(frame, node)) {
+          if (scrolls && scrollIn(frame, node)) {
             // Till the scroll comes to rest.
             let last: number | undefined;
             for (let waited = 0; waited < WAIT_MS; waited += POLL_MS) {

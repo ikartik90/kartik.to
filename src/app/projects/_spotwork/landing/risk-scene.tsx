@@ -17,7 +17,6 @@ const centredStyle = css({
   display: "flex",
   alignItems: "safe center",
   justifyContent: "center",
-  paddingBlockEnd: "xl",
   "@container (max-width: 330px)": { "& > *": { zoom: "0.8" } },
   "@container (min-width: 1440px)": { "& > *": { zoom: "1.25" } },
 });

@@ -109,7 +109,7 @@ const Card = ({ project = "check-ins" }: { project?: string }) => (
 );
 
 describe("a scene of a demo", () => {
-  const scene = { version: "admin", shown: "[data-app]", frame: { x: 400, y: 200, width: 480, height: 300 } };
+  const scene = { version: "admin", shown: "[data-app]", frame: () => ({ x: 400, y: 200, width: 480, height: 300 }) };
   const Tile = ({ near = true }: { near?: boolean }) => (
     <div data-cover="">
       <LiveDemo project="check-ins" scene={scene} paused={false} near={near} />
@@ -136,9 +136,9 @@ describe("a scene of a demo", () => {
     press();
     await wait(1000);
     expect(runs(container)).toEqual([["0", false]]);
-    expect(play).toHaveBeenCalledExactlyOnceWith(["the scene"], expect.any(Function));
-    // 480×300 in 720×450 would be larger than life.
-    expect(container.querySelector<HTMLElement>("[data-app-run]")!.style.transform).toBe("translate(-280px, -125px) scale(1)");
+    expect(container.querySelector("[data-app]")!.hasAttribute("data-solo")).toBe(true);
+    expect(play).toHaveBeenCalledExactlyOnceWith(["the scene"], expect.any(Function), false);
+    expect(container.querySelector<HTMLElement>("[data-app-run]")!.style.transform).toBe("translate(-600px, -300px) scale(1.5)");
   });
 
   it("is taken down away from the window, and opened again back near it", async () => {
