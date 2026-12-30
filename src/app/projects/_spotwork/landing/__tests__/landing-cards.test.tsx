@@ -314,14 +314,14 @@ describe("LandingCards", () => {
     vi.useRealTimers();
   });
 
-  it("marks the hover on the hovered card's surface, frame, button and words, never on the card or cover round its app", () => {
+  it("marks the hover on the hovered card's surface, button and words, never on the card or cover round its app", () => {
     vi.stubGlobal("matchMedia", () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
     render(<LandingCards paused={false} onOpen={() => {}} />);
     const hovered = card(/^Check-ins and time tracking:/);
     act(() => void hovered.dispatchEvent(new PointerEvent("pointermove", { bubbles: true, pointerType: "mouse" })));
     const host = hovered.parentElement!;
     const marked = [...document.querySelectorAll("[data-hover-held]")];
-    expect(marked).toHaveLength(5);
+    expect(marked).toHaveLength(4);
     expect(marked.every((part) => host.contains(part) && part !== host)).toBe(true);
     expect(host.querySelector("[data-cover][data-hover-held]")).toBeNull();
   });

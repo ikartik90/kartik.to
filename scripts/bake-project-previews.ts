@@ -1,5 +1,5 @@
 // Bakes each homepage project's link preview: its card's face at rest, its live app on its wallpaper, filling 1200 × 630,
-// without its frame or icon.
+// without its icon.
 // Run against a dev server whenever a card's words or cover change:
 //   node scripts/bake-project-previews.ts [https://localhost:3000]
 import { mkdir, writeFile } from "node:fs/promises";
@@ -47,7 +47,7 @@ for (const { id } of PROJECT_CARDS) {
       card.style.setProperty("width", `${STAGE.width}px`, "important");
       card.style.setProperty("margin", "0", "important");
       card.style.setProperty("--slide-aspect", String(STAGE.width / STAGE.height));
-      // Square, and without the surface's two drawn layers: the frame's line and the expand icon.
+      // Square, and without the expand icon.
       surface.style.setProperty("clip-path", "none", "important");
       surface.querySelectorAll<HTMLElement>(":scope > [aria-hidden]").forEach((layer) => (layer.style.display = "none"));
       stage.append(card);

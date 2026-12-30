@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type HTMLAttributes } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { css, cx } from "../../../../../styled-system/css";
 import { carousel, pageOpening } from "../../../../../styled-system/recipes";
 import ExpandIcon from "@/assets/icons/expand.svg";
@@ -8,7 +8,6 @@ import { useDelayedOn } from "../use-delayed-on";
 import { mediaSurfaceAspect } from "@/domain/nodes";
 import { projectPath, type ProjectCard } from "@/data/project-cards";
 import { isPlainClick } from "@/utils/plain-click";
-import { cubicBezier } from "@/utils/eased-fade";
 import { AppVeil } from "../app-veil";
 import { useLiveApp } from "../use-live-app";
 import { AppStill } from "./app-still";
@@ -86,70 +85,6 @@ const surfaceStyle = css({
   "[data-sheet-card] > a:focus-visible ~ &": { clipPath: OPEN_CLIP },
   xlDown: { display: "flex", flexDirection: "column", flexGrow: 1 },
 });
-
-const HALF_LINE = "calc(token(spacing.xxs) / 2)";
-const frameAt = (x: string, y: string) => ({
-  "--frame-x": `calc(${x} + ${HALF_LINE})`,
-  "--frame-y": `calc(${y} + ${HALF_LINE})`,
-});
-const frameSize = (x: string, y: string) => ({
-  width: `calc(100% - 2 * ${x} - token(spacing.xxs))`,
-  height: `calc(100% - 2 * ${y} - token(spacing.xxs))`,
-});
-const FRAME_OPEN = { ...frameAt("0px", "0px"), "& rect": frameSize("0px", "0px") };
-const BRAND_SHOWN = { "& rect[data-brand]": { opacity: 0.6 } };
-
-const frameStyle = css({
-  position: "absolute",
-  zIndex: 3,
-  inset: 0,
-  pointerEvents: "none",
-  color: "color-mix(in var(--mix-space), token(colors.border.divider) 50%, transparent)",
-  ...frameAt("0px", "0px"),
-  _hasCursor: { ...frameAt(INSET_X, INSET_Y), "& rect": frameSize(INSET_X, INSET_Y) },
-  "& > svg": { display: "block", width: "token(spacing.full)", height: "token(spacing.full)", overflow: "visible" },
-  "& rect": {
-    ...frameSize("0px", "0px"),
-    rx: `calc(token(radii.xl) - ${HALF_LINE})`,
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: "token(spacing.xxs)",
-    transition: `x ${HOVER_EASE}, y ${HOVER_EASE}, width ${HOVER_EASE}, height ${HOVER_EASE}`,
-  },
-  "& rect[data-brand]": {
-    opacity: 0,
-    transition: `opacity 300ms ease, x ${HOVER_EASE}, y ${HOVER_EASE}, width ${HOVER_EASE}, height ${HOVER_EASE}`,
-  },
-  "& stop": { stopColor: "token(colors.ink.accent.default)" },
-  "&[data-hover-held]": { ...FRAME_OPEN, ...BRAND_SHOWN },
-  "[data-sheet-card] > a:focus-visible ~ * &": { ...FRAME_OPEN, "&[data-hover-brand]": BRAND_SHOWN },
-});
-
-const FRAME_CORNER = { x: "var(--frame-x)", y: "var(--frame-y)" } as CSSProperties;
-const brandEase = cubicBezier(0.44, 0.12, 0.24, 1);
-const BRAND_STOPS = Array.from({ length: 65 }, (_, i) => i / 64).map((t) => ({
-  offset: t,
-  opacity: Number(brandEase(1 - t).toFixed(4)),
-}));
-
-function Frame(props: HTMLAttributes<HTMLSpanElement>) {
-  const brand = `frame-brand${useId().replace(/[^\w-]/g, "")}`;
-  return (
-    <span aria-hidden className={frameStyle} {...props}>
-      <svg>
-        <defs>
-          <linearGradient id={brand} x1="0" y1="0" x2="0" y2="0.25">
-            {BRAND_STOPS.map(({ offset, opacity }) => (
-              <stop key={offset} offset={offset} stopOpacity={opacity} />
-            ))}
-          </linearGradient>
-        </defs>
-        <rect style={FRAME_CORNER} />
-        <rect data-brand="" style={{ ...FRAME_CORNER, stroke: `url(#${brand})` }} />
-      </svg>
-    </span>
-  );
-}
 
 const lit = { backgroundColor: "bg.button.accent.hover", color: "ink.button.accent.default" };
 
@@ -251,7 +186,10 @@ const windowStyle = css({
   justifySelf: "center",
   width: "var(--window-w)",
   aspectRatio: "1440 / 900",
-  borderRadius: { base: "sm", md: "md", xl: "lg" },
+  // The overlay's window's corners, `radii.md` on 1440px, scaled as the app is. By its width, as Safari gets a ratio of
+  // `cqw` lengths wrong.
+  borderRadius: "calc(var(--window-w) * 8 / 1440 * var(--corner-grow))",
+  cornerShape: "var(--corner-shape)",
   overflow: "clip",
   boxShadow: [
     "0 0 0 0.5px color-mix(in var(--mix-space), var(--colors-shadow-ink) 14%, transparent)",
@@ -368,7 +306,6 @@ export function LandingCard({
               </span>
             </span>
           </span>
-          <Frame {...brand} />
           <span aria-hidden className={expandStyle} {...hover}>
             <ExpandIcon />
           </span>
