@@ -13,6 +13,10 @@ export const ROUND_CORNERS = {
 
 export const SQUIRCLE_SUPPORT = "@supports (corner-shape: superellipse(2))";
 
+/** For `ridingClip`, which needs `shape()` as well. */
+export const SQUIRCLE_CLIP_SUPPORT =
+  "@supports (corner-shape: superellipse(2)) and (clip-path: shape(from 0 0, line to 1px 1px))";
+
 export const SQUIRCLE_CORNERS = {
   "--corner-shape": "superellipse(2)",
   "--corner-grow": grownBy(2),
@@ -37,6 +41,47 @@ export function roundedCorner(value: string) {
   return { borderRadius: value };
 }
 
+/**
+ * A clip `--ride-x` and `--ride-y` in from a box's edges with the site's corner, for an edge that moves: `clip-path` draws
+ * `inset()`'s corners round whatever the box's `corner-shape`. Each corner is the squircle's superellipse as two curves,
+ * within 0.03% of the radius.
+ */
+export function ridingClip(radius: string) {
+  const [x, y] = ["var(--ride-x, 0px)", "var(--ride-y, 0px)"];
+  const near = (inset: string) => (share: number) => `calc(${inset} + ${radius} * var(--corner-grow) * ${share})`;
+  const far = (inset: string) => (share: number) => `calc(100% - ${inset} - ${radius} * var(--corner-grow) * ${share})`;
+  const [left, right, top, bottom] = [near(x), far(x), near(y), far(y)];
+  type Side = typeof left;
+  // From the end of one edge, round the corner, to the start of the next. `upright`: whether that first edge is.
+  const corner = (across: Side, down: Side, upright: boolean) => {
+    const [c1, c2, middle, c3, c4, end] = [
+      [0.625, 0],
+      [0.3291, -0.0109],
+      [0.1591, 0.1591],
+      [-0.0109, 0.3291],
+      [0, 0.625],
+      [0, 1],
+    ].map(([a, b]) => (upright ? `${across(b)} ${down(a)}` : `${across(a)} ${down(b)}`));
+    return `curve to ${middle} with ${c1} / ${c2}, curve to ${end} with ${c3} / ${c4}`;
+  };
+  const squircle = [
+    `from ${left(1)} ${top(0)}`,
+    `line to ${right(1)} ${top(0)}`,
+    corner(right, top, false),
+    `line to ${right(0)} ${bottom(1)}`,
+    corner(right, bottom, true),
+    `line to ${left(1)} ${bottom(0)}`,
+    corner(left, bottom, false),
+    `line to ${left(0)} ${top(1)}`,
+    corner(left, top, true),
+    "close",
+  ].join(", ");
+  return {
+    clipPath: `inset(${y} ${x} round ${radius})`,
+    [SQUIRCLE_CLIP_SUPPORT]: { clipPath: `shape(${squircle})` },
+  };
+}
+
 /** The same for some of a box's corners. */
 const someCorners = (...corners: string[]) => ({
   transform: (value: string) => {
@@ -51,6 +96,7 @@ const someCorners = (...corners: string[]) => ({
 });
 
 export const RADIUS_UTILITIES = {
+  ridingClip: { className: "riding-clip", values: "radii", transform: ridingClip },
   borderRadius: {
     className: "bdr",
     shorthand: "rounded",

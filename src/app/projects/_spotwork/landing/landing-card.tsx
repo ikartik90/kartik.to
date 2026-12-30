@@ -31,7 +31,6 @@ const slideStyle = css({
 const HOVER_EASE = "800ms cubic-bezier(0.165, 0.84, 0.44, 1)";
 const INSET_Y = "token(spacing.sm)";
 const INSET_X = "calc(token(spacing.sm) * var(--slide-aspect))";
-const OPEN_CLIP = "inset(0 round token(radii.xl))";
 const RIDING = { "--ride-x": INSET_X, "--ride-y": INSET_Y };
 const RODE = { "--ride-x": "0px", "--ride-y": "0px" };
 const RIDE = `--ride-x ${HOVER_EASE}, --ride-y ${HOVER_EASE}`;
@@ -77,12 +76,13 @@ const surfaceStyle = css({
   display: "block",
   borderRadius: "xl",
   backgroundColor: "bg.canvas",
-  clipPath: OPEN_CLIP,
-  _hasCursor: { clipPath: `inset(${INSET_Y} ${INSET_X} round token(radii.xl))` },
+  // Cut by the same insets its contents ride on, so the two stay together.
+  ridingClip: "xl",
+  _hasCursor: RIDING,
   transition: `clip-path ${HOVER_EASE}, transform 150ms cubic-bezier(0.4, 0, 0.2, 1)`,
   "[data-sheet-card] > a:active ~ &": { transform: "scale(0.99)" },
-  "&[data-hover-held]": { clipPath: OPEN_CLIP },
-  "[data-sheet-card] > a:focus-visible ~ &": { clipPath: OPEN_CLIP },
+  "&[data-hover-held]": RODE,
+  "[data-sheet-card] > a:focus-visible ~ &": RODE,
   xlDown: { display: "flex", flexDirection: "column", flexGrow: 1 },
 });
 
