@@ -4,12 +4,11 @@ import { GeoContext, ONLINE } from "../../geo";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LiveDemo } from "../live-demo";
 
-const { builds, renders, play, stop, actsOf, demoOf, demoFencesOf, fences, geos } = vi.hoisted(() => ({
+const { builds, renders, play, stop, demoOf, demoFencesOf, fences, geos } = vi.hoisted(() => ({
   builds: [] as string[],
   renders: { count: 0 },
   play: vi.fn(),
   stop: vi.fn(),
-  actsOf: vi.fn((..._: unknown[]) => ({ opening: [] as unknown[], scene: ["the scene"] })),
   demoOf: vi.fn((..._: unknown[]) => [] as unknown[]),
   demoFencesOf: vi.fn((..._: unknown[]) => ({ picker: [] }) as unknown),
   fences: [] as unknown[],
@@ -22,14 +21,14 @@ vi.mock("../../check-ins-app", () => ({
     fences.push(props.fences);
     geos.push(use(GeoContext));
     useEffect(() => void builds.push("app"), []);
-    return <div style={{ overflowY: "auto" }} data-app="" />;
+    return <div style={{ overflowY: "auto" }} />;
   },
 }));
 vi.mock("../../design-system", () => ({ DesignSystem: () => null }));
 vi.mock("../../browser-bar/browser-bar", () => ({ BAR_HEIGHT: 40, BrowserBar: () => null }));
 vi.mock("../../prototype-overlay", () => ({ windowOf: () => ({ site: "app", url: "" }), pageOf: () => "dashboard" }));
 vi.mock("../../theme", () => ({ manrope: { variable: "" }, poppins: { variable: "" }, spotworkTheme: "" }));
-vi.mock("../../demos", () => ({ actsOf, demoOf, demoFencesOf }));
+vi.mock("../../demos", () => ({ demoOf, demoFencesOf }));
 vi.mock("../../demo", async (actual) => ({
   ...(await actual<typeof import("../../demo")>()),
   useDemo: () => ({ cursor: {}, playing: false, play, stop }),
@@ -107,52 +106,6 @@ const Card = ({ project = "check-ins" }: { project?: string }) => (
     <LiveDemo project={project} paused={false} near />
   </div>
 );
-
-describe("a scene of a demo", () => {
-  const scene = { version: "admin", shown: "[data-app]", frame: () => ({ x: 400, y: 200, width: 480, height: 300 }) };
-  const Tile = ({ near = true }: { near?: boolean }) => (
-    <div data-cover="">
-      <LiveDemo project="check-ins" scene={scene} paused={false} near={near} />
-    </div>
-  );
-  const runs = (container: HTMLElement) =>
-    [...container.querySelectorAll("[data-app-run]")].map((run) => [run.getAttribute("data-app-run"), run.hasAttribute("data-opening")]);
-  beforeEach(() => {
-    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 720, 450));
-  });
-
-  it("opens unseen, then plays that scene alone with the window framed on it", async () => {
-    let press = () => {};
-    const opening = new Promise<void>((resolve) => (press = resolve));
-    let there = false;
-    void opening.then(() => (there = true));
-    actsOf.mockReturnValue({ opening: [{ at: () => (there ? document.createElement("button") : null) }], scene: ["the scene"] });
-    const { container } = render(<Tile />);
-    show(1);
-    await wait(1000);
-    expect(runs(container)).toEqual([["0", true]]);
-    expect(play).not.toHaveBeenCalled();
-
-    press();
-    await wait(1000);
-    expect(runs(container)).toEqual([["0", false]]);
-    expect(container.querySelector("[data-app]")!.hasAttribute("data-solo")).toBe(true);
-    expect(play).toHaveBeenCalledExactlyOnceWith(["the scene"], expect.any(Function), false);
-    expect(container.querySelector<HTMLElement>("[data-app-run]")!.style.transform).toBe("translate(-600px, -300px) scale(1.5)");
-  });
-
-  it("is taken down away from the window, and opened again back near it", async () => {
-    actsOf.mockReturnValue({ opening: [], scene: ["the scene"] });
-    const { container, rerender } = render(<Tile />);
-    await wait(1000);
-    expect(runs(container)).toEqual([["0", false]]);
-    rerender(<Tile near={false} />);
-    expect(runs(container)).toEqual([]);
-    rerender(<Tile />);
-    await wait(1000);
-    expect(runs(container)).toEqual([["0", false]]);
-  });
-});
 
 describe("LiveDemo", () => {
   it("builds its app, and starts its demo, only once the scroll that brought it into view has settled", async () => {

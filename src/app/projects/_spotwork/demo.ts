@@ -128,7 +128,7 @@ function frameOf(target: Element, stage: Element) {
 }
 
 /** Scrolls the stage's boxes round it till it shows whole in its room, its top first; whether any moved. */
-function scrollIn(element: Element, stage: Element, behavior: ScrollBehavior = "smooth") {
+function scrollIn(element: Element, stage: Element) {
   const room = roomOf(element, stage);
   const box = element.getBoundingClientRect();
   const clearance = Math.min(CLEARANCE, Math.max(0, (room.bottom - room.top - box.height) / 2));
@@ -142,7 +142,7 @@ function scrollIn(element: Element, stage: Element, behavior: ScrollBehavior = "
     const from = node.scrollTop;
     const to = Math.min(Math.max(from + by / scale, 0), node.scrollHeight - node.clientHeight);
     if (Math.abs(to - from) < 1) continue;
-    node.scrollTo({ top: to, behavior });
+    node.scrollTo({ top: to, behavior: "smooth" });
     by -= (to - from) * scale;
     moved = true;
   }
@@ -166,53 +166,6 @@ function pointer(type: string, at: Point, relatedTarget: Element | null = null, 
   return markSyntheticPointer(event);
 }
 
-const OPEN_WAIT_MS = 5000;
-const OPEN_STEP_MS = 100;
-// Read in the same place this many times over, it has come to rest: a busy page can hold a slide still between two.
-const OPEN_READS = 4;
-
-/**
- * `steps`' presses made in turn in `stage` with no cursor, each once its target's there, then `shown` brought into its
- * scroller's view. Resolves with it once it has come to rest, or with null if it never came or `cancelled` says to stop.
- */
-export async function openOn(stage: HTMLElement, steps: Step[], shown: string, cancelled: () => boolean) {
-  const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
-  const find = async (target: Target, optional?: boolean) => {
-    for (let waited = 0; !cancelled(); waited += POLL_MS) {
-      const found = target();
-      if (found || optional || waited >= OPEN_WAIT_MS) return found;
-      await wait(POLL_MS);
-    }
-    return null;
-  };
-  for (const step of steps) {
-    if (typeof step === "number") continue;
-    const target = await find(step.at, step.optional);
-    if (cancelled()) return null;
-    if (!target) continue;
-    target.click();
-    await wait(OPEN_STEP_MS);
-  }
-  let last = "";
-  let reads = 0;
-  for (let waited = 0; waited < OPEN_WAIT_MS && !cancelled(); waited += OPEN_STEP_MS) {
-    // Asked for each time, as what's opening can be drawn afresh.
-    const element = stage.querySelector<HTMLElement>(shown);
-    if (element) {
-      scrollIn(element, stage, "instant");
-      const { x, y, width, height, right } = element.getBoundingClientRect();
-      const room = stage.getBoundingClientRect();
-      const now = [x, y, width, height].map(Math.round).join();
-      reads = now === last ? reads + 1 : 1;
-      last = now;
-      // A sheet waits past the window's edge before it slides in.
-      if (reads >= OPEN_READS && width && height && right > room.left && x < room.right) return element;
-    }
-    await wait(OPEN_STEP_MS);
-  }
-  return null;
-}
-
 export function useDemo(stage: RefObject<HTMLElement | null>) {
   const [cursor, setCursor] = useState<DemoCursorTourState>(IDLE);
   const [playing, setPlaying] = useState(false);
@@ -221,10 +174,9 @@ export function useDemo(stage: RefObject<HTMLElement | null>) {
   const stop = useCallback(() => quit.current?.(), []);
   useEffect(() => stop, [stop]);
 
-  // `before`, awaited as the cursor reaches each target and before it acts there. Without `scrolls`, what's framed on
-  // one piece of the app stays put.
+  // `before`, awaited as the cursor reaches each target and before it acts there.
   const play = useCallback(
-    (steps: Step[], before?: () => Promise<void>, scrolls = true) => {
+    (steps: Step[], before?: () => Promise<void>) => {
       quit.current?.();
       const node = stage.current;
       if (!node) return;
@@ -348,7 +300,7 @@ export function useDemo(stage: RefObject<HTMLElement | null>) {
           if (!target || (step.to && !far)) continue;
 
           const frame = frameOf(target, node);
-          if (scrolls && scrollIn(frame, node)) {
+          if (scrollIn(frame, node)) {
             // Till the scroll comes to rest.
             let last: number | undefined;
             for (let waited = 0; waited < WAIT_MS; waited += POLL_MS) {

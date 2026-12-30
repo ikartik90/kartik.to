@@ -1,18 +1,18 @@
 "use client";
 
-import { useCallback, useEffect, useId, useState, type CSSProperties, type HTMLAttributes } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type HTMLAttributes } from "react";
 import { css, cx } from "../../../../../styled-system/css";
 import { carousel, pageOpening } from "../../../../../styled-system/recipes";
 import ExpandIcon from "@/assets/icons/expand.svg";
 import { useDelayedOn } from "../use-delayed-on";
 import { mediaSurfaceAspect } from "@/domain/nodes";
 import { projectPath, type ProjectCard } from "@/data/project-cards";
+import { isPlainClick } from "@/utils/plain-click";
 import { cubicBezier } from "@/utils/eased-fade";
 import { AppVeil } from "../app-veil";
 import { useLiveApp } from "../use-live-app";
 import { Backlight } from "./backlight";
 import { Monitor } from "./monitor";
-import { useCardPress } from "./use-card-press";
 
 // A project's card on the homepage, the live app playing the project's demo on a backlit monitor's screen, under its
 // words. A link to the project's address, which a plain click opens over the page instead.
@@ -59,7 +59,7 @@ const cardStyle = css({
 
 // The press: over the whole card, the live app under it taking none. First in the card, so the card's pressed, hovered and
 // focused looks follow it as siblings (`button:active ~ &`): a `:has()` round it restyled the whole live app each press.
-export const pressStyle = css({
+const pressStyle = css({
   position: "absolute",
   zIndex: 4,
   inset: 0,
@@ -291,7 +291,7 @@ export function LandingCard({
   // The monitor and its backlight draw at once; the app on its screen comes in once it's `due`.
   const live = useLiveApp(due);
   const [drawn, setDrawn] = useState(false);
-  const press = useCardPress(onOpen);
+  const opening = useRef(false);
   const onShown = useCallback(() => {
     setDrawn(true);
     onAppShown?.();
@@ -324,7 +324,19 @@ export function LandingCard({
           className={pressStyle}
           aria-label={`${card.title}: ${card.sentence}`}
           aria-haspopup="dialog"
-          onClick={press}
+          onClick={(event) => {
+            if (!isPlainClick(event)) return;
+            event.preventDefault();
+            if (opening.current) return;
+            opening.current = true;
+            // Building the overlay holds the page for a moment: the card is let go in the frame before, or it stays pressed.
+            requestAnimationFrame(() =>
+              setTimeout(() => {
+                opening.current = false;
+                onOpen();
+              }),
+            );
+          }}
         />
         <span className={surfaceStyle} {...hover}>
           <span className={faceStyle}>

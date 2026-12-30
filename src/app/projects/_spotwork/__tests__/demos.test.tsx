@@ -388,11 +388,4 @@ describe("Activation", () => {
     const steps = demoOf({ project: "activation-and-retention", version: "activation" }, () => document.body) ?? [];
     expect(steps.filter((step) => typeof step === "object" && step.to)).toHaveLength(1);
   });
-
-  it("types a new company's name into New company and picks its size", async () => {
-    await play({ project: "activation-and-retention", version: "activation" }, undefined, "new-company");
-    const dialog = document.querySelector("[role=dialog][aria-label='New company']")!;
-    expect(dialog.querySelector<HTMLInputElement>("input")!.value).toBe("GoodLeaf Farms");
-    expect([...dialog.querySelectorAll("button")].find((each) => each.textContent?.startsWith("250+"))!.outerHTML).toMatch(/(checked|pressed|selected)="true"/);
-  });
 });

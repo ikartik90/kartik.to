@@ -444,10 +444,10 @@ const DISTANCE = 1_000_000;
 // runs the page out of memory.
 const PHONE = "(any-pointer: coarse) and (width < 51.25rem), (any-pointer: coarse) and (height < 31.25rem)";
 
-/** The root's size over 16px, and the montage's scale with the cover's window fitted into `node`, `zoom` times as large. */
-function fitOf(node: HTMLElement, zoom: number) {
+/** The root's size over 16px, and the montage's scale with the cover's window fitted into `node`. */
+function fitOf(node: HTMLElement) {
   const root = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
-  return { root, scale: zoom * Math.min(node.clientWidth / (COVER.width * root), node.clientHeight / (COVER.height * root)) };
+  return { root, scale: Math.min(node.clientWidth / (COVER.width * root), node.clientHeight / (COVER.height * root)) };
 }
 
 const unsubscribed = () => () => {};
@@ -485,7 +485,7 @@ function placeOf({ key, x, y }: Pick<Placed, "key" | "x" | "y">, offset: Point =
  * Figma's cover, its whole window scaled into its pane, travelling up its columns with `components` flowing in after
  * it and coming round again; still for reduced motion and on a phone.
  */
-export function Montage({ components, zoom = 1 }: { components: Story[]; zoom?: number }) {
+function Montage({ components }: { components: Story[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const phone = useMedia(PHONE);
@@ -514,12 +514,12 @@ export function Montage({ components, zoom = 1 }: { components: Story[]; zoom?: 
   useLayoutEffect(() => {
     const node = ref.current;
     if (!node) return;
-    const fit = () => node.style.setProperty("--montage-scale", String(fitOf(node, zoom).scale));
+    const fit = () => node.style.setProperty("--montage-scale", String(fitOf(node).scale));
     fit();
     const observer = new ResizeObserver(fit);
     observer.observe(node);
     return () => observer.disconnect();
-  }, [zoom]);
+  }, []);
 
   // A list that scrolls makes the whole tilted montage a layer too.
   useLayoutEffect(() => {
@@ -530,7 +530,7 @@ export function Montage({ components, zoom = 1 }: { components: Story[]; zoom?: 
     const node = ref.current;
     const tilt = track.current?.parentElement;
     if (!staged || !node || !track.current || !tilt) return;
-    const { root, scale } = fitOf(node, zoom);
+    const { root, scale } = fitOf(node);
     // Untilted for the moment it's measured, in its own px however the window round it is scaled.
     tilt.style.transform = "none";
     const origin = track.current.getBoundingClientRect();
@@ -555,7 +555,7 @@ export function Montage({ components, zoom = 1 }: { components: Story[]; zoom?: 
       sizes: boxes.map(({ box }) => ({ width: box.width, height: box.height })),
       offsets: boxes.map(({ offset }) => offset),
     });
-  }, [staged, zoom]);
+  }, [staged]);
 
   useEffect(() => {
     const node = ref.current;

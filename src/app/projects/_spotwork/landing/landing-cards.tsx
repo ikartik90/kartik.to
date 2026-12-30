@@ -21,8 +21,6 @@ if (typeof window !== "undefined") loadLiveApp().catch(() => {});
 // The carousel's gutter is the room from the column out to the window's edges, so its strip runs out to them while the
 // first card rests on the column's start, the last on its end and any between in its middle. `cqw` is the carousel's.
 const sectionStyle = css({
-  // The cards keep their own width where the rest of the page runs wider.
-  _newline: { "--sizes-article-showcase": "75rem" },
   "--carousel-gutter": "calc((100vw - var(--page-inset-end, 0px) - 100cqw) / 2)",
   width: "min(100%, token(sizes.articleShowcase))",
   marginInline: "auto",

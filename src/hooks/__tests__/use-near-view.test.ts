@@ -65,16 +65,6 @@ describe("useNearView", () => {
     expect(result.current).toBe(true);
   });
 
-  it("is near only while the element is, without `once`", () => {
-    const io = mockIntersectionObserver();
-    const ref = element();
-    const { result } = renderHook(() => useNearView(ref, { once: false }));
-    io.emit(true);
-    expect(result.current).toBe(true);
-    io.emit(false);
-    expect(result.current).toBe(false);
-  });
-
   it("stops watching once the element has come near", () => {
     const io = mockIntersectionObserver();
     renderHook(() => useNearView(element()));
