@@ -39,12 +39,12 @@ const RIDE = `--ride-x ${HOVER_EASE}, --ride-y ${HOVER_EASE}`;
 
 const ring = { outline: "1.5px solid var(--colors-outline-focus)", outlineOffset: "2px" };
 
-// As tall as the large carousel's slides, or from `xl` as the column is wide at 16:10, and never wider than the
-// column. From `md`, where the gutter is barely wider than the gap between slides, it gives up the room
+// As tall as the large carousel's slides, or from `xl` as the column is wide at 16:10 up to a set height, and never wider
+// than the column. From `md`, where the gutter is barely wider than the gap between slides, it gives up the room
 // that shows as much of the next card as that gap. `cqw` is the carousel's.
 const cardStyle = css({
   "--clip-height": "token(sizes.carouselSlideLarge)",
-  xl: { "--clip-height": "max(token(sizes.carouselSlideLarge), 100cqw * 10 / 16)" },
+  xl: { "--clip-height": "min(token(sizes.projectCard), 100cqw * 10 / 16)" },
   position: "relative",
   display: "block",
   width: "min(var(--clip-height) * var(--slide-aspect), 100cqw)",

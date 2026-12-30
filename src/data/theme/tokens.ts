@@ -11,6 +11,8 @@ export const tokens = defineTokens({
     articleShowcase: { value: "960px" },
     // The homepage's showcase and listings, wider than an article's.
     homeShowcase: { value: "1200px" },
+    // The tallest a project's card on the homepage gets, however wide the page.
+    projectCard: { value: "750px" },
     // The widest a playground card gets on the homepage in Newline's look: four fill a 1920px display.
     playgroundCard: { value: "480px" },
     // The carousel's slide height: a 16:10 slide spans the text column; a phone keeps the next one in view.

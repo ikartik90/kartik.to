@@ -1,12 +1,12 @@
 import type { StaticImageData } from "next/image";
 import { css } from "../../../../../styled-system/css";
-import activationHuge from "./wallpapers/activation-and-retention-2080.avif";
+import activationHuge from "./wallpapers/activation-and-retention-2240.avif";
 import activationLarge from "./wallpapers/activation-and-retention-1440.avif";
 import activationSmall from "./wallpapers/activation-and-retention-800.avif";
-import checkInsHuge from "./wallpapers/check-ins-2080.avif";
+import checkInsHuge from "./wallpapers/check-ins-2240.avif";
 import checkInsLarge from "./wallpapers/check-ins-1440.avif";
 import checkInsSmall from "./wallpapers/check-ins-800.avif";
-import designSystemHuge from "./wallpapers/design-system-2080.avif";
+import designSystemHuge from "./wallpapers/design-system-2240.avif";
 import designSystemLarge from "./wallpapers/design-system-1440.avif";
 import designSystemSmall from "./wallpapers/design-system-800.avif";
 import tones from "./wallpapers/tones.json";
@@ -21,7 +21,7 @@ const FILES: Record<string, [StaticImageData, StaticImageData, StaticImageData]>
 };
 
 // As wide as the card, up to its widest.
-const SIZES = "(min-width: 1960px) 1786px, 92vw";
+const SIZES = "(min-width: 1280px) 1116px, 92vw";
 
 const wallpaperStyle = css({
   position: "absolute",
@@ -38,7 +38,7 @@ export function Wallpaper({ project, first }: { project: string; first: boolean 
     // eslint-disable-next-line @next/next/no-img-element -- already sized and compressed
     <img
       src={large.src}
-      srcSet={`${small.src} 800w, ${large.src} 1440w, ${huge.src} 2080w`}
+      srcSet={`${small.src} 800w, ${large.src} 1440w, ${huge.src} 2240w`}
       sizes={SIZES}
       alt=""
       fetchPriority={first ? "high" : "low"}
