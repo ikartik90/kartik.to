@@ -182,16 +182,23 @@ describe("LandingCards", () => {
     expect(onOpen).not.toHaveBeenCalled();
   });
 
-  it("draws each card's monitor and backlight before the prototype's code arrives, the first with a picture of its app and the rest veiled in the app's colour", () => {
+  it("draws each card's own wallpaper before the prototype's code arrives, the first with a picture of its app and the rest veiled in the app's colour", () => {
     render(<LandingCards paused={false} onOpen={() => {}} />);
     const covers = [...document.querySelectorAll("[data-cover]")];
     expect(covers).toHaveLength(3);
+    const wallpapers = covers.map((cover) => cover.querySelector("[data-wallpaper]")?.getAttribute("data-wallpaper"));
+    expect(wallpapers).toEqual(["design-system", "check-ins", "activation-and-retention"]);
     covers.forEach((cover, i) => {
-      expect(cover.querySelector("svg")).not.toBeNull();
-      expect(cover.querySelector("[data-backlight]")).not.toBeNull();
       expect(cover.querySelector("[data-app-still]") !== null).toBe(i === 0);
       expect(cover.querySelector("[data-app-veil]") !== null).toBe(i > 0);
     });
+  });
+
+  it("fetches the first card's wallpaper ahead of the page's other pictures, and the rest behind them", () => {
+    const page = document.createElement("div");
+    page.innerHTML = renderToString(<LandingCards paused={false} onOpen={() => {}} />);
+    const priorities = [...page.querySelectorAll("[data-wallpaper]")].map((node) => node.getAttribute("fetchpriority"));
+    expect(priorities).toEqual(["high", "low", "low"]);
   });
 
   it("builds the cards' apps one at a time, first to last, each once the one before it is shown, without waiting for the page to load", () => {

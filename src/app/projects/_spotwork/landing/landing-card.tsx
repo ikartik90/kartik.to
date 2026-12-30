@@ -12,11 +12,10 @@ import { cubicBezier } from "@/utils/eased-fade";
 import { AppVeil } from "../app-veil";
 import { useLiveApp } from "../use-live-app";
 import { AppStill } from "./app-still";
-import { Backlight } from "./backlight";
-import { Monitor } from "./monitor";
+import { Wallpaper } from "./wallpaper";
 
-// A project's card on the homepage, the live app playing the project's demo on a backlit monitor's screen, under its
-// words. A link to the project's address, which a plain click opens over the page instead.
+// A project's card on the homepage, the live app playing the project's demo in a window on the project's wallpaper, under
+// its words. A link to the project's address, which a plain click opens over the page instead.
 
 const carouselStyles = carousel();
 const slideOpening = pageOpening({ part: "step" });
@@ -197,6 +196,8 @@ const faceTextStyle = css({
   paddingInlineEnd: "calc(token(spacing.4xl) + token(spacing.xl))",
   paddingBlockEnd: "xl",
   gridArea: "1 / 1",
+  // Over the wallpaper below xl, where the words are first in order.
+  zIndex: 1,
   willChange: "transform",
   translate: "var(--ride-x) var(--ride-y)",
   transition: RIDE,
@@ -214,14 +215,11 @@ const faceTitleStyle = css({
 });
 const faceHeadingStyle = css({ textStyle: "subheading", color: "ink.title", textWrap: "balance" });
 
-// The monitor and its backlight covering the face from its top, the words on it, and the app's window on the monitor's
-// screen (monitor.tsx). Centred without a transform, which would cut the stand off the backlight. The words' row is as
-// tall as the bezel's offset or the words, so the monitor moves down only as far as it keeps them xl clear of the bezel.
-// Below xl, where the words would wrap over the screen, the monitor sits under them at the face's foot instead. The bezel's
-// top is monitor.tsx's 139.5 of its 1536 width, written out for Panda, which can't read it through an import.
-const BEZEL_OFFSET = "calc(var(--monitor-w) * 139.5 / 1536)";
+// The wallpaper covering the face, the words on it, and the app's window under them, as far from the card's foot as the
+// words are from its top. Where the words take more room than that leaves, they push the window down past the foot.
+// Below xl the face is as tall as its words and window need, with the window at its foot.
 const coverStyle = css({
-  "--monitor-w": "max(100cqw, 100cqh * 1536 / 1099)",
+  "--window-w": "86cqw",
   position: "absolute",
   inset: 0,
   containerType: "size",
@@ -229,33 +227,44 @@ const coverStyle = css({
   gridTemplateColumns: "minmax(0, 1fr)",
   alignContent: "start",
   pointerEvents: "none",
-  _before: { content: '""', gridArea: "1 / 1", height: BEZEL_OFFSET },
+  _before: {
+    content: '""',
+    gridArea: "1 / 1",
+    height: "calc(100cqh - var(--window-w) * 10 / 16 - token(spacing.4xl))",
+  },
   xlDown: {
+    "--window-w": "calc(100cqw - 2 * token(spacing.xl))",
+    // Clear of the edge the card is cut to at rest.
+    _hasCursor: { "--window-w": `calc(100cqw - 2 * (token(spacing.xl) + ${INSET_X}))` },
     position: "relative",
     display: "flex",
     flexDirection: "column",
     flexGrow: 1,
+    gap: "xl",
     containerType: "inline-size",
     _before: { display: "none" },
   },
 });
-const groundStyle = css({ position: "absolute", inset: 0 });
-const monitorStyle = css({
+const windowStyle = css({
   position: "relative",
   gridArea: "2 / 1",
-  marginBlockStart: `calc(-1 * ${BEZEL_OFFSET})`,
-  marginInlineStart: "calc(50cqw - var(--monitor-w) / 2)",
-  width: "var(--monitor-w)",
-  aspectRatio: "1536 / 1099",
-  xlDown: { "--monitor-w": "100cqw", marginBlockStart: "auto" },
-});
-const windowStyle = css({
-  position: "absolute",
-  insetInlineStart: "calc(100% * 179 / 1536)",
-  insetBlockStart: "calc(100% * 153 / 1099)",
-  width: "calc(100% * 1181 / 1536)",
+  justifySelf: "center",
+  width: "var(--window-w)",
   aspectRatio: "1440 / 900",
+  borderRadius: { base: "sm", md: "md", xl: "lg" },
   overflow: "clip",
+  boxShadow: [
+    "0 0 0 0.5px color-mix(in var(--mix-space), var(--colors-shadow-ink) 14%, transparent)",
+    "0 2px 6px color-mix(in var(--mix-space), var(--colors-shadow-ink) 8%, transparent)",
+    "0 24px 56px -12px color-mix(in var(--mix-space), var(--colors-shadow-ink) 32%, transparent)",
+  ].join(", "),
+  xlDown: {
+    alignSelf: "center",
+    flexShrink: 0,
+    marginBlockStart: "auto",
+    marginBlockEnd: "xl",
+    _hasCursor: { marginBlockEnd: `calc(token(spacing.xl) + ${INSET_Y})` },
+  },
 });
 
 const SHOWN_HOVER_DELAY = 100;
@@ -291,7 +300,7 @@ export function LandingCard({
   onOpen: () => void;
   onAppShown?: () => void;
 }) {
-  // The monitor and its backlight draw at once; the app on its screen comes in once it's `due`.
+  // The wallpaper draws at once; the app in its window comes in once it's `due`.
   const live = useLiveApp(due);
   const [drawn, setDrawn] = useState(false);
   const opening = useRef(false);
@@ -344,17 +353,14 @@ export function LandingCard({
         <span className={surfaceStyle} {...hover}>
           <span className={faceStyle}>
             <span className={coverStyle} data-cover="">
-              <span className={monitorStyle}>
-                <Backlight className={groundStyle} />
-                <Monitor />
-                <span className={windowStyle}>
-                  {live && due && <live.LiveDemo project={card.id} paused={paused} near onShown={onShown} />}
-                  {card.id === STILL_CARD ? (
-                    <AppStill shown={drawn} className={themeClassName} />
-                  ) : (
-                    <AppVeil shown={drawn} className={themeClassName} />
-                  )}
-                </span>
+              <Wallpaper project={card.id} first={card.id === STILL_CARD} />
+              <span className={windowStyle}>
+                {live && due && <live.LiveDemo project={card.id} paused={paused} near onShown={onShown} />}
+                {card.id === STILL_CARD ? (
+                  <AppStill shown={drawn} className={themeClassName} />
+                ) : (
+                  <AppVeil shown={drawn} className={themeClassName} />
+                )}
               </span>
               <span className={faceTextStyle} {...hover}>
                 <span className={faceTitleStyle} {...brand}>Spotwork • {card.title}</span>

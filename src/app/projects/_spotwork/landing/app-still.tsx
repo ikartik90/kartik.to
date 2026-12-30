@@ -13,8 +13,8 @@ import huge from "./stills/design-system-2080.avif";
 
 // Their widths by hand: the build can't read an AVIF's.
 const SRC_SET = [`${small.src} 640w`, `${medium.src} 1040w`, `${large.src} 1440w`, `${huge.src} 2080w`].join(", ");
-// The share of the window the monitor's screen takes, up to its widest.
-const SIZES = "(min-width: 1960px) 1373px, 70vw";
+// As wide as the card's app window, up to its widest.
+const SIZES = "(min-width: 1960px) 1536px, 80vw";
 const FADE_MS = 200;
 
 const stillStyle = css({

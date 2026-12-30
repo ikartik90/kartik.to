@@ -1,4 +1,4 @@
-// Bakes each homepage project's link preview: its card's face at rest, its live app on the monitor, filling 1200 × 630,
+// Bakes each homepage project's link preview: its card's face at rest, its live app on its wallpaper, filling 1200 × 630,
 // without its frame or icon.
 // Run against a dev server whenever a card's words or cover change:
 //   node scripts/bake-project-previews.ts [https://localhost:3000]
