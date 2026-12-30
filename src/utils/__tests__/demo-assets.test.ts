@@ -2,7 +2,7 @@
 import { describe, expect, it, beforeEach, vi } from "vitest";
 import {
   COMMON_DEMO_ASSETS,
-  LOGGER_DEMO_ASSETS,
+  CODE_DEMO_ASSETS,
   loadDemoAsset,
   resolveDemoAssets,
   __resetDemoAssetCache,
@@ -24,8 +24,8 @@ describe("resolveDemoAssets", () => {
 
   it("adds logger assets when a logger is configured", () => {
     const { fonts, images } = resolveDemoAssets({ logger: true });
-    const loggerFonts = LOGGER_DEMO_ASSETS.filter((a) => a.kind === "font");
-    const loggerImages = LOGGER_DEMO_ASSETS.filter((a) => a.kind === "image");
+    const loggerFonts = CODE_DEMO_ASSETS.filter((a) => a.kind === "font");
+    const loggerImages = CODE_DEMO_ASSETS.filter((a) => a.kind === "image");
 
     for (const font of loggerFonts) {
       expect(fonts.map((a) => a.id)).toContain(font.id);

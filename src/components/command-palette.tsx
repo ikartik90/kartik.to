@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Command } from "cmdk";
+import dynamic from "next/dynamic";
 import { css, cx } from "../../styled-system/css";
 import {
   commandGroup,
@@ -13,8 +14,8 @@ import {
   menuItem,
 } from "../../styled-system/recipes";
 import { Dialog } from "@/components/ui/dialog";
+import { withSiteStyles } from "@/utils/site-styles";
 import { Button } from "@/components/ui/button";
-import { ComponentInsertDialog } from "@/components/component-insert-dialog";
 import {
   ConfirmDialog,
   type ConfirmDialogProps,
@@ -55,6 +56,12 @@ import ReturnIcon from "@/assets/icons/return.svg";
 import ShaderIcon from "@/assets/icons/shader.svg";
 import QuoteIcon from "@/assets/icons/quote.svg";
 import ConsoleIcon from "@/assets/icons/console.svg";
+
+// The homepage editor's, fetched only there.
+const ComponentInsertDialog = dynamic(
+  () => withSiteStyles(import("@/components/component-insert-dialog")).then((module) => module.ComponentInsertDialog),
+  { ssr: false },
+);
 
 // Its margin is the panel's `cut`. The row is a sheet's grip: a browser would claim the drag as a scroll.
 const inputRowStyle = cx(

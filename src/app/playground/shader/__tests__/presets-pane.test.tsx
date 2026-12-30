@@ -34,8 +34,9 @@ vi.mock("@/components/shaders/shader-stage", () => ({
 
 // Signed in as the author by default.
 const mockUseSession = vi.fn();
-vi.mock("@/lib/auth/client", () => ({
-  authClient: { useSession: () => mockUseSession() },
+vi.mock("@/lib/auth/client", () => ({ authClient: {} }));
+vi.mock("@/hooks/use-is-admin", () => ({
+  useIsAdmin: () => !!mockUseSession().data?.user,
 }));
 
 const signedIn = () =>

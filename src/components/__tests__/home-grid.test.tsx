@@ -190,11 +190,11 @@ describe("HomeGrid", () => {
     expect(container.textContent).not.toMatch(/unpublish/i);
   });
 
-  it("mounts them once editing", () => {
+  it("mounts them once editing", async () => {
     const { container } = render(
       <HomeGrid cards={[post("a"), component("c1")]} editable />,
     );
-    expect(container.querySelector("dialog")).not.toBeNull();
+    await waitFor(() => expect(container.querySelector("dialog")).not.toBeNull());
   });
 
   it("makes cards unfollowable while editing", () => {
@@ -422,7 +422,7 @@ describe("HomeGrid — card properties", () => {
     expect(panel()).toBeNull();
 
     await user.click(customize()[1]);
-    expect(panel()).not.toBeNull();
+    await waitFor(() => expect(panel()).not.toBeNull());
     expect(logControl()).not.toBeNull();
   });
 
@@ -431,7 +431,7 @@ describe("HomeGrid — card properties", () => {
     render(<HomeGrid cards={[post("a")]} editable />);
 
     await user.click(customize()[0]);
-    expect(panel()).not.toBeNull();
+    await waitFor(() => expect(panel()).not.toBeNull());
     expect(logControl()).toBeNull();
   });
 

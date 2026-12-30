@@ -7,6 +7,7 @@ import { SiteHeading } from "@/components/site-heading";
 import { POST_CATEGORIES } from "@/data/post-categories";
 import type { PostCategory } from "@/domain/post";
 import { isAdmin } from "@/lib/auth/server";
+import { codeFont } from "@/lib/code-font";
 import { postMetadata } from "@/lib/post-metadata";
 import { findMovedPostPath, resolvePost } from "@/lib/posts";
 import { SITE_URL } from "@/lib/site-url";
@@ -41,7 +42,7 @@ export async function PostPage({
   return (
     <>
       <SiteHeading />
-      <main>
+      <main className={codeFont.variable}>
         <JsonLd data={postJsonLd(post, SITE_URL)} />
         <article>
           <ArticleIntro title={post.title} />

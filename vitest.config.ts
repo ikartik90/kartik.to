@@ -34,6 +34,8 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
+      // As the App Router's build resolves it; the Pages Router's keeps a component's ref to itself.
+      "next/dynamic": path.resolve(__dirname, "node_modules/next/dist/shared/lib/app-dynamic.js"),
     },
   },
 });

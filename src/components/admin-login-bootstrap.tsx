@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import { authClient } from "@/lib/auth/client";
 import { ADMIN_LOGIN_PENDING_KEY, adminLogin } from "@/utils/admin-login";
 
 declare global {
@@ -15,8 +14,9 @@ export function AdminLoginBootstrap() {
     const pending = sessionStorage.getItem(ADMIN_LOGIN_PENDING_KEY);
     if (pending) {
       sessionStorage.removeItem(ADMIN_LOGIN_PENDING_KEY);
-      authClient
-        .getSession()
+      // Fetched only on the way back from signing in.
+      import("@/lib/auth/client")
+        .then(({ authClient }) => authClient.getSession())
         .then(({ data }) => {
           if (data?.user) console.log("Login successful!");
         })

@@ -8,6 +8,7 @@ import { SiteHeading } from "@/components/site-heading";
 import { ABOUT_SLUG } from "@/data/page-slugs";
 import { ABOUT_TITLE } from "@/data/site";
 import { isAdmin } from "@/lib/auth/server";
+import { codeFont } from "@/lib/code-font";
 import { postMetadata } from "@/lib/post-metadata";
 import { resolvePost } from "@/lib/posts";
 import { SITE_URL } from "@/lib/site-url";
@@ -30,7 +31,7 @@ export default async function AboutPage() {
   return (
     <>
       <SiteHeading />
-      <main>
+      <main className={codeFont.variable}>
         <JsonLd data={postJsonLd(page, SITE_URL)} />
         <article>
           <ArticleIntro title={page.title} />

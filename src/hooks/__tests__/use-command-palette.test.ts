@@ -13,8 +13,9 @@ import { subscribeProjectSheet } from "@/utils/project-sheet-channel";
 import { PROJECT_CARDS } from "@/data/project-cards";
 
 const mockUseSession = vi.fn().mockReturnValue({ data: null });
-vi.mock("@/lib/auth/client", () => ({
-  authClient: { useSession: () => mockUseSession() },
+vi.mock("@/lib/auth/client", () => ({ authClient: {} }));
+vi.mock("@/hooks/use-is-admin", () => ({
+  useIsAdmin: () => !!mockUseSession().data?.user,
 }));
 
 const mockPathname = vi.fn<() => string>().mockReturnValue("/");

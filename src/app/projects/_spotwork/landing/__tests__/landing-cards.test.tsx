@@ -9,7 +9,6 @@ import { LandingCards } from "../landing-cards";
 // The prototype's code, arrived or not.
 let liveApp: { LiveDemo: (props: { onShown?: () => void }) => null } | undefined;
 vi.mock("../../use-live-app", () => ({ useLiveApp: () => liveApp, loadLiveApp: () => new Promise(() => {}) }));
-vi.mock("../backlight", () => ({ Backlight: () => <canvas data-testid="backlight" /> }));
 const entrance = vi.hoisted(() => ({ riseIn: vi.fn() }));
 vi.mock("../../opening", async (original) => ({ ...(await original<object>()), ...entrance }));
 
@@ -183,15 +182,16 @@ describe("LandingCards", () => {
     expect(onOpen).not.toHaveBeenCalled();
   });
 
-  it("draws each card's monitor and backlight before the prototype's code arrives, its window veiled in the app's colour", () => {
+  it("draws each card's monitor and backlight before the prototype's code arrives, the first with a picture of its app and the rest veiled in the app's colour", () => {
     render(<LandingCards paused={false} onOpen={() => {}} />);
     const covers = [...document.querySelectorAll("[data-cover]")];
     expect(covers).toHaveLength(3);
-    for (const cover of covers) {
+    covers.forEach((cover, i) => {
       expect(cover.querySelector("svg")).not.toBeNull();
-      expect(cover.querySelector("[data-testid=backlight]")).not.toBeNull();
-      expect(cover.querySelector("[data-app-veil]")).not.toBeNull();
-    }
+      expect(cover.querySelector("[data-backlight]")).not.toBeNull();
+      expect(cover.querySelector("[data-app-still]") !== null).toBe(i === 0);
+      expect(cover.querySelector("[data-app-veil]") !== null).toBe(i > 0);
+    });
   });
 
   it("builds the cards' apps one at a time, first to last, each once the one before it is shown, without waiting for the page to load", () => {
@@ -234,14 +234,27 @@ describe("LandingCards", () => {
     expect(firstFoldHeld()).toBe(false);
   });
 
-  it("fades each window's veil off once its app is shown", async () => {
+  it("has the first card's picture in the server's page, fetched ahead of the page's other pictures", () => {
+    const page = document.createElement("div");
+    page.innerHTML = renderToString(<LandingCards paused={false} onOpen={() => {}} />);
+    const stills = page.querySelectorAll("[data-app-still]");
+    expect(stills).toHaveLength(1);
+    expect(stills[0].closest("[data-sheet-card]")!.getAttribute("data-sheet-card")).toBe("design-system");
+    expect(stills[0].getAttribute("fetchpriority")).toBe("high");
+  });
+
+  it("fades each window's veil or picture off once its app is shown", async () => {
+    vi.useFakeTimers();
     const { rerender } = render(<LandingCards paused={false} onOpen={() => {}} />);
     liveApp = { LiveDemo: LiveDemo as never };
     rerender(<LandingCards paused={true} onOpen={() => {}} />);
-    expect(fades).toHaveLength(3);
-    expect(document.querySelectorAll("[data-app-veil]")).toHaveLength(3);
+    expect(fades).toHaveLength(2);
+    expect(document.querySelectorAll("[data-app-veil]")).toHaveLength(2);
+    expect(document.querySelectorAll("[data-app-still][data-lifted]")).toHaveLength(1);
     await act(async () => fades.forEach((end) => end()));
-    expect(document.querySelectorAll("[data-app-veil]")).toHaveLength(0);
+    act(() => void vi.runAllTimers());
+    expect(document.querySelectorAll("[data-app-veil], [data-app-still]")).toHaveLength(0);
+    vi.useRealTimers();
   });
 
   it("plays a card as hovered on a touch screen only while it's whole on screen, not once it's partly off", () => {

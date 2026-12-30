@@ -16,6 +16,7 @@ import { SITE_URL } from "@/lib/site-url";
 import { LOOK_SCRIPT } from "@/utils/look";
 import { PALETTE_INTENT_SCRIPT } from "@/utils/palette-intent";
 import { PROJECT_INTENT_SCRIPT } from "@/utils/project-intent";
+import { SHADER_STYLES_SCRIPT } from "@/utils/shader-styles";
 
 // Not preloaded: only the current look asks for it.
 const switzer = localFont({
@@ -25,10 +26,12 @@ const switzer = localFont({
   preload: false,
 });
 
+// Not preloaded: the pages that open on code preload their own (code-font.ts).
 const jetbrainsMono = localFont({
   src: "../../public/fonts/JetBrainsMono-Regular.woff2",
   variable: "--font-jetbrains-mono",
   display: "swap",
+  preload: false,
 });
 
 const overusedGrotesk = localFont({
@@ -89,6 +92,10 @@ export default function RootLayout({
         <script
           suppressHydrationWarning
           dangerouslySetInnerHTML={{ __html: LOOK_SCRIPT }}
+        />
+        <script
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: SHADER_STYLES_SCRIPT }}
         />
         {/* Records a ⌘K pressed before hydration; the palette collects it on mount. */}
         <script

@@ -5,6 +5,7 @@ import { SITE_PAGES } from "@/data/site-paths";
 vi.mock("../shader/shader-playground", () => ({ ShaderPlayground: () => null }));
 vi.mock("../calchemy/calchemy-playground", () => ({ CalchemyPlayground: () => null }));
 vi.mock("../icons/icons-playground", () => ({ IconsPlayground: () => null }));
+vi.mock("@/lib/code-font", () => ({ codeFont: { variable: "" } }));
 vi.mock("@/lib/icons", () => ({ listApprovedIconsWithSvg: vi.fn() }));
 
 import { metadata as shader } from "../shader/page";

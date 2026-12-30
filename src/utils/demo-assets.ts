@@ -15,7 +15,7 @@ export const COMMON_DEMO_ASSETS: DemoAsset[] = [
 ];
 
 /** The terminal art is a `next/image` warmed by its optimizer, so it is not preloaded here. */
-export const LOGGER_DEMO_ASSETS: DemoAsset[] = [
+export const CODE_DEMO_ASSETS: DemoAsset[] = [
   { id: "font-jetbrains-mono", kind: "font", cssVar: "--font-jetbrains-mono" },
 ];
 
@@ -44,7 +44,7 @@ export function resolveDemoAssets(entry: DemoAssetSource): ResolvedDemoAssets {
   };
 
   COMMON_DEMO_ASSETS.forEach(push);
-  if (entry.logger) LOGGER_DEMO_ASSETS.forEach(push);
+  if (entry.logger) CODE_DEMO_ASSETS.forEach(push);
   entry.assets?.forEach(push);
 
   return { fonts, images };

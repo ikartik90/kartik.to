@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import { cx } from "../../../../styled-system/css";
+import { useFirstFoldSettled } from "@/hooks/use-first-fold-settled";
+import { CODE_DEMO_ASSETS, loadDemoAsset } from "@/utils/demo-assets";
 import { subscribeProjectSheet } from "@/utils/project-sheet-channel";
 import { takeProjectIntent } from "@/utils/project-intent";
 import { LandingCards } from "./landing/landing-cards";
@@ -21,6 +23,11 @@ const VERSIONS: Record<string, string | undefined> = { "check-ins": "company", "
 export function SpotworkProjects({ id, project, base }: { id?: string; project?: string; base?: string }) {
   const overlay = useRef<OverlayHandle>(null);
   const { openId, open, switchTo, closed } = useProjectAddress(project, overlay, base);
+  // The overlay's stories hold code: its face arriving as one opens would lay the whole page out again.
+  const faceDue = useFirstFoldSettled() || openId !== null;
+  useEffect(() => {
+    if (faceDue) CODE_DEMO_ASSETS.forEach((asset) => void loadDemoAsset(asset));
+  }, [faceDue]);
   // The command palette's projects open here while the page is on screen, rather than loading it again.
   useEffect(() => subscribeProjectSheet((to) => !openId && open(to)));
   // A card pressed before the page was live, which the head script held.

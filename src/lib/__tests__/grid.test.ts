@@ -22,6 +22,11 @@ vi.mock("@/lib/icons", () => ({
   listApprovedIconsWithSvg: () => mockApprovedIcons(),
 }));
 
+// The demos' code: imported by the server, it would all be in the page's first load.
+vi.mock("@/components/demo/registry", () => {
+  throw new Error("the grid reads the demos' catalog, not their code");
+});
+
 import {
   getGridCards,
   getGridCoverIcons,

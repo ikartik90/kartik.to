@@ -85,3 +85,20 @@ describe("loadSiteStyles", () => {
     expect(await settled(ready)).toBe(true);
   });
 });
+
+describe("withSiteStyles", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("holds a module back until the whole stylesheet is in", async () => {
+    vi.stubEnv("SITE_STYLES_HREF", HREF);
+    const { withSiteStyles } = await import("../site-styles");
+    const loaded = vi.fn();
+    void withSiteStyles(Promise.resolve("module")).then(loaded);
+    expect(await settled(Promise.resolve())).toBe(true);
+    expect(loaded).not.toHaveBeenCalled();
+    downloaded();
+    await vi.waitFor(() => expect(link()).not.toBeNull());
+    link().dispatchEvent(new Event("load"));
+    await vi.waitFor(() => expect(loaded).toHaveBeenCalledWith("module"));
+  });
+});

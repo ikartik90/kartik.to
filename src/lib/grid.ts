@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import { getDemoComponent } from "@/components/demo/registry";
+import { getDemoDetails } from "@/components/demo/catalog";
 import { orderGridItems } from "@/utils/grid-order";
 import { parsePost } from "@/lib/posts";
 import { listingDate } from "@/utils/listing-date";
@@ -104,7 +104,7 @@ export async function getGridCards(): Promise<GridCard[]> {
 
   const componentCards: GridComponentCard[] = components.flatMap((row) => {
     // A demo gone from the registry is dropped; its row survives.
-    const entry = getDemoComponent(row.componentId);
+    const entry = getDemoDetails(row.componentId);
     if (!entry) return [];
     return [
       {

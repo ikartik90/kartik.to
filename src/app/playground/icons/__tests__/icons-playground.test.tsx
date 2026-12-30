@@ -28,8 +28,9 @@ vi.mock("@/app/actions/icon-set", () => ({
 }));
 
 const mockUseSession = vi.fn().mockReturnValue({ data: null });
-vi.mock("@/lib/auth/client", () => ({
-  authClient: { useSession: () => mockUseSession() },
+vi.mock("@/lib/auth/client", () => ({ authClient: {} }));
+vi.mock("@/hooks/use-is-admin", () => ({
+  useIsAdmin: () => !!mockUseSession().data?.user,
 }));
 
 vi.mock("next/navigation", () => ({

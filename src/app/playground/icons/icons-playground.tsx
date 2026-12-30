@@ -8,6 +8,8 @@ import TrashIcon from "@/assets/icons/trash.svg";
 import { isBottomSheetLayout } from "@/data/media-queries";
 import { useTrickleProgress } from "@/hooks/use-demo-loader";
 import { useIsAdmin } from "@/hooks/use-is-admin";
+// In the page's own code, for `useIsAdmin` to have at once.
+import "@/lib/auth/client";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { PlaygroundChrome } from "@/components/playground-chrome";
 import { ScrimBlur } from "@/components/scrim-blur";
@@ -205,7 +207,7 @@ export interface IconsPlaygroundProps {
 }
 
 export function IconsPlayground({ prerendered = [] }: IconsPlaygroundProps) {
-  const isAdmin = useIsAdmin();
+  const isAdmin = useIsAdmin({ now: true });
   const library = useIconLibrary(prerendered);
 
   const [settings, setSettings] = useState<IconViewSettings>(DEFAULT_ICON_SETTINGS);

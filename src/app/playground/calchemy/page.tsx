@@ -1,6 +1,7 @@
 import "./page.styles.css";
 import type { Metadata } from "next";
 import { SITE_PAGES } from "@/data/site-paths";
+import { codeFont } from "@/lib/code-font";
 import { CalchemyPlayground } from "./calchemy-playground";
 
 export const metadata: Metadata = {
@@ -9,5 +10,9 @@ export const metadata: Metadata = {
 };
 
 export default function CalchemyPlaygroundPage() {
-  return <CalchemyPlayground />;
+  return (
+    <div className={codeFont.variable} style={{ display: "contents" }}>
+      <CalchemyPlayground />
+    </div>
+  );
 }

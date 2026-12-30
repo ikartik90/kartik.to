@@ -10,6 +10,8 @@ import {
 import { css, cx } from "../../../../styled-system/css";
 import { propertiesPanel, toolbar } from "../../../../styled-system/recipes";
 import { useIsAdmin } from "@/hooks/use-is-admin";
+// In the page's own code, for `useIsAdmin` to have at once.
+import "@/lib/auth/client";
 import { usePropertiesPanelInset } from "@/hooks/use-properties-panel-inset";
 import { useSheetDrag } from "@/hooks/use-sheet-drag";
 import { isBottomSheetLayout } from "@/data/media-queries";
@@ -268,7 +270,7 @@ export function ShaderPlayground({ preset }: { preset?: OpenedShaderPreset }) {
 
   const spec = SHADER_SPECS[shaderId];
 
-  const isAdmin = useIsAdmin();
+  const isAdmin = useIsAdmin({ now: true });
 
   /** The reset slot offers Delete once there is nothing to reset: a saved, clean draft. */
   const canDelete = isAdmin && savedShaderPresetId !== null && !isDirty;

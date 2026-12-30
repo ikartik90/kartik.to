@@ -11,6 +11,7 @@ import { isPlainClick } from "@/utils/plain-click";
 import { cubicBezier } from "@/utils/eased-fade";
 import { AppVeil } from "../app-veil";
 import { useLiveApp } from "../use-live-app";
+import { AppStill } from "./app-still";
 import { Backlight } from "./backlight";
 import { Monitor } from "./monitor";
 
@@ -258,6 +259,8 @@ const windowStyle = css({
 });
 
 const SHOWN_HOVER_DELAY = 100;
+// The first card, which has a picture of its app to show before the app is there.
+const STILL_CARD = "design-system";
 
 /**
  * `shown`, on a screen without a cursor: whether the card is whole on screen, so it plays as if hovered while it stays
@@ -346,7 +349,11 @@ export function LandingCard({
                 <Monitor />
                 <span className={windowStyle}>
                   {live && due && <live.LiveDemo project={card.id} paused={paused} near onShown={onShown} />}
-                  <AppVeil shown={drawn} className={themeClassName} />
+                  {card.id === STILL_CARD ? (
+                    <AppStill shown={drawn} className={themeClassName} />
+                  ) : (
+                    <AppVeil shown={drawn} className={themeClassName} />
+                  )}
                 </span>
               </span>
               <span className={faceTextStyle} {...hover}>

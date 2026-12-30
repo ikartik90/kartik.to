@@ -18,9 +18,15 @@ import { saveGridLayout } from "@/app/actions/grid";
 
 const mockUseSession = vi.fn().mockReturnValue({ data: null });
 
-vi.mock("@/lib/auth/client", () => ({
-  authClient: { useSession: () => mockUseSession() },
-}));
+vi.mock("@/lib/auth/client", () => ({ authClient: {} }));
+vi.mock("@/hooks/use-is-admin", async () => {
+  const { useSyncExternalStore } = await import("react");
+  return {
+    // False on the server, as the hook itself is.
+    useIsAdmin: () =>
+      useSyncExternalStore(() => () => {}, () => !!mockUseSession().data?.user, () => false),
+  };
+});
 
 // `push` is one stable spy, so a test can assert where a command sent the router.
 const mockPathname = vi.fn().mockReturnValue("/");

@@ -9,6 +9,8 @@ import {
 } from "@/app/actions/shader-preset";
 import { UnsavedDot } from "@/components/unsaved-dot";
 import { useIsAdmin } from "@/hooks/use-is-admin";
+// In the page's own code, for `useIsAdmin` to have at once.
+import "@/lib/auth/client";
 import {
   NEW_SHADER_PRESET_KEY,
   unsavedShaderPresetKeys,
@@ -134,7 +136,7 @@ export function PresetsPane({ onSettled }: PresetsPaneProps = {}) {
   const isDirty = useShaderPresetDraftStore((draft) => draft.isDirty);
   const buffers = useShaderPresetDraftStore((draft) => draft.buffers);
   const openNewDraft = useShaderPresetDraftStore((draft) => draft.openNewDraft);
-  const isAdmin = useIsAdmin();
+  const isAdmin = useIsAdmin({ now: true });
   const unsaved = new Set(
     isAdmin
       ? unsavedShaderPresetKeys({ buffers, isDirty, shaderPresetId })

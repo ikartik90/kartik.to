@@ -37,6 +37,9 @@ const style = (
   },
 });
 
+// `--font-code` where the page preloads it (code-font.ts).
+const CODE_FONT = "var(--font-code, {fonts.mono})";
+
 export const textStyles = defineTextStyles({
   title: style("title", { tracking: "-1.5%" }),
   subheadingLarge: style("subheadingLarge"),
@@ -51,13 +54,13 @@ export const textStyles = defineTextStyles({
   fineprint: style("fineprint", { tracking: "0.5%" }),
   inlineCode: {
     value: {
-      fontFamily: "{fonts.mono}",
+      fontFamily: CODE_FONT,
       fontSize: "0.875em",
     },
   },
   code: {
     value: {
-      fontFamily: "{fonts.mono}",
+      fontFamily: CODE_FONT,
       fontSize: {
         base: fontSize(TYPE_SIZES.code),
         _newline: fontSize(NEWLINE_TYPE_SIZES.code),

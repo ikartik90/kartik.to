@@ -9,19 +9,15 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
+import dynamic from "next/dynamic";
 import { css } from "../../styled-system/css";
-import {
-  CardPropertiesPanel,
-} from "@/components/card-properties-panel";
-import { ComponentInsertDialog } from "@/components/component-insert-dialog";
-import { ConfirmDialog } from "@/components/confirm-dialog";
 import { DemoComponent } from "@/components/demo-component";
 import { DemoFrame } from "@/components/demo-frame";
 import { GridItem } from "@/components/grid-item";
-import { ImageInsertDialog } from "@/components/image-insert-dialog";
 import { LinkCard } from "@/components/link-card";
 import { type PropertiesPanelHandle } from "@/components/ui/properties-panel";
 import { getDemoComponent, pendingInsertFor } from "@/components/demo/registry";
+import { withSiteStyles } from "@/utils/site-styles";
 import { listingColumnsFor } from "@/utils/listing-columns";
 import { useGridDraftStore } from "@/store/grid-draft";
 import { applyGridDraft } from "@/utils/grid-draft";
@@ -33,6 +29,24 @@ import type { ImageInsertPayload } from "@/hooks/use-image-insert";
 import type { MediaNode } from "@/domain/nodes";
 import type { GridCard } from "@/lib/grid";
 import UnpublishIcon from "@/assets/icons/unpublish.svg";
+
+// The editor's own, fetched only once it is editing.
+const CardPropertiesPanel = dynamic(
+  () => withSiteStyles(import("@/components/card-properties-panel")).then((module) => module.CardPropertiesPanel),
+  { ssr: false },
+);
+const ComponentInsertDialog = dynamic(
+  () => withSiteStyles(import("@/components/component-insert-dialog")).then((module) => module.ComponentInsertDialog),
+  { ssr: false },
+);
+const ConfirmDialog = dynamic(
+  () => withSiteStyles(import("@/components/confirm-dialog")).then((module) => module.ConfirmDialog),
+  { ssr: false },
+);
+const ImageInsertDialog = dynamic(
+  () => withSiteStyles(import("@/components/image-insert-dialog")).then((module) => module.ImageInsertDialog),
+  { ssr: false },
+);
 
 const containerStyle = css({
   containerType: "inline-size",

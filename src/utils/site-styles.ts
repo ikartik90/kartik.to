@@ -25,3 +25,9 @@ export function loadSiteStyles(href = process.env.SITE_STYLES_HREF): Promise<voi
     .then(() => added(href));
   return loading;
 }
+
+/** A module fetched on demand with the whole stylesheet: the page's own holds only what the page imports outright. */
+export async function withSiteStyles<T>(module: Promise<T>): Promise<T> {
+  const [loaded] = await Promise.all([module, loadSiteStyles()]);
+  return loaded;
+}
