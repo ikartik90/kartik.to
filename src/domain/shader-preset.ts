@@ -367,6 +367,14 @@ export interface ShownShaderPreset extends ShaderPresetContent {
   name: string;
 }
 
+/** Marks a wallpaper kept in code, which has no row to save over, publish or delete. No cuid starts with it. */
+const BUILT_IN_PREFIX = "look-";
+
+export const builtInPresetId = (id: string) => `${BUILT_IN_PREFIX}${id}`;
+
+export const isBuiltInPreset = (id: string | null) =>
+  id !== null && id.startsWith(BUILT_IN_PREFIX);
+
 export function shaderPresetName(preset: {
   title?: string | null;
   untitledIndex?: number | null;

@@ -18,6 +18,7 @@ import {
   shaderPresetContentFor,
   shaderParamsFor,
 } from "@/domain/shader-preset";
+import { DITHER_FIELD_PRESETS } from "@/data/dither-field-looks";
 import { BOTTOM_SHEET_QUERY } from "@/data/media-queries";
 
 // Every shader ends in a `ShaderMount`, which needs the WebGL jsdom lacks.
@@ -42,6 +43,8 @@ vi.mock("@/components/shaders/pixel-comets", () => ({
     <div data-testid="stage" data-colors={colors.join(",")} />
   ),
 }));
+
+vi.mock("@/components/shaders/dither-field", () => ({ DitherField: () => null }));
 
 // The actions import `@/lib/env`, which throws without DATABASE_URL. Signed out by default.
 vi.mock("@/app/actions/shader-preset", () => ({
@@ -880,11 +883,11 @@ describe("ShaderPlayground presets", () => {
 
   const strip = () => screen.queryByRole("group", { name: "Presets" });
 
-  it("shows a visitor with nothing published no strip at all", async () => {
+  it("shows a visitor the wallpapers kept in code when nothing is published", async () => {
     await renderReady();
 
     await waitFor(() => expect(getShaderPresets).toHaveBeenCalled());
-    expect(strip()).toBeNull();
+    expect(within(strip()!).getAllByRole("button")).toHaveLength(DITHER_FIELD_PRESETS.length);
   });
 
   it("gives the author theirs, in the canvas", async () => {
@@ -905,14 +908,7 @@ describe("ShaderPlayground presets", () => {
   });
 
   // jsdom applies no `:has()` styles, so this asserts the attribute the page reads.
-  it("marks the strip so the page can reserve its band, and only then", async () => {
-    const { container } = await renderReady();
-    const main = () => container.querySelector("main");
-
-    await waitFor(() => expect(getShaderPresets).toHaveBeenCalled());
-    expect(main()?.querySelector("[data-presets]")).toBeNull();
-
-    cleanup();
+  it("marks the strip so the page can reserve its band", async () => {
     signedIn();
     const signedInRender = await renderReady();
 
@@ -1086,5 +1082,35 @@ describe("ShaderPlayground ground", () => {
 
     const colors = useShaderPresetDraftStore.getState().settings.colors;
     expect(colors[0]).toEqual({ light: "#AAAAAAFF", dark: "#999999FF" });
+  });
+});
+
+describe("ShaderPlayground on a wallpaper kept in code", () => {
+  afterEach(() => {
+    cleanup();
+    signedOut();
+    useShaderPresetDraftStore.getState().reset();
+  });
+
+  const open = async () => {
+    signedIn();
+    render(<ShaderPlayground preset={{ ...DITHER_FIELD_PRESETS[0], title: DITHER_FIELD_PRESETS[0].title ?? null }} />);
+    await screen.findByRole("complementary", { name: "Preset properties" });
+  };
+
+  it("offers no Publish or Delete, as there is no row to change", async () => {
+    await open();
+    expect(screen.queryByRole("button", { name: "Publish" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Unpublish" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Delete preset" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Reset" })).toBeTruthy();
+  });
+
+  it("picks its shape from a list, the options being too many to sit side by side", async () => {
+    const user = userEvent.setup();
+    await open();
+    await user.click(within(screen.getByRole("group", { name: "Shape" })).getByRole("button", { name: /Shape/ }));
+    await user.click(await screen.findByRole("option", { name: "Rings" }));
+    expect(useShaderPresetDraftStore.getState().settings.params.shape).toBe("rings");
   });
 });

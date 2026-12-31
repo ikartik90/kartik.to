@@ -145,6 +145,16 @@ describe("PresetsPane", () => {
     expect(tiles()).toEqual(["New preset", "Newest", "Middle", "Oldest"]);
   });
 
+  it("shows the wallpapers kept in code ahead of the saved ones, but opens a visitor on a saved one", async () => {
+    signedOut();
+    (getShaderPresets as Mock).mockResolvedValue([preset("a", "Dusk", ["#FFFFFFFF"])]);
+    render(<PresetsPane builtIn={[preset("look-tide", "Tide", ["#000000FF"])]} />);
+
+    await screen.findByRole("button", { name: "Dusk" });
+    expect(tiles()).toEqual(["Tide", "Dusk"]);
+    await waitFor(() => expect(useShaderPresetDraftStore.getState().shaderPresetId).toBe("a"));
+  });
+
   it("names an untitled preset the way the palette names an untitled draft", async () => {
     (getShaderPresets as Mock).mockResolvedValue([preset("a", null, ["#FFFFFFFF"])]);
     render(<PresetsPane />);

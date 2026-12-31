@@ -3,6 +3,7 @@ import {
   ROTATION_MIN,
   ROTATION_STEP,
 } from "@/utils/rotation";
+import type { DemoFrameAspectRatio } from "@/utils/demo-frame-sizing";
 
 /** ±90°, not rotation's ±180: phase is a distance along a track that doesn't wrap. */
 export const PHASE_MIN = -90;
@@ -12,7 +13,7 @@ export const PHASE_STEP = 15;
 /** Step for Origin and Travel; the stored-value migration rounds onto it too. */
 export const FRAME_DISTANCE_STEP = 0.1;
 
-export type ShaderId = "cosmicTrack" | "pixelComets" | "prismFold";
+export type ShaderId = "cosmicTrack" | "pixelComets" | "prismFold" | "ditherField";
 
 /** Sidebar group; omitted, the control stays with the shader's own parameters. */
 export type ControlGroup =
@@ -21,7 +22,8 @@ export type ControlGroup =
   | "glow"
   | "grid"
   | "motion"
-  | "ramp";
+  | "ramp"
+  | "shape";
 
 export interface SliderSpec {
   kind: "slider";
@@ -118,6 +120,8 @@ export interface ShaderSpec {
   maxColors: number;
   hasColorBack: boolean;
   extraColors: ExtraColorSpec[];
+  /** The box the playground previews it in: its shape and its long edge in CSS px. Omitted, the square. */
+  preview?: { aspect: DemoFrameAspectRatio; px: number };
   controls: ControlSpec[];
   defaults: ShaderDefaults;
 }
@@ -290,6 +294,92 @@ export const SHADER_SPECS: Record<ShaderId, ShaderSpec> = {
     defaults: {
       colors: ["#E6DBD9", "#B3C9C5", "#74B3D5", "#D0ABF0", "#A47AF0", "#6F95EA"],
       params: { speed: 1 },
+    },
+  },
+  ditherField: {
+    id: "ditherField",
+    label: "Dither Field",
+    ownLabel: "Waves",
+    colorsLabel: "Ramp",
+    // Must match DITHER_FIELD_MAX_COLORS in dither-field-uniforms (tested).
+    maxColors: 6,
+    hasColorBack: false,
+    extraColors: [
+      { key: "colorLight", label: "Light", value: "#FFFFFFFF" },
+      { key: "colorTop", label: "Top", value: "#8ABDFFFF" },
+      { key: "colorShape", label: "Shape", value: "#FFC98FFF" },
+    ],
+    preview: { aspect: "3/2", px: 1116 },
+    controls: [
+      // Must stay within DITHER_FIELD_MAX_WAVES (tested).
+      { kind: "slider", key: "waves", label: "Count", min: 0, max: 10, step: 1, value: 4 },
+      // Lengths are % of the frame.
+      { kind: "slider", key: "waveTop", label: "Top", min: 0, max: 120, step: 1, value: 40 },
+      { kind: "slider", key: "waveGap", label: "Gap", min: 0, max: 40, step: 0.5, value: 16 },
+      { kind: "slider", key: "swell", label: "Swell", min: 0, max: 30, step: 0.5, value: 6 },
+      { kind: "slider", key: "frequency", label: "Frequency", min: 0.1, max: 3, step: 0.1, value: 1 },
+      { kind: "slider", key: "bowl", label: "Bowl", min: -60, max: 60, step: 1, value: 20 },
+      { kind: "slider", key: "slant", label: "Slant", min: -80, max: 80, step: 1, value: 0 },
+      { kind: "slider", key: "cross", label: "Cross", min: -80, max: 80, step: 1, value: 0 },
+      { kind: "slider", key: "puff", label: "Puff", min: 0, max: 40, step: 1, value: 0 },
+      { kind: "slider", key: "shade", label: "Shade", min: 0, max: 1, step: 0.1, value: 0.9 },
+      { kind: "slider", key: "depth", label: "Depth", min: 1, max: 80, step: 1, value: 25 },
+      { kind: "slider", key: "softness", label: "Softness", min: 0, max: 20, step: 0.1, value: 2 },
+      { kind: "slider", key: "ruffle", label: "Ruffle", min: 0, max: 1, step: 0.1, value: 0.2 },
+      { kind: "slider", key: "seed", label: "Arrangement", min: 0, max: 50, step: 1, value: 0 },
+      // Options must match DITHER_FIELD_SHAPES and DITHER_FIELD_GRIDS (tested).
+      {
+        kind: "select",
+        key: "shape",
+        label: "Shape",
+        group: "shape",
+        options: [
+          { value: "none", label: "None" },
+          { value: "sun", label: "Sun" },
+          { value: "curl", label: "Curl" },
+          { value: "leaves", label: "Leaves" },
+          { value: "veil", label: "Veil" },
+          { value: "rings", label: "Rings" },
+        ],
+        value: "none",
+      },
+      { kind: "slider", key: "shapeX", label: "X", group: "shape", min: -20, max: 120, step: 1, value: 100 },
+      { kind: "slider", key: "shapeY", label: "Y", group: "shape", min: -20, max: 120, step: 1, value: 50 },
+      { kind: "slider", key: "shapeSize", label: "Size", group: "shape", min: 1, max: 120, step: 1, value: 50 },
+      { kind: "slider", key: "shapeTurn", label: "Turn", group: "shape", min: -180, max: 180, step: 1, value: 0 },
+      { kind: "slider", key: "shapeShade", label: "Shade", group: "shape", min: 0, max: 1, step: 0.1, value: 0.7 },
+      { kind: "slider", key: "shapeSoftness", label: "Softness", group: "shape", min: 0, max: 1, step: 0.1, value: 0.3 },
+      { kind: "slider", key: "shapeTint", label: "Own Colour", group: "shape", min: 0, max: 1, step: 0.1, value: 1 },
+      { kind: "slider", key: "colorAngle", label: "Angle", group: "ramp", min: -180, max: 180, step: 1, value: 0 },
+      { kind: "slider", key: "colorShift", label: "Shift", group: "ramp", min: -1, max: 1, step: 0.1, value: 0 },
+      { kind: "slider", key: "colorBlend", label: "Blend", group: "ramp", min: 0, max: 1, step: 0.1, value: 1 },
+      {
+        kind: "select",
+        key: "grid",
+        label: "Grid",
+        group: "grid",
+        options: [
+          { value: "none", label: "None" },
+          { value: "points", label: "Points" },
+          { value: "lines", label: "Lines" },
+          { value: "panes", label: "Panes" },
+        ],
+        value: "none",
+      },
+      // In dither cells.
+      { kind: "slider", key: "gridSize", label: "Size", group: "grid", min: 2, max: 60, step: 1, value: 18 },
+      { kind: "slider", key: "gridStrength", label: "Strength", group: "grid", min: 0, max: 1, step: 0.1, value: 0.5 },
+      // CSS px.
+      { kind: "slider", key: "ditherSize", label: "Dither Size", group: "dither", min: 1, max: 8, step: 1, value: 2 },
+      { kind: "slider", key: "tones", label: "Tones", group: "dither", min: 2, max: 8, step: 1, value: 3 },
+      { kind: "slider", key: "clearTop", label: "Clear Top", group: "dither", min: 0, max: 60, step: 1, value: 12 },
+      { kind: "slider", key: "fadeTop", label: "Fade Top", group: "dither", min: 0, max: 100, step: 1, value: 45 },
+      ...FRAMING_CONTROLS,
+      ...MOTION_CONTROLS,
+    ],
+    defaults: {
+      colors: ["#8DB8FF", "#CDB6FB", "#FFB4C8"],
+      params: { speed: 0.6, waveTop: 58, waveGap: 11, depth: 22, softness: 1, bowl: 18, shade: 1 },
     },
   },
 };

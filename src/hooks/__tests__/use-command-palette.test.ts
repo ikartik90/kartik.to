@@ -519,6 +519,26 @@ describe("useCommandPalette", () => {
       );
     });
 
+    it("saves a wallpaper kept in code as a new preset, there being no row to update", async () => {
+      const { createShaderPreset, saveShaderPreset } = await import(
+        "@/app/actions/shader-preset"
+      );
+      const content = {
+        title: "Aurora",
+        shaderId: "cosmicTrack" as const,
+        settings: useShaderPresetDraftStore.getState().settings,
+        publishedAt: null,
+      };
+      useShaderPresetDraftStore.getState().load({ id: "look-aurora", ...content });
+      (createShaderPreset as Mock).mockResolvedValue({ id: "preset-10", ...content });
+
+      const { result } = renderHook(() => useCommandPalette(close));
+      await act(() => result.current.handleSaveChanges());
+
+      expect(createShaderPreset).toHaveBeenCalledOnce();
+      expect(saveShaderPreset).not.toHaveBeenCalled();
+    });
+
     it("updates the preset the draft was opened on", async () => {
       const { createShaderPreset, saveShaderPreset } = await import(
         "@/app/actions/shader-preset"

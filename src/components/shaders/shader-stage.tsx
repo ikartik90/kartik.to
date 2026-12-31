@@ -1,11 +1,19 @@
 "use client";
 
 import type { ComponentProps } from "react";
+import dynamic from "next/dynamic";
 import { css } from "../../../styled-system/css";
 import { CosmicTrack } from "./cosmic-track";
 import { PixelComets } from "./pixel-comets";
 import { PrismFold } from "./prism-fold";
+import type { DitherFieldProps } from "./dither-field";
 import type { Params, ShaderSpec } from "@/data/shader-specs";
+
+// Fetched when first drawn: every homepage visit loads this file.
+const DitherField = dynamic<DitherFieldProps>(
+  () => import("./dither-field").then((mod) => mod.DitherField),
+  { ssr: false },
+);
 
 export const MAX_PIXELS = 1280 * 1280;
 
@@ -55,5 +63,7 @@ export function ShaderStage({
       return <PixelComets {...(props as ComponentProps<typeof PixelComets>)} />;
     case "prismFold":
       return <PrismFold {...(props as ComponentProps<typeof PrismFold>)} />;
+    case "ditherField":
+      return <DitherField {...(props as DitherFieldProps)} />;
   }
 }

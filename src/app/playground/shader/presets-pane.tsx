@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { css } from "../../../../styled-system/css";
 import { menuIcon } from "../../../../styled-system/recipes";
 import {
@@ -127,9 +127,13 @@ function adoptPreset(preset: Preset, committed = false) {
 export interface PresetsPaneProps {
   /** Fired once the draft holds its final preset, not when the fetch returns. */
   onSettled?: () => void;
+  /** Wallpapers kept in code, shown ahead of the saved ones. */
+  builtIn?: Preset[];
 }
 
-export function PresetsPane({ onSettled }: PresetsPaneProps = {}) {
+const NONE: Preset[] = [];
+
+export function PresetsPane({ onSettled, builtIn = NONE }: PresetsPaneProps = {}) {
   const shaderPresetId = useShaderPresetDraftStore(
     (draft) => draft.shaderPresetId,
   );
@@ -224,7 +228,9 @@ export function PresetsPane({ onSettled }: PresetsPaneProps = {}) {
     window.history.replaceState(null, "", "/playground/shader");
   }
 
-  if (!isAdmin && presets.length === 0) return null;
+  const shown = useMemo(() => [...builtIn, ...presets], [builtIn, presets]);
+
+  if (!isAdmin && shown.length === 0) return null;
 
   return (
     <>
@@ -265,7 +271,7 @@ export function PresetsPane({ onSettled }: PresetsPaneProps = {}) {
             </div>
           )}
 
-          {presets.map((preset) => {
+          {shown.map((preset) => {
             const picture = thumbnails[thumbnailKey(preset)];
             return (
               <div className={tileSlotStyle} key={preset.id}>
@@ -300,7 +306,7 @@ export function PresetsPane({ onSettled }: PresetsPaneProps = {}) {
       </div>
 
       <ShaderPresetThumbnails
-        presets={presets}
+        presets={shown}
         onCaptured={(key, url) =>
           setThumbnails((was) => ({ ...was, [key]: url }))
         }

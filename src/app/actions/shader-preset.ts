@@ -60,6 +60,16 @@ export async function getShaderPreset(
   return parseShaderPreset(row);
 }
 
+/**
+ * Previews write to the live site's database, and a site that doesn't know a shader fails to read any preset once one
+ * uses it. Remove once Dither Field is live.
+ */
+function refuseUnreleasedShader(shaderId: ShaderId) {
+  if (shaderId === "ditherField" && process.env.VERCEL_ENV !== "production") {
+    throw new Error("Dither Field presets can't be saved until the live site has the shader.");
+  }
+}
+
 export async function createShaderPreset({
   title,
   shaderId,
@@ -70,6 +80,7 @@ export async function createShaderPreset({
   settings: unknown;
 }): Promise<ShaderPreset & ShaderPresetContent> {
   await requireAdmin();
+  refuseUnreleasedShader(shaderId);
   const content = ShaderPresetContentSchema.parse({ shaderId, settings });
 
   let untitledIndex: number | null = null;
@@ -103,6 +114,7 @@ export async function saveShaderPreset({
   settings: unknown;
 }): Promise<ShaderPreset & ShaderPresetContent> {
   await requireAdmin();
+  refuseUnreleasedShader(shaderId);
   const content = ShaderPresetContentSchema.parse({ shaderId, settings });
 
   const row = await prisma.shaderPreset.update({

@@ -29,6 +29,7 @@ import { Field } from "@/components/ui/input/field";
 import { Slider } from "@/components/ui/input/slider";
 import { Switch } from "@/components/ui/input/switch";
 import { ColorSwatchGrid } from "@/components/ui/input/color-swatch-grid";
+import { Combobox } from "@/components/ui/input/combobox";
 import { SegmentedControl } from "@/components/ui/input/segmented-control";
 import { ToggleBar } from "@/components/ui/input/toggle-bar";
 import { OptionList } from "@/components/ui/input/option-list";
@@ -53,16 +54,17 @@ import {
 import {
   DEFAULT_SHADER_PRESET_ASPECT,
   framingFor,
+  isBuiltInPreset,
   paletteFor,
   SHADER_PRESET_PREVIEW_PX,
   shaderParamsFor,
   type ShaderPresetSettings,
   type ThemedColor,
 } from "@/domain/shader-preset";
+import { DITHER_FIELD_PRESETS } from "@/data/dither-field-looks";
 import { ASPECT_RATIOS } from "@/utils/demo-frame-sizing";
 
 const PREVIEW_ASPECT = DEFAULT_SHADER_PRESET_ASPECT;
-const PREVIEW_RATIO = ASPECT_RATIOS[PREVIEW_ASPECT];
 
 // `padding: none` overrides the site's padding on `main`. The panel's width is not reserved
 // here: `usePropertiesPanelInset` already insets the body.
@@ -199,6 +201,9 @@ const panelEntranceStyle = css({
   animationFillMode: "backwards",
 });
 
+/** More options than this no longer fit side by side in the panel. */
+const SEGMENTS_MAX = 3;
+
 /** The `propertiesPanel` recipe, not the component: its outside-press dismiss would close on the first click. */
 const panel = propertiesPanel({ surface: "canvas" });
 
@@ -269,11 +274,14 @@ export function ShaderPlayground({ preset }: { preset?: OpenedShaderPreset }) {
   const trickle = useTrickleProgress(!ready);
 
   const spec = SHADER_SPECS[shaderId];
+  const preview = spec.preview ?? { aspect: PREVIEW_ASPECT, px: SHADER_PRESET_PREVIEW_PX };
+  const previewRatio = ASPECT_RATIOS[preview.aspect];
 
   const isAdmin = useIsAdmin({ now: true });
 
   /** The reset slot offers Delete once there is nothing to reset: a saved, clean draft. */
-  const canDelete = isAdmin && savedShaderPresetId !== null && !isDirty;
+  const isBuiltIn = isBuiltInPreset(savedShaderPresetId);
+  const canDelete = isAdmin && savedShaderPresetId !== null && !isBuiltIn && !isDirty;
   const [pendingDelete, setPendingDelete] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
@@ -355,6 +363,9 @@ export function ShaderPlayground({ preset }: { preset?: OpenedShaderPreset }) {
   );
   const rampControls = spec.controls.filter(
     (control) => control.group === "ramp",
+  );
+  const shapeControls = spec.controls.filter(
+    (control) => control.group === "shape",
   );
   const gridControls = spec.controls.filter(
     (control) => control.group === "grid",
@@ -446,11 +457,26 @@ export function ShaderPlayground({ preset }: { preset?: OpenedShaderPreset }) {
       return (
         <Field size="sm" key={control.key} data-property-control>
           <Field.Label>{control.label}</Field.Label>
-          <SegmentedControl
-            options={control.options}
-            value={String(valueOf(control.key))}
-            onValueChange={(value) => setParam(control.key, value)}
-          />
+          {control.options.length > SEGMENTS_MAX ? (
+            <Combobox
+              search={false}
+              portal={false}
+              value={String(valueOf(control.key))}
+              onValueChange={(value) => setParam(control.key, value)}
+            >
+              {control.options.map((option) => (
+                <Combobox.Option key={option.value} value={option.value}>
+                  {option.label}
+                </Combobox.Option>
+              ))}
+            </Combobox>
+          ) : (
+            <SegmentedControl
+              options={control.options}
+              value={String(valueOf(control.key))}
+              onValueChange={(value) => setParam(control.key, value)}
+            />
+          )}
         </Field>
       );
     }
@@ -482,9 +508,9 @@ export function ShaderPlayground({ preset }: { preset?: OpenedShaderPreset }) {
             data-preset-stage
             style={
               {
-                "--preset-max": `${SHADER_PRESET_PREVIEW_PX}px`,
-                "--preset-w": PREVIEW_RATIO[0],
-                "--preset-h": PREVIEW_RATIO[1],
+                "--preset-max": `${preview.px}px`,
+                "--preset-w": previewRatio[0],
+                "--preset-h": previewRatio[1],
               } as CSSProperties
             }
           >
@@ -522,7 +548,7 @@ export function ShaderPlayground({ preset }: { preset?: OpenedShaderPreset }) {
           </div>
         )}
 
-        <PresetsPane onSettled={() => setSettled(true)} />
+        <PresetsPane builtIn={DITHER_FIELD_PRESETS} onSettled={() => setSettled(true)} />
       </div>
 
       {/* Mounted on `ready`, like the card: before that the draft holds another shader's numbers.
@@ -587,7 +613,7 @@ export function ShaderPlayground({ preset }: { preset?: OpenedShaderPreset }) {
                   </Button>
                 )}
 
-                {isAdmin && (
+                {isAdmin && !isBuiltIn && (
                   <Button
                     variant="icon"
                     size="field"
@@ -680,6 +706,10 @@ export function ShaderPlayground({ preset }: { preset?: OpenedShaderPreset }) {
 
           <Group title={spec.ownLabel}>{ownControls.map(renderControl)}</Group>
 
+          {shapeControls.length > 0 && (
+            <Group title="Shape">{shapeControls.map(renderControl)}</Group>
+          )}
+
           {gridControls.length > 0 && (
             <Group title="Grid">{gridControls.map(renderControl)}</Group>
           )}
@@ -700,7 +730,7 @@ export function ShaderPlayground({ preset }: { preset?: OpenedShaderPreset }) {
             <Group title="Dither">{ditherControls.map(renderControl)}</Group>
           )}
 
-          <Group title={`Framing ${PREVIEW_ASPECT.replace("/", ":")}`}>
+          <Group title={`Framing ${preview.aspect.replace("/", ":")}`}>
             {framingControls.map(renderControl)}
           </Group>
 

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { isBuiltInPreset } from "@/domain/shader-preset";
 import { useEditorStore } from "@/store/editor";
 import { useMetadataPanelStore } from "@/store/metadata-panel";
 import { saveGridLayout } from "@/app/actions/grid";
@@ -333,7 +334,7 @@ export function useCommandPalette(
     const { shaderPresetId, title, shaderId, settings } =
       useShaderPresetDraftStore.getState();
     try {
-      const saved = shaderPresetId
+      const saved = shaderPresetId && !isBuiltInPreset(shaderPresetId)
         ? await saveShaderPreset({ id: shaderPresetId, shaderId, settings })
         : await createShaderPreset({ title, shaderId, settings });
       // Commit what was stored (the schema normalises), which also clears dirty;

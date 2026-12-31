@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { SHADER_SPECS, defaultState } from "@/data/shader-specs";
 
 const { mockGetSession } = vi.hoisted(() => ({ mockGetSession: vi.fn() }));
@@ -39,6 +39,7 @@ const {
   createShaderPreset,
   publishShaderPreset,
   unpublishShaderPreset,
+  saveShaderPreset,
 } = await import("../shader-preset");
 
 const NOW = new Date("2026-01-01T00:00:00.000Z");
@@ -194,6 +195,33 @@ describe("preset actions", () => {
 
       expect(mockCreate.mock.calls[0][0].data.publishedAt).toBeUndefined();
       expect(preset.publishedAt).toBeNull();
+    });
+  });
+
+  describe("a shader the live site doesn't have yet", () => {
+    const content = {
+      shaderId: "ditherField" as const,
+      settings: { ...defaultState(SHADER_SPECS.ditherField), framing: {} },
+    };
+
+    beforeEach(signedIn);
+    afterEach(() => vi.unstubAllEnvs());
+
+    it("is refused away from the live site, whose database a preview shares", async () => {
+      vi.stubEnv("VERCEL_ENV", "preview");
+
+      await expect(createShaderPreset(content)).rejects.toThrow("live site");
+      await expect(saveShaderPreset({ id: "a", ...content })).rejects.toThrow("live site");
+      expect(mockCreate).not.toHaveBeenCalled();
+      expect(mockUpdate).not.toHaveBeenCalled();
+    });
+
+    it("is saved on the live site", async () => {
+      vi.stubEnv("VERCEL_ENV", "production");
+      mockAggregate.mockResolvedValue({ _max: { untitledIndex: 0 } });
+      mockCreate.mockResolvedValue({ ...row("a", null), ...content });
+
+      expect((await createShaderPreset(content)).shaderId).toBe("ditherField");
     });
   });
 
